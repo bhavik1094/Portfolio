@@ -28,18 +28,19 @@
     "liveDemo": "Live Demo",
     "closeDetails": "પ્રોજેક્ટ વિગતો બંધ કરો",
     "featured": {
-      "id": "aurelia-admin",
-      "title": "Aurelia Admin",
-      "overview": "React પર બનેલું પ્રીમિયમ એડમિન ડેશબોર્ડ ટેમ્પલેટ, જેમાં ઇન્ટરેક્ટિવ એનાલિટિક્સ, ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ, અદ્યતન ડેટા ટેબલ્સ, કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ અને રિસ્પોન્સિવ લેઆઉટ્સ છે.",
+      "id": "dineflow-pos",
+      "title": "DineFlow POS",
+      "overview": "React અને ASP.NET Core વડે બનાવેલું રેસ્ટોરન્ટ POS કાર્યક્ષેત્ર, જેમાં ઓર્ડર, ટેબલ વ્યવસ્થાપન, કિચન વર્કફ્લો, બિલિંગ અને કામગીરીના રિપોર્ટ્સ સામેલ છે.",
       "architecture": [
-        "React + Vite ડેશબોર્ડ",
-        "ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ",
-        "ઇન્ટરેક્ટિવ એનાલિટિક્સ",
-        "રિસ્પોન્સિવ લેઆઉટ્સ"
+        "React + Vite ફ્રન્ટએન્ડ",
+        "ASP.NET Core REST API",
+        "Entity Framework Core + PostgreSQL",
+        "ભૂમિકા અનુસાર કામગીરીના વર્કફ્લો"
       ],
       "features": [
-        "અદ્યતન ડેટા ટેબલ્સ",
-        "કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ"
+        "ઓર્ડર અને ટેબલ વ્યવસ્થાપન",
+        "કિચન વર્કફ્લો",
+        "બિલિંગ અને કામગીરીના રિપોર્ટ્સ"
       ],
       "technologies": [
         "React",
@@ -48,14 +49,17 @@
         "Tailwind CSS",
         "Zustand",
         "Recharts",
-        "AG Grid"
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "PostgreSQL"
       ]
     },
     "items": [
       {
-        "id": "aurelia-admin",
-        "title": "Aurelia Admin",
-        "description": "React પર બનેલું પ્રીમિયમ એડમિન ડેશબોર્ડ ટેમ્પલેટ, જેમાં ઇન્ટરેક્ટિવ એનાલિટિક્સ, ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ, અદ્યતન ડેટા ટેબલ્સ, કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ અને રિસ્પોન્સિવ લેઆઉટ્સ છે.",
+        "id": "dineflow-pos",
+        "title": "DineFlow POS",
+        "categoryLabel": "ફુલ-સ્ટેક રેસ્ટોરન્ટ POS",
+        "description": "React અને ASP.NET Core વડે બનાવેલું રેસ્ટોરન્ટ POS કાર્યક્ષેત્ર, જેમાં ઓર્ડર, ટેબલ વ્યવસ્થાપન, કિચન વર્કફ્લો, બિલિંગ અને કામગીરીના રિપોર્ટ્સ સામેલ છે.",
         "technologies": [
           "React",
           "Vite",
@@ -63,9 +67,52 @@
           "Tailwind CSS",
           "Zustand",
           "Recharts",
-          "AG Grid"
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "PostgreSQL"
         ],
-        "screenshotAlt": "Aurelia Admin ડેશબોર્ડનું હોમપેજ"
+        "screenshotAlt": "DineFlow POSનું રેસ્ટોરન્ટ કાર્યક્ષેત્ર"
+      },
+      {
+        "id": "invoiceflow-ui",
+        "title": "InvoiceFlow UI",
+        "categoryLabel": "પ્રીમિયમ React SaaS ડેશબોર્ડ",
+        "description": "React અને Vite વડે બનાવેલું પ્રીમિયમ ઇન્વૉઇસ વ્યવસ્થાપન ડેશબોર્ડ UI. વાસ્તવિક જેવા ડેમો ડેટા સાથે ઇન્વૉઇસ, ગ્રાહકો, ક્વોટેશન, ચૂકવણી, ખર્ચ, એનાલિટિક્સ, રિપોર્ટ્સ અને રિસ્પોન્સિવ લેઆઉટ્સ ધરાવતો આધુનિક SaaS અનુભવ આપે છે.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "AG Grid",
+          "Lucide React",
+          "Vitest"
+        ],
+        "screenshotAlt": "InvoiceFlow UI ડેશબોર્ડનું હોમપેજ",
+        "overview": "InvoiceFlow UI એ ઇન્વૉઇસ વ્યવસ્થાપનની કાર્યપ્રણાલી સમજવા માટે React અને Vite વડે બનાવેલું પ્રીમિયમ ફ્રન્ટએન્ડ છે. વાસ્તવિક જેવા ડેમો ડેટા ઇન્વૉઇસ, ગ્રાહકો, ક્વોટેશન, ચૂકવણી, ખર્ચ, એનાલિટિક્સ અને રિપોર્ટ્સને લાઇટ અને ડાર્ક થીમ્સ ધરાવતા રિસ્પોન્સિવ SaaS ઇન્ટરફેસમાં જોડે છે.",
+        "problemSolved": "ઇન્વૉઇસ અને રોજિંદી નાણાકીય માહિતી ઘણી વાર અલગ-અલગ સ્ક્રીન અને ટૂલ્સમાં વિખેરાઈ જાય છે. InvoiceFlow UI આ કાર્યપ્રણાલીઓને એક સુસંગત ડેમો ઇન્ટરફેસમાં લાવે છે, જેથી વપરાશકર્તાઓ ગ્રાહકોની પ્રવૃત્તિ, બિલિંગ અને વ્યવસાયની કામગીરી એક જ જગ્યાએ સમજી શકે.",
+        "features": [
+          "પ્રીમિયમ SaaS ડિઝાઇન સિસ્ટમ",
+          "ઇન્વૉઇસ અને ક્વોટેશન બિલ્ડર",
+          "ગ્રાહક વ્યવસ્થાપન",
+          "ઉત્પાદનો અને સેવાઓ",
+          "ચૂકવણી અને ખર્ચ",
+          "ડેશબોર્ડ એનાલિટિક્સ",
+          "રિપોર્ટ્સ અને કેલેન્ડર",
+          "લાઇટ/ડાર્ક થીમ",
+          "રિસ્પોન્સિવ ડિઝાઇન",
+          "376+ સ્વચાલિત ટેસ્ટ"
+        ],
+        "implementation": [
+          "React 19 + Vite ફીચર સ્ક્રીન્સ, React Router નેવિગેશન અને Zustand ડેમો સ્ટેટ સાથે",
+          "React Hook Form + Zod વડે વેલિડેટ કરેલાં સંરચિત ફોર્મ્સ",
+          "Recharts એનાલિટિક્સ અને AG Grid ડેટા ટેબલ્સ",
+          "ફરી ઉપયોગ કરી શકાય તેવા Tailwind CSS કોમ્પોનન્ટ્સ અને Vitest ટેસ્ટ કવરેજ"
+        ]
       },
       {
         "id": "invoxa",
@@ -80,6 +127,32 @@
           "pdf-lib"
         ],
         "screenshotAlt": "Invoxa ડેશબોર્ડનું હોમપેજ"
+      },
+      {
+        "id": "aurelia-admin",
+        "title": "Aurelia Admin",
+        "description": "React પર બનેલું પ્રીમિયમ એડમિન ડેશબોર્ડ ટેમ્પલેટ, જેમાં ઇન્ટરેક્ટિવ એનાલિટિક્સ, ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ, અદ્યતન ડેટા ટેબલ્સ, કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ અને રિસ્પોન્સિવ લેઆઉટ્સ છે.",
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "Zustand",
+          "Recharts",
+          "AG Grid"
+        ],
+        "screenshotAlt": "Aurelia Admin ડેશબોર્ડનું હોમપેજ",
+        "overview": "React પર બનેલું પ્રીમિયમ એડમિન ડેશબોર્ડ ટેમ્પલેટ, જેમાં ઇન્ટરેક્ટિવ એનાલિટિક્સ, ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ, અદ્યતન ડેટા ટેબલ્સ, કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ અને રિસ્પોન્સિવ લેઆઉટ્સ છે.",
+        "architecture": [
+          "React + Vite ડેશબોર્ડ",
+          "ફરી ઉપયોગ કરી શકાય તેવા UI કોમ્પોનન્ટ્સ",
+          "ઇન્ટરેક્ટિવ એનાલિટિક્સ",
+          "રિસ્પોન્સિવ લેઆઉટ્સ"
+        ],
+        "features": [
+          "અદ્યતન ડેટા ટેબલ્સ",
+          "કસ્ટમાઇઝ કરી શકાય તેવી થીમ્સ"
+        ]
       },
       {
         "id": "adhyashakti-solar",
@@ -109,7 +182,13 @@
       }
     ],
     "filterDashboards": "ડેશબોર્ડ",
-    "filterWebsites": "વેબસાઇટ્સ"
+    "filterWebsites": "વેબસાઇટ્સ",
+    "overviewLabel": "પરિચય",
+    "problemLabel": "સમસ્યાનો ઉકેલ",
+    "featuresLabel": "મુખ્ય સુવિધાઓ",
+    "implementationLabel": "ટેક્નિકલ અમલીકરણ",
+    "galleryLabel": "સ્ક્રીનશોટ્સ",
+    "galleryPending": "અહીં સ્ક્રીનશોટ્સ ઉમેરવામાં આવશે. ઉપરનું ચિત્ર પ્લેસહોલ્ડર છે."
   },
   "experience": { "kicker": "Career Timeline", "title": "અનુભવ", "intro": "SaaS portals, secure APIs, dashboards અને AI automationમાં impact-focused engineering.", "roles": [
     { "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Controller-Service-Repository architectureથી scalable backend APIs બનાવ્યાં.", "Reusable component systems સાથે React + TypeScript dashboards વિકસાવ્યાં.", "JWT authentication, MongoDB persistence અને API tracking systems અમલમાં મૂક્યાં."] },

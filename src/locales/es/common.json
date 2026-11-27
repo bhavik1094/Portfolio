@@ -28,18 +28,19 @@
     "liveDemo": "Live Demo",
     "closeDetails": "Cerrar detalles del proyecto",
     "featured": {
-      "id": "aurelia-admin",
-      "title": "Aurelia Admin",
-      "overview": "Una plantilla premium de panel de administración React con análisis interactivos, componentes de interfaz reutilizables, tablas de datos avanzadas, temas personalizables y diseños adaptables.",
+      "id": "dineflow-pos",
+      "title": "DineFlow POS",
+      "overview": "Un espacio de trabajo TPV para restaurantes desarrollado con React y ASP.NET Core, con pedidos, gestión de mesas, procesos de cocina, facturación e informes operativos.",
       "architecture": [
-        "Panel React + Vite",
-        "Componentes de interfaz reutilizables",
-        "Análisis interactivos",
-        "Diseños adaptables"
+        "Frontend React + Vite",
+        "API REST ASP.NET Core",
+        "Entity Framework Core + PostgreSQL",
+        "Procesos operativos adaptados a cada rol"
       ],
       "features": [
-        "Tablas de datos avanzadas",
-        "Temas personalizables"
+        "Pedidos y gestión de mesas",
+        "Procesos de cocina",
+        "Facturación e informes operativos"
       ],
       "technologies": [
         "React",
@@ -48,14 +49,17 @@
         "Tailwind CSS",
         "Zustand",
         "Recharts",
-        "AG Grid"
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "PostgreSQL"
       ]
     },
     "items": [
       {
-        "id": "aurelia-admin",
-        "title": "Aurelia Admin",
-        "description": "Una plantilla premium de panel de administración React con análisis interactivos, componentes de interfaz reutilizables, tablas de datos avanzadas, temas personalizables y diseños adaptables.",
+        "id": "dineflow-pos",
+        "title": "DineFlow POS",
+        "categoryLabel": "TPV de restaurante full-stack",
+        "description": "Un espacio de trabajo TPV para restaurantes desarrollado con React y ASP.NET Core, con pedidos, gestión de mesas, procesos de cocina, facturación e informes operativos.",
         "technologies": [
           "React",
           "Vite",
@@ -63,9 +67,52 @@
           "Tailwind CSS",
           "Zustand",
           "Recharts",
-          "AG Grid"
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "PostgreSQL"
         ],
-        "screenshotAlt": "Página de inicio del panel Aurelia Admin"
+        "screenshotAlt": "Espacio de trabajo de restaurante DineFlow POS"
+      },
+      {
+        "id": "invoiceflow-ui",
+        "title": "InvoiceFlow UI",
+        "categoryLabel": "Panel SaaS React premium",
+        "description": "Una interfaz premium de gestión de facturas desarrollada con React y Vite. Ofrece una experiencia SaaS moderna con facturación, clientes, presupuestos, pagos, gastos, análisis, informes y diseños adaptables, utilizando datos de demostración realistas.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "AG Grid",
+          "Lucide React",
+          "Vitest"
+        ],
+        "screenshotAlt": "Página de inicio del panel InvoiceFlow UI",
+        "overview": "InvoiceFlow UI es un frontend premium desarrollado con React y Vite para explorar los procesos de gestión de facturas. Los datos de demostración realistas conectan facturas, clientes, presupuestos, pagos, gastos, análisis e informes en una interfaz SaaS adaptable con temas claro y oscuro.",
+        "problemSolved": "La información de facturación y las finanzas cotidianas suelen quedar dispersas entre distintas pantallas y herramientas. InvoiceFlow UI reúne estos procesos en una interfaz de demostración coherente para explorar la actividad de los clientes, la facturación y el rendimiento del negocio en un solo lugar.",
+        "features": [
+          "Sistema de diseño SaaS premium",
+          "Creación de facturas y presupuestos",
+          "Gestión de clientes",
+          "Productos y servicios",
+          "Pagos y gastos",
+          "Análisis del panel",
+          "Informes y calendario",
+          "Tema claro/oscuro",
+          "Diseño adaptable",
+          "376+ pruebas automatizadas"
+        ],
+        "implementation": [
+          "Pantallas de funciones con React 19 + Vite, React Router y estado de demostración Zustand",
+          "Formularios estructurados validados con React Hook Form + Zod",
+          "Análisis con Recharts y tablas de datos AG Grid",
+          "Componentes Tailwind CSS reutilizables y cobertura de pruebas Vitest"
+        ]
       },
       {
         "id": "invoxa",
@@ -80,6 +127,32 @@
           "pdf-lib"
         ],
         "screenshotAlt": "Página de inicio del panel Invoxa"
+      },
+      {
+        "id": "aurelia-admin",
+        "title": "Aurelia Admin",
+        "description": "Una plantilla premium de panel de administración React con análisis interactivos, componentes de interfaz reutilizables, tablas de datos avanzadas, temas personalizables y diseños adaptables.",
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "Zustand",
+          "Recharts",
+          "AG Grid"
+        ],
+        "screenshotAlt": "Página de inicio del panel Aurelia Admin",
+        "overview": "Una plantilla premium de panel de administración React con análisis interactivos, componentes de interfaz reutilizables, tablas de datos avanzadas, temas personalizables y diseños adaptables.",
+        "architecture": [
+          "Panel React + Vite",
+          "Componentes de interfaz reutilizables",
+          "Análisis interactivos",
+          "Diseños adaptables"
+        ],
+        "features": [
+          "Tablas de datos avanzadas",
+          "Temas personalizables"
+        ]
       },
       {
         "id": "adhyashakti-solar",
@@ -109,7 +182,13 @@
       }
     ],
     "filterDashboards": "Paneles",
-    "filterWebsites": "Sitios web"
+    "filterWebsites": "Sitios web",
+    "overviewLabel": "Descripción general",
+    "problemLabel": "Problema resuelto",
+    "featuresLabel": "Funciones principales",
+    "implementationLabel": "Implementación técnica",
+    "galleryLabel": "Capturas de pantalla",
+    "galleryPending": "Las capturas de pantalla se añadirán aquí. La ilustración superior es provisional."
   },
   "experience": { "kicker": "Trayectoria", "title": "Experiencia", "intro": "Engineering orientado a impacto en portales SaaS, APIs seguras, dashboards y automatización IA.", "roles": [{ "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Construí APIs backend escalables con arquitectura Controller-Service-Repository.", "Desarrollé dashboards React + TypeScript con sistemas de componentes reutilizables.", "Implementé JWT authentication, persistencia MongoDB y tracking de APIs."] }, { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": ["Construí portales API y Finance usados por 500+ partners healthcare.", "Desarrollé REST APIs seguras, dashboards, analytics y workflows financieros.", "Creé agentes de automatización IA con OpenAI, LangChain y Ollama."] }, { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dec 2018-May 2019", "tech": ["ASP.NET", "C#", "SQL", "Web Forms"], "points": ["Mantuve y mejoré proyectos ASP.NET existentes.", "Colaboré con seniors para entregar features estables."] }] },
   "skills": { "kicker": "Kit técnico", "title": "Habilidades", "groups": [{ "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] }, { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] }, { "title": "Base de datos", "items": ["SQL Server", "MongoDB", "MySQL"] }, { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] }, { "title": "AI & Automatización", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }] },

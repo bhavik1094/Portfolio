@@ -15,11 +15,17 @@ const filterCategories = [
 
 // Stable identities keep links and filters independent of translated copy.
 const projectMetadata = {
+  'dineflow-pos': {
+    tone: 'ink', category: ['dashboard'],
+  },
+  'invoiceflow-ui': {
+    tone: 'violet', category: ['dashboard'], featured: true, liveUrl: 'https://invoiceflow-ui.vercel.app/',
+  },
   'aurelia-admin': {
-    tone: 'violet', category: ['dashboard'], liveUrl: 'https://aurelia-admin-five.vercel.app/',
+    tone: 'violet', category: ['dashboard'], featured: true, liveUrl: 'https://aurelia-admin-five.vercel.app/',
   },
   invoxa: {
-    tone: 'sage', category: ['dashboard'], liveUrl: 'https://invoxa-beige.vercel.app/',
+    tone: 'sage', category: ['dashboard'], featured: true, liveUrl: 'https://invoxa-beige.vercel.app/',
   },
   'adhyashakti-solar': {
     tone: 'sand', category: ['website'], liveUrl: 'https://adhyashakti-solar.vercel.app/',
@@ -48,10 +54,11 @@ export const ProjectArtwork = ({ project, number, featured = false }) => {
   </div>;
 };
 
-const ProjectLinks = ({ project, t }) => (
+const ProjectLinks = ({ project, t, onNavigate }) => (
   <div className="work-links">
     {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}><FaGithub aria-hidden="true" />{t('projects.github')}<span className="sr-only"> — {project.title}</span></a>}
     {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>{t('projects.liveDemo')}<HiArrowUpRight aria-hidden="true" /><span className="sr-only"> — {project.title}</span></a>}
+    {!project.liveUrl && <a href="#contact" onClick={(event) => { event.stopPropagation(); onNavigate?.(); }}>{t('projects.discussProject')}<HiArrowUpRight aria-hidden="true" /><span className="sr-only"> — {project.title}</span></a>}
   </div>
 );
 
@@ -74,7 +81,8 @@ const Projects = () => {
   const orderedProjects = featuredItem ? [featuredItem, ...projects.filter((project) => project.id !== featured.id)] : projects;
   const filteredProjects = projects.filter((project) => (activeCategory === 'all' || project.category.includes(activeCategory))
     && (!featuredVisible || project.id !== featured.id));
-  const selected = projects.find((project) => project.id === selectedId);
+  const selectedItem = projects.find((project) => project.id === selectedId);
+  const selected = selectedItem?.id === featured.id ? { ...selectedItem, ...featuredProject } : selectedItem;
 
   useEffect(() => {
     if (selectedId && !projects.some((project) => project.id === selectedId)) setSelectedId(null);
@@ -102,7 +110,9 @@ const Projects = () => {
               <ProjectArtwork project={featured} number={1} featured /><span className="work-art-caption">{t('projects.artworkLabel')}</span>
             </motion.button>
             <div className="work-featured-content">
-              <span className="work-kicker">{t('projects.featuredKicker')}</span><h3>{featured.title}</h3><p className="work-featured-overview">{featured.overview}</p>
+              <span className="work-kicker">{t('projects.featuredKicker')}</span><h3>{featured.title}</h3>
+              {featured.categoryLabel && <p className="work-project-category">{featured.categoryLabel}</p>}
+              <p className="work-featured-overview">{featured.overview}</p>
               <ul className="work-architecture">{featured.architecture.map((item) => <li key={item}>{item}</li>)}</ul>
               <ul className="work-features">{featured.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
               <ul className="work-tech">{featured.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={featured} t={t} />
@@ -116,7 +126,14 @@ const Projects = () => {
                 <button type="button" className="work-open" aria-label={`${t('projects.viewDetails')}: ${project.title}`}>
                   <ProjectArtwork project={project} number={orderedProjects.indexOf(project) + 1} /><span className="work-open-arrow"><HiArrowUpRight aria-hidden="true" /></span>
                 </button>
-                <div className="work-card-content"><h3>{project.title}</h3><p>{project.description}</p><ul className="work-tech">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={project} t={t} /></div>
+                <div className="work-card-content">
+                  {project.featured && <span className="work-kicker">{t('projects.featuredKicker')}</span>}
+                  <h3>{project.title}</h3>
+                  {project.categoryLabel && <p className="work-project-category">{project.categoryLabel}</p>}
+                  <p>{project.description}</p>
+                  {project.features?.length > 0 && <ul className="work-highlights" aria-label={t('projects.featuresLabel')}>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>}
+                  <ul className="work-tech">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={project} t={t} />
+                </div>
               </motion.article>
             ))}
           </AnimatePresence>
@@ -125,7 +142,18 @@ const Projects = () => {
       <AccessibleDialog isOpen={Boolean(selected)} onClose={() => setSelectedId(null)} titleId="work-dialog-title">
         {selected && <>
           <div className="portfolio-dialog-header"><div><span className="portfolio-dialog-kicker">{t('projects.kicker')}</span><h2 className="portfolio-dialog-title" id="work-dialog-title">{selected.title}</h2></div><button type="button" className="portfolio-dialog-close" data-dialog-close aria-label={t('projects.closeDetails')} onClick={() => setSelectedId(null)}><HiXMark aria-hidden="true" /></button></div>
-          <div className="work-dialog-body"><ProjectArtwork project={selected} number={orderedProjects.indexOf(selected) + 1} /><p>{selected.description}</p><ul className="work-tech">{selected.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} t={t} /></div>
+          <div className="work-dialog-body">
+            {selected.problemSolved && <h3 className="work-detail-heading">{t('projects.galleryLabel')}</h3>}
+            <ProjectArtwork project={selected} number={orderedProjects.findIndex((project) => project.id === selected.id) + 1} />
+            {selected.problemSolved && !selected.imageUrl && <p className="work-gallery-notice">{t('projects.galleryPending')}</p>}
+            {selected.categoryLabel && <p className="work-project-category">{selected.categoryLabel}</p>}
+            <p>{selected.description}</p>
+            {selected.overview && selected.overview !== selected.description && <section className="work-detail-section" aria-labelledby="work-overview-title"><h3 id="work-overview-title">{t('projects.overviewLabel')}</h3><p>{selected.overview}</p></section>}
+            {selected.problemSolved && <section className="work-detail-section" aria-labelledby="work-problem-title"><h3 id="work-problem-title">{t('projects.problemLabel')}</h3><p>{selected.problemSolved}</p></section>}
+            {selected.features?.length > 0 && <section className="work-detail-section" aria-labelledby="work-features-title"><h3 id="work-features-title">{t('projects.featuresLabel')}</h3><ul className="work-highlights">{selected.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></section>}
+            {(selected.implementation || selected.architecture)?.length > 0 && <section className="work-detail-section" aria-labelledby="work-implementation-title"><h3 id="work-implementation-title">{t('projects.implementationLabel')}</h3><ul className="work-detail-list">{(selected.implementation || selected.architecture).map((item) => <li key={item}>{item}</li>)}</ul></section>}
+            <ul className="work-tech">{selected.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul><ProjectLinks project={selected} t={t} onNavigate={() => setSelectedId(null)} />
+          </div>
         </>}
       </AccessibleDialog>
     </section>

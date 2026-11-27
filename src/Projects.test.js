@@ -7,8 +7,10 @@ import i18n, { supportedLanguages } from './i18n';
 import Projects, { ProjectArtwork } from './components/Projects';
 
 const expectedProjects = [
-  { id: 'aurelia-admin', title: 'Aurelia Admin', liveUrl: 'https://aurelia-admin-five.vercel.app/' },
+  { id: 'dineflow-pos', title: 'DineFlow POS' },
+  { id: 'invoiceflow-ui', title: 'InvoiceFlow UI', liveUrl: 'https://invoiceflow-ui.vercel.app/' },
   { id: 'invoxa', title: 'Invoxa', liveUrl: 'https://invoxa-beige.vercel.app/' },
+  { id: 'aurelia-admin', title: 'Aurelia Admin', liveUrl: 'https://aurelia-admin-five.vercel.app/' },
   { id: 'adhyashakti-solar', title: 'Adhyashakti Solar', liveUrl: 'https://adhyashakti-solar.vercel.app/' },
   { id: 'shree-krishna-nasta-house', title: 'Shree Krishna Nasta House', liveUrl: 'https://www.shreekrishnanastahouse.com/' },
 ];
@@ -22,7 +24,7 @@ afterEach(async () => {
   document.body.style.overflow = '';
 });
 
-test.each(supportedLanguages.map(({ value }) => value))('%s shows the same four current projects with their own links and source visibility', async (language) => {
+test.each(supportedLanguages.map(({ value }) => value))('%s preserves the showcase order, existing projects and source visibility', async (language) => {
   await i18n.changeLanguage(language);
   render(<Projects />);
 
@@ -31,7 +33,7 @@ test.each(supportedLanguages.map(({ value }) => value))('%s shows the same four 
   const items = i18n.t('projects.items', { returnObjects: true });
   expect(items.map(({ id, title }) => ({ id, title }))).toEqual(expectedProjects.map(({ id, title }) => ({ id, title })));
   const featured = i18n.t('projects.featured', { returnObjects: true });
-  expect(featured.id).toBe('aurelia-admin');
+  expect(featured.id).toBe('dineflow-pos');
   expect(featured.title).toBe(items[0].title);
   expect(featured.overview).toBe(items[0].description);
   expect(featured.technologies).toEqual(items[0].technologies);
@@ -40,10 +42,10 @@ test.each(supportedLanguages.map(({ value }) => value))('%s shows the same four 
   for (const project of expectedProjects) {
     const article = screen.getByRole('heading', { level: 3, name: project.title }).closest('article');
     expect(within(article).getByRole('button', { name: `${i18n.t('projects.viewDetails')}: ${project.title}` })).toBeEnabled();
-    const liveLink = within(article).getByRole('link', { name: `${i18n.t('projects.liveDemo')} — ${project.title}` });
-    expect(liveLink).toHaveAttribute('href', project.liveUrl);
+    const destination = within(article).getByRole('link', { name: `${i18n.t(project.liveUrl ? 'projects.liveDemo' : 'projects.discussProject')} — ${project.title}` });
+    expect(destination).toHaveAttribute('href', project.liveUrl || '#contact');
     const links = within(article).getAllByRole('link');
-    for (const link of links) {
+    for (const link of links.filter((link) => link.getAttribute('href').startsWith('https://'))) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link.rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
     }
@@ -62,7 +64,7 @@ test.each(supportedLanguages.map(({ value }) => value))('%s shows the same four 
 test('dashboard and website filters show the correct sets and restore the complete lineup', async () => {
   render(<Projects />);
   const filters = [
-    { key: 'filterDashboards', titles: ['Aurelia Admin', 'Invoxa'] },
+    { key: 'filterDashboards', titles: ['DineFlow POS', 'InvoiceFlow UI', 'Invoxa', 'Aurelia Admin'] },
     { key: 'filterWebsites', titles: ['Adhyashakti Solar', 'Shree Krishna Nasta House'] },
     { key: 'filterAll', titles: expectedProjects.map(({ title }) => title) },
   ];
@@ -104,7 +106,7 @@ test('only existing screenshot assets are requested, with editorial artwork for 
     if (existsSync(join(process.cwd(), 'public', 'images', 'projects', `${id}.webp`))) {
       const screenshot = within(article).getByRole('img', { name: items.find((item) => item.id === id).screenshotAlt });
       expect(screenshot).toHaveAttribute('src', `${import.meta.env.BASE_URL}images/projects/${id}.webp`);
-      expect(screenshot).toHaveAttribute('loading', id === 'aurelia-admin' ? 'eager' : 'lazy');
+      expect(screenshot).toHaveAttribute('loading', id === 'dineflow-pos' ? 'eager' : 'lazy');
       expect(artwork).not.toHaveAttribute('aria-hidden', 'true');
     } else {
       expect(within(article).queryByRole('img')).not.toBeInTheDocument();
@@ -112,6 +114,57 @@ test('only existing screenshot assets are requested, with editorial artwork for 
       expect(artwork).toHaveTextContent(title);
     }
   }
+});
+
+test('InvoiceFlow displays all supplied badges and highlights and opens its complete case study from the keyboard', async () => {
+  render(<Projects />);
+  const project = i18n.t('projects.items', { returnObjects: true }).find(({ id }) => id === 'invoiceflow-ui');
+  const technologies = ['React 19', 'Vite', 'JavaScript', 'Tailwind CSS', 'React Router', 'Zustand', 'React Hook Form', 'Zod', 'Recharts', 'AG Grid', 'Lucide React', 'Vitest'];
+  const highlights = ['Premium SaaS design system', 'Invoice & Quote Builder', 'Customer Management', 'Products & Services', 'Payments & Expenses', 'Dashboard Analytics', 'Reports & Calendar', 'Light/Dark Theme', 'Responsive Design', '376+ Automated Tests'];
+  expect(project.technologies).toEqual(technologies);
+  expect(project.features).toEqual(highlights);
+  const article = screen.getByRole('heading', { level: 3, name: 'InvoiceFlow UI' }).closest('article');
+  expect(within(article).getByText(i18n.t('projects.featuredKicker'))).toBeVisible();
+  expect(within(article).getByText('Premium React SaaS Dashboard')).toBeVisible();
+  expect(within(article).getByText(project.description)).toHaveTextContent('realistic demo data');
+  for (const text of [...technologies, ...highlights]) expect(within(article).getAllByText(text).length).toBeGreaterThan(0);
+  const liveDemo = within(article).getByRole('link', { name: `${i18n.t('projects.liveDemo')} — InvoiceFlow UI` });
+  await userEvent.click(liveDemo);
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+  const trigger = within(article).getByRole('button', { name: `${i18n.t('projects.viewDetails')}: InvoiceFlow UI` });
+  trigger.focus();
+  await userEvent.keyboard('{Enter}');
+  const dialog = screen.getByRole('dialog', { name: 'InvoiceFlow UI' });
+  for (const key of ['overviewLabel', 'problemLabel', 'featuresLabel', 'implementationLabel', 'galleryLabel']) {
+    expect(within(dialog).getByRole('heading', { name: i18n.t(`projects.${key}`) })).toBeVisible();
+  }
+  for (const text of [project.overview, project.problemSolved, ...project.implementation, ...technologies, ...highlights]) {
+    expect(within(dialog).getAllByText(text).length).toBeGreaterThan(0);
+  }
+  if (!existsSync(join(process.cwd(), 'public/images/projects/invoiceflow-ui.webp'))) {
+    expect(within(dialog).getByText(i18n.t('projects.galleryPending'))).toBeVisible();
+  }
+  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
+  expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://invoiceflow-ui.vercel.app/');
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(trigger).toHaveFocus();
+});
+
+test('DineFlow remains the primary full-stack showcase and its contact fallback closes the dialog', async () => {
+  render(<Projects />);
+  const primary = document.querySelector('.work-featured');
+  expect(within(primary).getByRole('heading', { name: 'DineFlow POS' })).toBeVisible();
+  expect(within(primary).getAllByText('ASP.NET Core').length).toBeGreaterThan(0);
+  const featuredCards = Array.from(document.querySelectorAll('.work-card')).filter((card) => within(card).queryByText(i18n.t('projects.featuredKicker')));
+  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['InvoiceFlow UI', 'Invoxa', 'Aurelia Admin']);
+  await userEvent.click(within(primary).getByRole('button'));
+  const dialog = screen.getByRole('dialog', { name: 'DineFlow POS' });
+  const discuss = within(dialog).getByRole('link', { name: `${i18n.t('projects.discussProject')} — DineFlow POS` });
+  expect(discuss).toHaveAttribute('href', '#contact');
+  await userEvent.click(discuss);
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
 
 test.each([false, true])('an authentic screenshot has descriptive alt text and falls back safely on failure (featured: %s)', (featured) => {

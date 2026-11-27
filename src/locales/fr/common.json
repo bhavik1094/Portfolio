@@ -28,18 +28,19 @@
     "liveDemo": "Live Demo",
     "closeDetails": "Fermer les détails du projet",
     "featured": {
-      "id": "aurelia-admin",
-      "title": "Aurelia Admin",
-      "overview": "Un modèle premium de tableau de bord d’administration React avec des analyses interactives, des composants UI réutilisables, des tableaux de données avancés, des thèmes personnalisables et des mises en page adaptatives.",
+      "id": "dineflow-pos",
+      "title": "DineFlow POS",
+      "overview": "Un espace de caisse pour restaurant développé avec React et ASP.NET Core, intégrant les commandes, la gestion des tables, les processus en cuisine, la facturation et les rapports opérationnels.",
       "architecture": [
-        "Tableau de bord React + Vite",
-        "Composants UI réutilisables",
-        "Analyses interactives",
-        "Mises en page adaptatives"
+        "Frontend React + Vite",
+        "API REST ASP.NET Core",
+        "Entity Framework Core + PostgreSQL",
+        "Processus opérationnels adaptés aux rôles"
       ],
       "features": [
-        "Tableaux de données avancés",
-        "Thèmes personnalisables"
+        "Commandes et gestion des tables",
+        "Processus en cuisine",
+        "Facturation et rapports opérationnels"
       ],
       "technologies": [
         "React",
@@ -48,14 +49,17 @@
         "Tailwind CSS",
         "Zustand",
         "Recharts",
-        "AG Grid"
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "PostgreSQL"
       ]
     },
     "items": [
       {
-        "id": "aurelia-admin",
-        "title": "Aurelia Admin",
-        "description": "Un modèle premium de tableau de bord d’administration React avec des analyses interactives, des composants UI réutilisables, des tableaux de données avancés, des thèmes personnalisables et des mises en page adaptatives.",
+        "id": "dineflow-pos",
+        "title": "DineFlow POS",
+        "categoryLabel": "Système de caisse restaurant full-stack",
+        "description": "Un espace de caisse pour restaurant développé avec React et ASP.NET Core, intégrant les commandes, la gestion des tables, les processus en cuisine, la facturation et les rapports opérationnels.",
         "technologies": [
           "React",
           "Vite",
@@ -63,9 +67,52 @@
           "Tailwind CSS",
           "Zustand",
           "Recharts",
-          "AG Grid"
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "PostgreSQL"
         ],
-        "screenshotAlt": "Page d’accueil du tableau de bord Aurelia Admin"
+        "screenshotAlt": "Espace de gestion de restaurant DineFlow POS"
+      },
+      {
+        "id": "invoiceflow-ui",
+        "title": "InvoiceFlow UI",
+        "categoryLabel": "Tableau de bord SaaS React premium",
+        "description": "Une interface premium de gestion des factures développée avec React et Vite. Elle propose une expérience SaaS moderne avec factures, clients, devis, paiements, dépenses, analyses, rapports et mises en page adaptatives, à partir de données de démonstration réalistes.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "AG Grid",
+          "Lucide React",
+          "Vitest"
+        ],
+        "screenshotAlt": "Page d’accueil du tableau de bord InvoiceFlow UI",
+        "overview": "InvoiceFlow UI est une interface frontend premium développée avec React et Vite pour explorer les processus de facturation. Des données de démonstration réalistes relient factures, clients, devis, paiements, dépenses, analyses et rapports dans une interface SaaS adaptative avec des thèmes clair et sombre.",
+        "problemSolved": "Les informations de facturation et les données financières quotidiennes sont souvent dispersées entre plusieurs écrans et outils. InvoiceFlow UI rassemble ces processus dans une interface de démonstration cohérente pour explorer l’activité des clients, la facturation et les performances de l’entreprise au même endroit.",
+        "features": [
+          "Système de design SaaS premium",
+          "Création de factures et de devis",
+          "Gestion des clients",
+          "Produits et services",
+          "Paiements et dépenses",
+          "Analyses du tableau de bord",
+          "Rapports et calendrier",
+          "Thème clair/sombre",
+          "Design adaptatif",
+          "376+ tests automatisés"
+        ],
+        "implementation": [
+          "Écrans fonctionnels React 19 + Vite avec React Router et état de démonstration Zustand",
+          "Formulaires structurés validés avec React Hook Form + Zod",
+          "Analyses avec Recharts et tableaux de données AG Grid",
+          "Composants Tailwind CSS réutilisables et couverture de tests Vitest"
+        ]
       },
       {
         "id": "invoxa",
@@ -80,6 +127,32 @@
           "pdf-lib"
         ],
         "screenshotAlt": "Page d’accueil du tableau de bord Invoxa"
+      },
+      {
+        "id": "aurelia-admin",
+        "title": "Aurelia Admin",
+        "description": "Un modèle premium de tableau de bord d’administration React avec des analyses interactives, des composants UI réutilisables, des tableaux de données avancés, des thèmes personnalisables et des mises en page adaptatives.",
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "Zustand",
+          "Recharts",
+          "AG Grid"
+        ],
+        "screenshotAlt": "Page d’accueil du tableau de bord Aurelia Admin",
+        "overview": "Un modèle premium de tableau de bord d’administration React avec des analyses interactives, des composants UI réutilisables, des tableaux de données avancés, des thèmes personnalisables et des mises en page adaptatives.",
+        "architecture": [
+          "Tableau de bord React + Vite",
+          "Composants UI réutilisables",
+          "Analyses interactives",
+          "Mises en page adaptatives"
+        ],
+        "features": [
+          "Tableaux de données avancés",
+          "Thèmes personnalisables"
+        ]
       },
       {
         "id": "adhyashakti-solar",
@@ -109,7 +182,13 @@
       }
     ],
     "filterDashboards": "Tableaux de bord",
-    "filterWebsites": "Sites web"
+    "filterWebsites": "Sites web",
+    "overviewLabel": "Présentation",
+    "problemLabel": "Problème résolu",
+    "featuresLabel": "Fonctionnalités principales",
+    "implementationLabel": "Réalisation technique",
+    "galleryLabel": "Captures d’écran",
+    "galleryPending": "Les captures d’écran seront ajoutées ici. L’illustration ci-dessus est provisoire."
   },
   "experience": { "kicker": "Parcours", "title": "Expérience", "intro": "Engineering orienté impact sur portails SaaS, APIs sécurisées, dashboards et automatisation IA.", "roles": [{ "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["APIs backend scalables avec architecture Controller-Service-Repository.", "Dashboards React + TypeScript avec systèmes de composants réutilisables.", "JWT authentication, persistance MongoDB et systèmes de suivi API."] }, { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": ["Portails API et Finance utilisés par 500+ partenaires healthcare.", "REST APIs sécurisées, dashboards, analytics et workflows financiers.", "Outils d'automatisation IA avec OpenAI, LangChain et Ollama."] }, { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dec 2018-May 2019", "tech": ["ASP.NET", "C#", "SQL", "Web Forms"], "points": ["Maintenance et amélioration de projets ASP.NET existants.", "Collaboration avec des seniors pour livrer des fonctionnalités stables."] }] },
   "skills": { "kicker": "Boîte à outils technique", "title": "Compétences", "groups": [{ "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] }, { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] }, { "title": "Base de données", "items": ["SQL Server", "MongoDB", "MySQL"] }, { "title": "DevOps & Outils", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] }, { "title": "AI & Automatisation", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }] },

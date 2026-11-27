@@ -71,18 +71,19 @@
     "liveDemo": "Live Demo",
     "closeDetails": "Close project details",
     "featured": {
-      "id": "aurelia-admin",
-      "title": "Aurelia Admin",
-      "overview": "A premium React admin dashboard template featuring interactive analytics, reusable UI components, advanced data tables, customizable themes, and responsive layouts.",
+      "id": "dineflow-pos",
+      "title": "DineFlow POS",
+      "overview": "A restaurant POS workspace with ordering, table management, kitchen workflows, billing, and operational reporting, built with React and ASP.NET Core.",
       "architecture": [
-        "React + Vite dashboard",
-        "Reusable UI components",
-        "Interactive analytics",
-        "Responsive layouts"
+        "React + Vite frontend",
+        "ASP.NET Core REST API",
+        "Entity Framework Core + PostgreSQL",
+        "Role-aware operational workflows"
       ],
       "features": [
-        "Advanced data tables",
-        "Customizable themes"
+        "Ordering & table management",
+        "Kitchen workflows",
+        "Billing & operational reports"
       ],
       "technologies": [
         "React",
@@ -91,14 +92,17 @@
         "Tailwind CSS",
         "Zustand",
         "Recharts",
-        "AG Grid"
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "PostgreSQL"
       ]
     },
     "items": [
       {
-        "id": "aurelia-admin",
-        "title": "Aurelia Admin",
-        "description": "A premium React admin dashboard template featuring interactive analytics, reusable UI components, advanced data tables, customizable themes, and responsive layouts.",
+        "id": "dineflow-pos",
+        "title": "DineFlow POS",
+        "categoryLabel": "Full-Stack Restaurant POS",
+        "description": "A restaurant POS workspace with ordering, table management, kitchen workflows, billing, and operational reporting, built with React and ASP.NET Core.",
         "technologies": [
           "React",
           "Vite",
@@ -106,9 +110,52 @@
           "Tailwind CSS",
           "Zustand",
           "Recharts",
-          "AG Grid"
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "PostgreSQL"
         ],
-        "screenshotAlt": "Aurelia Admin dashboard homepage"
+        "screenshotAlt": "DineFlow POS restaurant workspace"
+      },
+      {
+        "id": "invoiceflow-ui",
+        "title": "InvoiceFlow UI",
+        "categoryLabel": "Premium React SaaS Dashboard",
+        "description": "A premium invoice management dashboard UI built with React and Vite. Features a modern SaaS experience with invoicing, customers, quotes, payments, expenses, analytics, reports and responsive layouts using realistic demo data.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "AG Grid",
+          "Lucide React",
+          "Vitest"
+        ],
+        "screenshotAlt": "InvoiceFlow UI dashboard homepage",
+        "overview": "InvoiceFlow UI is a premium React and Vite frontend for exploring invoice management workflows. Realistic demo data connects invoices, customers, quotes, payments, expenses, analytics and reports in a responsive SaaS interface with light and dark themes.",
+        "problemSolved": "Invoicing and day-to-day financial information can become scattered across separate screens and tools. InvoiceFlow UI brings these workflows together in a coherent demo interface so users can explore customer activity, billing and business performance in one place.",
+        "features": [
+          "Premium SaaS design system",
+          "Invoice & Quote Builder",
+          "Customer Management",
+          "Products & Services",
+          "Payments & Expenses",
+          "Dashboard Analytics",
+          "Reports & Calendar",
+          "Light/Dark Theme",
+          "Responsive Design",
+          "376+ Automated Tests"
+        ],
+        "implementation": [
+          "React 19 + Vite feature screens with React Router and Zustand demo state",
+          "Structured forms validated with React Hook Form + Zod",
+          "Recharts analytics and AG Grid data tables",
+          "Reusable Tailwind CSS components and Vitest test coverage"
+        ]
       },
       {
         "id": "invoxa",
@@ -123,6 +170,32 @@
           "pdf-lib"
         ],
         "screenshotAlt": "Invoxa dashboard homepage"
+      },
+      {
+        "id": "aurelia-admin",
+        "title": "Aurelia Admin",
+        "description": "A premium React admin dashboard template featuring interactive analytics, reusable UI components, advanced data tables, customizable themes, and responsive layouts.",
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "Tailwind CSS",
+          "Zustand",
+          "Recharts",
+          "AG Grid"
+        ],
+        "screenshotAlt": "Aurelia Admin dashboard homepage",
+        "overview": "A premium React admin dashboard template featuring interactive analytics, reusable UI components, advanced data tables, customizable themes, and responsive layouts.",
+        "architecture": [
+          "React + Vite dashboard",
+          "Reusable UI components",
+          "Interactive analytics",
+          "Responsive layouts"
+        ],
+        "features": [
+          "Advanced data tables",
+          "Customizable themes"
+        ]
       },
       {
         "id": "adhyashakti-solar",
@@ -152,7 +225,13 @@
       }
     ],
     "filterDashboards": "Dashboards",
-    "filterWebsites": "Websites"
+    "filterWebsites": "Websites",
+    "overviewLabel": "Overview",
+    "problemLabel": "Problem solved",
+    "featuresLabel": "Key features",
+    "implementationLabel": "Technical implementation",
+    "galleryLabel": "Screenshots",
+    "galleryPending": "Screenshots will be added here. The artwork above is a placeholder."
   },
   "experience": {
     "kicker": "Career Timeline",

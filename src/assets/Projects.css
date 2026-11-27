@@ -27,6 +27,7 @@
 .work-art-orbit-two { right: -3%; top: 28%; width: 88%; }
 .work-art-featured .work-art-orbit-one { background: var(--art-line); border: 0; }
 .work-art-caption { position: absolute; right: 1.5rem; bottom: 1.25rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #393048; }
+.work-art-ink + .work-art-caption { color: #ebece7; }
 .work-art-featured { padding-bottom: 3.5rem; }
 .work-featured-content h3 { font-family: var(--font-display); margin: 0.8rem 0 1.25rem; font-size: clamp(2rem, 3.7vw, 3.5rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1.1; }
 .work-featured-overview { margin: 0; color: var(--muted); line-height: 1.85; font-size: 0.93rem; }
@@ -53,10 +54,21 @@
 .work-card-content h3 { margin: 0 0 0.8rem; font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.045em; }
 .work-card-content h3 { transition: color 200ms; }
 .work-card-content > p { font-size: 0.87rem; line-height: 1.85; color: var(--muted); margin: 0; max-width: 56ch; }
+.work-card-content > .work-kicker { margin-bottom: 0.75rem; }
+.work-project-category, .work-card-content > .work-project-category { color: var(--primary); font-size: 0.8rem; margin: 0 0 0.8rem; }
+.work-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.25rem; padding-left: 1.1rem; margin: 1.25rem 0; color: var(--muted); font-size: 0.8rem; line-height: 1.65; }
+.work-highlights li, .work-tech li, .work-detail-list li { overflow-wrap: anywhere; }
+.work-highlights li::marker { color: var(--primary); }
 .work-dialog-body { overflow-y: auto; min-height: 0; padding: 0.25rem 0.25rem 0; }
 .work-dialog-body .work-art { min-height: 260px; height: 300px; border-radius: 12px; }
 .work-dialog-body .work-art-name { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-block: 1.5rem; max-width: 16ch; }
 .work-dialog-body > p { color: var(--muted); line-height: 1.85; margin-top: 1.5rem; }
+.work-detail-heading, .work-detail-section h3 { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.4; margin: 0 0 0.9rem; color: var(--text); }
+.work-detail-section { border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1.5rem; }
+.work-detail-section p, .work-detail-list { margin: 0; color: var(--muted); line-height: 1.85; }
+.work-detail-list { padding-left: 1.25rem; }
+.work-detail-list li + li { margin-top: 0.5rem; }
+.work-dialog-body > .work-gallery-notice { font-size: 0.8rem; margin-block: 0.75rem 1.5rem; }
 @media (max-width: 900px) {
   .work-featured { grid-template-columns: 1fr; gap: 2rem; }
   .work-featured-visual { min-height: 430px; }
@@ -70,6 +82,7 @@
   .work-featured { margin-bottom: 3.5rem; }
   .work-featured-visual { min-height: 360px; }
   .work-architecture { grid-template-columns: 1fr; gap: 0.6rem; }
+  .work-highlights { grid-template-columns: 1fr; }
   .work-grid { grid-template-columns: 1fr; row-gap: 3rem; }
   .work-open { height: 310px; }
   .work-art-name { font-size: 2.8rem; }
