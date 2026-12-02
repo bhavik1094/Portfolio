@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <title>Luxora E-commerce editorial storefront illustration</title>
+  <desc>Warm sand and ink illustration of sculptural shopping bags and a product tag beneath the Luxora wordmark. Decorative project artwork, not a website screenshot.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F0E8"/>
+      <stop offset="1" stop-color="#DED5C6"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="797" y1="380" x2="1189" y2="813" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41423D"/>
+      <stop offset="1" stop-color="#242723"/>
+    </linearGradient>
+    <linearGradient id="smallBag" x1="539" y1="496" x2="809" y2="855" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2EEE4"/>
+      <stop offset="1" stop-color="#C8BBA6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" rx="28" fill="url(#paper)"/>
+  <circle cx="1330" cy="280" r="316" stroke="#AC9E884D" stroke-width="2"/>
+  <circle cx="1515" cy="590" r="376" stroke="#AC9E884D" stroke-width="2"/>
+  <path d="M88 118H228M88 896H1512" stroke="#B3A48D" stroke-width="2"/>
+  <text x="88" y="183" fill="#746A5B" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="6">A CONSIDERED SHOPPING EXPERIENCE</text>
+  <text x="78" y="363" fill="#292D28" font-family="Georgia, 'Times New Roman', serif" font-size="190" letter-spacing="10">LUXORA</text>
+  <text x="94" y="428" fill="#746A5B" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="8">E-COMMERCE</text>
+  <ellipse cx="899" cy="832" rx="420" ry="42" fill="#8F806721"/>
+  <path d="M831 481V440C831 365 880 327 936 327C996 327 1041 365 1041 440V481" stroke="#333831" stroke-width="17"/>
+  <path d="M791 445L1083 425L1169 768L861 810L791 445Z" fill="#1F221F"/>
+  <path d="M1083 425L1200 484L1278 786L1169 768L1083 425Z" fill="#1F221F"/>
+  <path d="M791 445L1083 425L1169 768L861 810L791 445Z" fill="url(#bag)"/>
+  <path d="M839 481V443M1045 466V430" stroke="#857C68" stroke-width="7" stroke-linecap="round"/>
+  <path d="M815 445L1083 425L1200 484" stroke="#B8AB8A" stroke-opacity=".25" stroke-width="2"/>
+  <text x="886" y="671" transform="rotate(-6 886 671)" fill="#DDD5C3" font-family="Georgia, 'Times New Roman', serif" font-size="37" letter-spacing="9">LUXORA</text>
+  <path d="M554 622V581C554 522 592 485 641 485C694 485 731 519 731 578V607" stroke="#AD9B7D" stroke-width="12"/>
+  <path d="M519 602L766 579L819 846L566 870L519 602Z" fill="url(#smallBag)"/>
+  <path d="M766 579L821 621L869 840L819 846L766 579Z" fill="#B8A98F"/>
+  <path d="M554 625V596M734 610V582" stroke="#A08C6D" stroke-width="5" stroke-linecap="round"/>
+  <text x="585" y="765" transform="rotate(-5 585 765)" fill="#746650" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="6">LUXORA</text>
+  <path d="M1186 555L1339 572L1397 634L1298 746L1191 647L1186 555Z" fill="#C5B69B" stroke="#B5A486" stroke-width="2"/>
+  <circle cx="1214" cy="591" r="8" fill="#F1EBE0"/>
+  <path d="M1214 591C1162 554 1117 512 1071 468" stroke="#B5A486" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1260 618L1309 662M1247 633L1297 677" stroke="#837255" stroke-width="3"/>
+  <text x="93" y="950" fill="#746A5B" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="5">CATALOG / WISHLIST / CHECKOUT</text>
+  <text x="1510" y="950" text-anchor="end" fill="#746A5B" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="3">PROJECT ARTWORK</text>
+</svg>

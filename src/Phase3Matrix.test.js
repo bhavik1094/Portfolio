@@ -73,7 +73,7 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   await userEvent.click(websitesFilter);
   expect(websitesFilter).toHaveAttribute('aria-pressed', 'true');
   const projects = document.getElementById('projects');
-  await waitFor(() => expect(within(projects).getAllByRole('heading', { level: 3 })).toHaveLength(2));
+  await waitFor(() => expect(within(projects).getAllByRole('heading', { level: 3 })).toHaveLength(3));
 
   for (const key of ['namePlaceholder', 'emailPlaceholder', 'messagePlaceholder']) {
     expect(screen.getByRole('textbox', { name: i18n.t(`contact.${key}`) })).toBeRequired();

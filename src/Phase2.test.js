@@ -51,6 +51,7 @@ test('project filters expose selection and keep only matching projects', async (
   expect(filter).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: i18n.t('projects.filterAll') })).toHaveAttribute('aria-pressed', 'false');
   await waitFor(() => expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4));
+  expect(screen.queryByRole('heading', { name: 'Luxora E-commerce' })).not.toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Shree Krishna Nasta House' })).not.toBeInTheDocument();
 });
 

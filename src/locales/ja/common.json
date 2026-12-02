@@ -115,6 +115,39 @@
         ]
       },
       {
+        "id": "luxora-ecommerce",
+        "title": "Luxora E-commerce",
+        "categoryLabel": "プレミアム React EC ストアフロント",
+        "description": "Luxora は、React と Vite で構築したプレミアム React EC ストアフロントです。リアルなデモデータを使い、商品の閲覧、高度な検索と絞り込み、ウィッシュリスト、ショッピングカート、購入手続き、美しくデザインされた商品ページを備えたモダンなショッピング体験を提供します。",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript (JSX)",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Lucide React",
+          "date-fns",
+          "Vitest"
+        ],
+        "screenshotAlt": "Luxora E-commerce ストアフロントのエディトリアル風イラスト",
+        "features": [
+          "プレミアムストアフロント UI",
+          "商品カタログ",
+          "商品詳細",
+          "検索・絞り込み",
+          "ウィッシュリスト",
+          "ショッピングカート",
+          "購入手続き",
+          "レスポンシブデザイン",
+          "ライト・ダークモード",
+          "再利用可能なコンポーネント",
+          "デモデータ"
+        ]
+      },
+      {
         "id": "invoxa",
         "title": "Invoxa",
         "description": "請求書管理、財務分析、PDF 生成、顧客管理、カスタマイズ可能なビジネス設定を備えた、React 製のプレミアム請求・課金ダッシュボード。",

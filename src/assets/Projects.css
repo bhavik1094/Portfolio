@@ -42,15 +42,16 @@
 .work-links a:hover { color: var(--primary); }
 .work-links a svg:last-of-type { transition: transform 300ms var(--ease-out); }
 .work-links a:hover svg:last-of-type { transform: translate(2px, -2px); }
-.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: 4rem; align-items: start; }
-.work-card { min-width: 0; cursor: pointer; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: 4rem; align-items: stretch; }
+.work-card { display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
 .work-card:focus-within h3, .work-card:hover h3 { color: var(--primary); }
-.work-open { display: block; position: relative; width: 100%; height: clamp(290px, 30vw, 380px); border: 0; border-radius: 16px; padding: 0; color: inherit; background: none; overflow: hidden; cursor: pointer; text-align: inherit; }
+.work-open { display: block; flex-shrink: 0; position: relative; width: 100%; height: clamp(290px, 30vw, 380px); border: 0; border-radius: 16px; padding: 0; color: inherit; background: none; overflow: hidden; cursor: pointer; text-align: inherit; }
 .work-open .work-art { transition: transform 700ms var(--ease-out); }
 .work-open-arrow { position: absolute; right: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bg); color: var(--text); transform: translateY(5px); opacity: 0; transition: opacity 300ms, transform 500ms var(--ease-out); }
 .work-card:hover .work-open .work-art, .work-card:focus-within .work-open .work-art { transform: scale(1.025); }
 .work-card:hover .work-open-arrow, .work-card:focus-within .work-open-arrow { transform: translateY(0); opacity: 1; }
-.work-card-content { padding-top: 1.5rem; }
+.work-card-content { display: flex; flex-direction: column; flex: 1; padding-top: 1.5rem; }
+.work-card-content > .work-links { margin-top: auto; padding-top: 1.4rem; }
 .work-card-content h3 { margin: 0 0 0.8rem; font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.045em; }
 .work-card-content h3 { transition: color 200ms; }
 .work-card-content > p { font-size: 0.87rem; line-height: 1.85; color: var(--muted); margin: 0; max-width: 56ch; }

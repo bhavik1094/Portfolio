@@ -158,6 +158,39 @@
         ]
       },
       {
+        "id": "luxora-ecommerce",
+        "title": "Luxora E-commerce",
+        "categoryLabel": "Premium React E-commerce Storefront",
+        "description": "Luxora is a premium React e-commerce storefront built with React and Vite. It features a modern shopping experience with product browsing, advanced search and filtering, wishlist, shopping cart, checkout flow and beautifully designed product pages using realistic demo data.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript (JSX)",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Lucide React",
+          "date-fns",
+          "Vitest"
+        ],
+        "screenshotAlt": "Luxora E-commerce editorial storefront illustration",
+        "features": [
+          "Premium Storefront UI",
+          "Product Catalog",
+          "Product Details",
+          "Search & Filters",
+          "Wishlist",
+          "Shopping Cart",
+          "Checkout Flow",
+          "Responsive Design",
+          "Light & Dark Mode",
+          "Reusable Components",
+          "Demo Data"
+        ]
+      },
+      {
         "id": "invoxa",
         "title": "Invoxa",
         "description": "A premium invoice and billing dashboard built with React, featuring invoice management, financial analytics, PDF generation, client management, and customizable business settings.",

@@ -115,6 +115,39 @@
         ]
       },
       {
+        "id": "luxora-ecommerce",
+        "title": "Luxora E-commerce",
+        "categoryLabel": "Tienda e-commerce React premium",
+        "description": "Luxora es una tienda e-commerce React premium desarrollada con React y Vite. Ofrece una experiencia de compra moderna con exploración de productos, búsqueda y filtros avanzados, lista de deseos, carrito, proceso de compra y páginas de producto cuidadosamente diseñadas, utilizando datos de demostración realistas.",
+        "technologies": [
+          "React 19",
+          "Vite",
+          "JavaScript (JSX)",
+          "Tailwind CSS",
+          "React Router",
+          "Zustand",
+          "React Hook Form",
+          "Zod",
+          "Lucide React",
+          "date-fns",
+          "Vitest"
+        ],
+        "screenshotAlt": "Ilustración de estilo editorial de la tienda Luxora E-commerce",
+        "features": [
+          "Interfaz de tienda premium",
+          "Catálogo de productos",
+          "Detalles del producto",
+          "Búsqueda y filtros",
+          "Lista de deseos",
+          "Carrito de compra",
+          "Proceso de compra",
+          "Diseño adaptable",
+          "Modos claro y oscuro",
+          "Componentes reutilizables",
+          "Datos de demostración"
+        ]
+      },
+      {
         "id": "invoxa",
         "title": "Invoxa",
         "description": "Un panel premium de facturación desarrollado con React que incluye gestión de facturas, análisis financieros, generación de PDF, gestión de clientes y ajustes empresariales personalizables.",

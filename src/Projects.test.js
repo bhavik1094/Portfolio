@@ -9,6 +9,7 @@ import Projects, { ProjectArtwork } from './components/Projects';
 const expectedProjects = [
   { id: 'dineflow-pos', title: 'DineFlow POS' },
   { id: 'invoiceflow-ui', title: 'InvoiceFlow UI', liveUrl: 'https://invoiceflow-ui.vercel.app/' },
+  { id: 'luxora-ecommerce', title: 'Luxora E-commerce', liveUrl: 'https://luxora-ecommerce-template.vercel.app/' },
   { id: 'invoxa', title: 'Invoxa', liveUrl: 'https://invoxa-beige.vercel.app/' },
   { id: 'aurelia-admin', title: 'Aurelia Admin', liveUrl: 'https://aurelia-admin-five.vercel.app/' },
   { id: 'adhyashakti-solar', title: 'Adhyashakti Solar', liveUrl: 'https://adhyashakti-solar.vercel.app/' },
@@ -65,7 +66,7 @@ test('dashboard and website filters show the correct sets and restore the comple
   render(<Projects />);
   const filters = [
     { key: 'filterDashboards', titles: ['DineFlow POS', 'InvoiceFlow UI', 'Invoxa', 'Aurelia Admin'] },
-    { key: 'filterWebsites', titles: ['Adhyashakti Solar', 'Shree Krishna Nasta House'] },
+    { key: 'filterWebsites', titles: ['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House'] },
     { key: 'filterAll', titles: expectedProjects.map(({ title }) => title) },
   ];
   for (const { key, titles } of filters) {
@@ -94,7 +95,7 @@ test('changing language preserves the selected website and its filter', async ()
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
-  expect(projectTitles()).toEqual(['Adhyashakti Solar', 'Shree Krishna Nasta House']);
+  expect(projectTitles()).toEqual(['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House']);
 });
 
 test('only existing screenshot assets are requested, with editorial artwork for missing files', () => {
@@ -103,9 +104,10 @@ test('only existing screenshot assets are requested, with editorial artwork for 
   for (const { id, title } of expectedProjects) {
     const article = screen.getByRole('heading', { level: 3, name: title }).closest('article');
     const artwork = article.querySelector('.work-art');
-    if (existsSync(join(process.cwd(), 'public', 'images', 'projects', `${id}.webp`))) {
+    const imageFile = [`${id}.webp`, `${id}.svg`].find((filename) => existsSync(join(process.cwd(), 'public', 'images', 'projects', filename)));
+    if (imageFile) {
       const screenshot = within(article).getByRole('img', { name: items.find((item) => item.id === id).screenshotAlt });
-      expect(screenshot).toHaveAttribute('src', `${import.meta.env.BASE_URL}images/projects/${id}.webp`);
+      expect(screenshot).toHaveAttribute('src', `${import.meta.env.BASE_URL}images/projects/${imageFile}`);
       expect(screenshot).toHaveAttribute('loading', id === 'dineflow-pos' ? 'eager' : 'lazy');
       expect(artwork).not.toHaveAttribute('aria-hidden', 'true');
     } else {
@@ -142,11 +144,53 @@ test('InvoiceFlow displays all supplied badges and highlights and opens its comp
   for (const text of [project.overview, project.problemSolved, ...project.implementation, ...technologies, ...highlights]) {
     expect(within(dialog).getAllByText(text).length).toBeGreaterThan(0);
   }
-  if (!existsSync(join(process.cwd(), 'public/images/projects/invoiceflow-ui.webp'))) {
+  if (!['webp', 'svg'].some((extension) => existsSync(join(process.cwd(), `public/images/projects/invoiceflow-ui.${extension}`)))) {
     expect(within(dialog).getByText(i18n.t('projects.galleryPending'))).toBeVisible();
   }
   expect(within(dialog).getAllByRole('link')).toHaveLength(1);
   expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://invoiceflow-ui.vercel.app/');
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(trigger).toHaveFocus();
+});
+
+test('Luxora presents the supplied storefront features, technologies and demo scope with an accessible case study', async () => {
+  render(<Projects />);
+  const project = i18n.t('projects.items', { returnObjects: true }).find(({ id }) => id === 'luxora-ecommerce');
+  const technologies = ['React 19', 'Vite', 'JavaScript (JSX)', 'Tailwind CSS', 'React Router', 'Zustand', 'React Hook Form', 'Zod', 'Lucide React', 'date-fns', 'Vitest'];
+  const features = ['Premium Storefront UI', 'Product Catalog', 'Product Details', 'Search & Filters', 'Wishlist', 'Shopping Cart', 'Checkout Flow', 'Responsive Design', 'Light & Dark Mode', 'Reusable Components', 'Demo Data'];
+  const description = 'Luxora is a premium React e-commerce storefront built with React and Vite. It features a modern shopping experience with product browsing, advanced search and filtering, wishlist, shopping cart, checkout flow and beautifully designed product pages using realistic demo data.';
+  expect(project.technologies).toEqual(technologies);
+  expect(project.features).toEqual(features);
+  expect(project.description).toBe(description);
+  expect(project.categoryLabel).toBe('Premium React E-commerce Storefront');
+
+  const article = screen.getByRole('heading', { level: 3, name: 'Luxora E-commerce' }).closest('article');
+  expect(within(article).getByText(i18n.t('projects.featuredKicker'))).toBeVisible();
+  expect(within(article).getByText(project.categoryLabel)).toBeVisible();
+  expect(within(article).getByText(description)).toBeVisible();
+  expect(Array.from(article.querySelectorAll('.work-tech li'), (item) => item.textContent)).toEqual(technologies);
+  expect(Array.from(article.querySelectorAll('.work-highlights li'), (item) => item.textContent)).toEqual(features);
+  expect(within(article).queryByRole('link', { name: `${i18n.t('projects.github')} — Luxora E-commerce` })).not.toBeInTheDocument();
+  const liveDemo = within(article).getByRole('link', { name: `${i18n.t('projects.liveDemo')} — Luxora E-commerce` });
+  expect(liveDemo).toHaveAttribute('href', 'https://luxora-ecommerce-template.vercel.app/');
+  expect(liveDemo).toHaveAttribute('target', '_blank');
+  expect(liveDemo.rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+  await userEvent.click(liveDemo);
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+  const trigger = within(article).getByRole('button', { name: `${i18n.t('projects.viewDetails')}: Luxora E-commerce` });
+  trigger.focus();
+  await userEvent.keyboard('{Enter}');
+  const dialog = screen.getByRole('dialog', { name: 'Luxora E-commerce' });
+  expect(dialog).toHaveAttribute('aria-modal', 'true');
+  expect(within(dialog).getByRole('button', { name: i18n.t('projects.closeDetails') })).toHaveFocus();
+  expect(within(dialog).getByText(description)).toBeVisible();
+  expect(within(dialog).getByText(project.categoryLabel)).toBeVisible();
+  expect(Array.from(dialog.querySelectorAll('.work-tech li'), (item) => item.textContent)).toEqual(technologies);
+  expect(Array.from(dialog.querySelectorAll('.work-highlights li'), (item) => item.textContent)).toEqual(features);
+  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
+  expect(within(dialog).getByRole('link')).toHaveAttribute('href', liveDemo.getAttribute('href'));
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
@@ -158,7 +202,7 @@ test('DineFlow remains the primary full-stack showcase and its contact fallback 
   expect(within(primary).getByRole('heading', { name: 'DineFlow POS' })).toBeVisible();
   expect(within(primary).getAllByText('ASP.NET Core').length).toBeGreaterThan(0);
   const featuredCards = Array.from(document.querySelectorAll('.work-card')).filter((card) => within(card).queryByText(i18n.t('projects.featuredKicker')));
-  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['InvoiceFlow UI', 'Invoxa', 'Aurelia Admin']);
+  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['InvoiceFlow UI', 'Luxora E-commerce', 'Invoxa', 'Aurelia Admin']);
   await userEvent.click(within(primary).getByRole('button'));
   const dialog = screen.getByRole('dialog', { name: 'DineFlow POS' });
   const discuss = within(dialog).getByRole('link', { name: `${i18n.t('projects.discussProject')} — DineFlow POS` });

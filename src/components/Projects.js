@@ -21,6 +21,11 @@ const projectMetadata = {
   'invoiceflow-ui': {
     tone: 'violet', category: ['dashboard'], featured: true, liveUrl: 'https://invoiceflow-ui.vercel.app/',
   },
+  'luxora-ecommerce': {
+    tone: 'sand', category: ['website'], featured: true,
+    liveUrl: 'https://luxora-ecommerce-template.vercel.app/',
+    githubUrl: null, // Set the public repository URL here when it is available.
+  },
   'aurelia-admin': {
     tone: 'violet', category: ['dashboard'], featured: true, liveUrl: 'https://aurelia-admin-five.vercel.app/',
   },
@@ -37,7 +42,7 @@ const projectMetadata = {
 };
 
 // Discover existing public assets without importing or duplicating the images.
-const screenshots = new Set(Object.keys(import.meta.glob('/public/images/projects/*.webp', { eager: true })));
+const screenshots = new Set(Object.keys(import.meta.glob('/public/images/projects/*.{webp,svg}', { eager: true })));
 
 // Keep the original artwork until a real screenshot is supplied, or if it fails.
 export const ProjectArtwork = ({ project, number, featured = false }) => {
@@ -68,11 +73,13 @@ const Projects = () => {
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const featuredProject = t('projects.featured', { returnObjects: true });
-  const projects = t('projects.items', { returnObjects: true }).map((project) => ({
-    ...project, ...projectMetadata[project.id],
-    imageUrl: screenshots.has(`/public/images/projects/${project.id}.webp`)
-      ? `${import.meta.env.BASE_URL}images/projects/${project.id}.webp` : undefined,
-  }));
+  const projects = t('projects.items', { returnObjects: true }).map((project) => {
+    const imageExtension = ['webp', 'svg'].find((extension) => screenshots.has(`/public/images/projects/${project.id}.${extension}`));
+    return {
+      ...project, ...projectMetadata[project.id],
+      imageUrl: imageExtension ? `${import.meta.env.BASE_URL}images/projects/${project.id}.${imageExtension}` : undefined,
+    };
+  });
   const featuredItem = projects.find((project) => project.id === featuredProject.id);
   const featured = { ...featuredItem, ...featuredProject };
   const visibleCategories = filterCategories.filter((category) => category.id === 'all'
