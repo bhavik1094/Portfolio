@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import '../assets/Dialog.css';
 
 const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
@@ -67,7 +68,7 @@ const AccessibleDialog = ({ isOpen, onClose, titleId, children }) => {
       siblings.forEach(({ element, inert }) => {
         if (!inert) element.removeAttribute('inert');
       });
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -80,9 +81,9 @@ const AccessibleDialog = ({ isOpen, onClose, titleId, children }) => {
           onClick={(event) => {
             if (event.target === event.currentTarget) onCloseRef.current();
           }}
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial={reduceMotion ? false : { backgroundColor: 'rgba(3, 5, 7, 0)' }}
+          animate={{ backgroundColor: 'rgba(3, 5, 7, 0.82)' }}
+          exit={{ backgroundColor: 'rgba(3, 5, 7, 0)' }}
           transition={{ duration: reduceMotion ? 0 : 0.2 }}
         >
           <motion.div
@@ -92,10 +93,10 @@ const AccessibleDialog = ({ isOpen, onClose, titleId, children }) => {
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduceMotion ? false : { y: 8 }}
+            animate={{ y: 0 }}
+            exit={{ y: reduceMotion ? 0 : 4 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             {children}
           </motion.div>

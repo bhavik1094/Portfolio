@@ -50,7 +50,7 @@ test('project filters expose selection and keep only matching projects', async (
   await userEvent.click(filter);
   expect(filter).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: i18n.t('projects.filterAll') })).toHaveAttribute('aria-pressed', 'false');
-  await waitFor(() => expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4));
+  await waitFor(() => expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3));
   expect(screen.queryByRole('heading', { name: 'Luxora E-commerce' })).not.toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Shree Krishna Nasta House' })).not.toBeInTheDocument();
 });
@@ -64,8 +64,7 @@ test('project details open from the keyboard and restore focus on Escape', async
   const dialog = await screen.findByRole('dialog', { name: project.title });
   expect(dialog).toHaveAttribute('aria-modal', 'true');
   expect(within(dialog).getByText(project.description)).toBeVisible();
-  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
-  expect(within(dialog).getByRole('link')).toHaveAttribute('href', '#contact');
+  expect(within(dialog).getByRole('link', { name: /Live Demo/ })).toHaveAttribute('href', 'https://invoiceflow-ui.vercel.app/');
   expect(screen.getByRole('button', { name: i18n.t('projects.closeDetails') })).toHaveFocus();
   expect(document.body.style.overflow).toBe('hidden');
   await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
@@ -77,13 +76,12 @@ test('project details open from the keyboard and restore focus on Escape', async
 
 test('shows the featured project once in every matching filter and retains its item details', async () => {
   render(<Projects />);
-  const featured = i18n.t('projects.featured', { returnObjects: true });
-  const item = i18n.t('projects.items', { returnObjects: true }).find((project) => project.id === featured.id);
+  const [item] = i18n.t('projects.items', { returnObjects: true });
   for (const filter of ['filterAll', 'filterDashboards']) {
     await userEvent.click(screen.getByRole('button', { name: i18n.t(`projects.${filter}`) }));
     await waitFor(() => expect(screen.getAllByRole('heading', { level: 3 }).filter((heading) => heading.textContent === item.title)).toHaveLength(1));
-    expect(screen.getByRole('heading', { level: 3, name: featured.title })).toBeVisible();
-    expect(screen.getByText(featured.overview)).toBeVisible();
+    expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeVisible();
+    expect(screen.getByText(item.description)).toBeVisible();
   }
   const trigger = screen.getByRole('button', { name: `${i18n.t('projects.viewDetails')}: ${item.title}` });
   trigger.focus();

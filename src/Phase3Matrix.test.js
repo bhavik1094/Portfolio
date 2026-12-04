@@ -36,7 +36,8 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(document.documentElement).toHaveAttribute('data-reduced-motion', 'true');
   expect(document.body.classList.contains('dark')).toBe(theme === 'dark');
   expect(document.documentElement.style.colorScheme).toBe(theme);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(`${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}`);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Bhavik Patel');
+  expect(screen.getByRole('heading', { level: 2, name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}` })).toBeVisible();
   for (const section of ['about', 'projects', 'experience', 'skills', 'education', 'achievements', 'contact']) {
     expect(screen.getByRole('heading', { level: 2, name: i18n.t(`${section}.title`) })).toBeVisible();
   }

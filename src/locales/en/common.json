@@ -59,8 +59,23 @@
     "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"]
   },
   "projects": {
+    "openScreenshot": "Open full-size image: {{name}}",
+    "luxoraViews": {
+      "collection": "New Arrivals collection with filters and a four-column product grid",
+      "product": "Satin Column Dress with price, colour, size and purchase options",
+      "cart": "Shopping bag with one black satin dress and the order subtotal",
+      "checkout": "Guest checkout with delivery address and order summary",
+      "mobileHome": "Mobile homepage featuring the Effortlessly Refined menswear campaign",
+      "mobileProduct": "Mobile Satin Column Dress page with product photography and Add to Bag"
+    },
+    "invoiceViews": {
+      "builder": "New invoice with customer billing details and a running total",
+      "document": "Printable invoice INV-2026-007 with its line item and balance due",
+      "customers": "Customer directory with status filters and outstanding balances",
+      "reports": "Monthly reports comparing revenue, expenses and net income",
+      "mobile": "Mobile dashboard with quick actions, filters and revenue"
+    },
     "viewDetails": "View project",
-    "discussProject": "Discuss project",
     "artworkLabel": "Project study",
     "kicker": "Featured Work",
     "title": "Projects",
@@ -70,52 +85,7 @@
     "github": "GitHub",
     "liveDemo": "Live Demo",
     "closeDetails": "Close project details",
-    "featured": {
-      "id": "dineflow-pos",
-      "title": "DineFlow POS",
-      "overview": "A restaurant POS workspace with ordering, table management, kitchen workflows, billing, and operational reporting, built with React and ASP.NET Core.",
-      "architecture": [
-        "React + Vite frontend",
-        "ASP.NET Core REST API",
-        "Entity Framework Core + PostgreSQL",
-        "Role-aware operational workflows"
-      ],
-      "features": [
-        "Ordering & table management",
-        "Kitchen workflows",
-        "Billing & operational reports"
-      ],
-      "technologies": [
-        "React",
-        "Vite",
-        "JavaScript",
-        "Tailwind CSS",
-        "Zustand",
-        "Recharts",
-        "ASP.NET Core",
-        "Entity Framework Core",
-        "PostgreSQL"
-      ]
-    },
     "items": [
-      {
-        "id": "dineflow-pos",
-        "title": "DineFlow POS",
-        "categoryLabel": "Full-Stack Restaurant POS",
-        "description": "A restaurant POS workspace with ordering, table management, kitchen workflows, billing, and operational reporting, built with React and ASP.NET Core.",
-        "technologies": [
-          "React",
-          "Vite",
-          "JavaScript",
-          "Tailwind CSS",
-          "Zustand",
-          "Recharts",
-          "ASP.NET Core",
-          "Entity Framework Core",
-          "PostgreSQL"
-        ],
-        "screenshotAlt": "DineFlow POS restaurant workspace"
-      },
       {
         "id": "invoiceflow-ui",
         "title": "InvoiceFlow UI",
@@ -135,7 +105,7 @@
           "Lucide React",
           "Vitest"
         ],
-        "screenshotAlt": "InvoiceFlow UI dashboard homepage",
+        "screenshotAlt": "InvoiceFlow UI dashboard with revenue, paid invoices and pending payments",
         "overview": "InvoiceFlow UI is a premium React and Vite frontend for exploring invoice management workflows. Realistic demo data connects invoices, customers, quotes, payments, expenses, analytics and reports in a responsive SaaS interface with light and dark themes.",
         "problemSolved": "Invoicing and day-to-day financial information can become scattered across separate screens and tools. InvoiceFlow UI brings these workflows together in a coherent demo interface so users can explore customer activity, billing and business performance in one place.",
         "features": [
@@ -175,7 +145,7 @@
           "date-fns",
           "Vitest"
         ],
-        "screenshotAlt": "Luxora E-commerce editorial storefront illustration",
+        "screenshotAlt": "Luxora E-commerce homepage featuring the Timeless Elegance fashion campaign",
         "features": [
           "Premium Storefront UI",
           "Product Catalog",
@@ -264,7 +234,17 @@
     "featuresLabel": "Key features",
     "implementationLabel": "Technical implementation",
     "galleryLabel": "Screenshots",
-    "galleryPending": "Screenshots will be added here. The artwork above is a placeholder."
+    "galleryPending": "Screenshots will be added here. The artwork above is a placeholder.",
+    "showcaseLabel": "Interactive project showcase",
+    "scrollHint": "Scroll to explore",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "skipShowcase": "Skip showcase",
+    "showcaseHelp": "Use the arrow keys to explore projects. Home and End move to the first and last project.",
+    "decorativePreview": "Decorative project artwork",
+    "screenshotLabel": "Project screenshot",
+    "projectPosition": "Project {{current}} of {{total}}",
+    "technologiesLabel": "Technologies"
   },
   "experience": {
     "kicker": "Career Timeline",
@@ -395,7 +375,7 @@
   "contact": {
     "sending": "Sending…",
     "fallbackNotice": "Your email app has opened with your message. Please send it there.",
-    "introLink": "Book a 15-minute intro on LinkedIn",
+    "introLink": "Request a 15-minute intro on LinkedIn",
     "kicker": "Available Remotely",
     "title": "Let's build scalable products together.",
     "subtitle": "Available for remote full-stack engineering opportunities.",

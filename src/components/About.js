@@ -1,12 +1,11 @@
-import React, { lazy, Suspense, useEffect, useRef } from 'react';
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import { Reveal, SectionHeading } from './Editorial';
 import '../assets/About.css';
-
-// Keep the player and illustration data out of the initial route bundle.
-const AboutIllustration = lazy(() => import('./AboutIllustration'));
+import Portrait from './Portrait';
 
 const AboutStat = ({ text }) => {
   const ref = useRef(null);
@@ -33,31 +32,27 @@ const AboutStat = ({ text }) => {
 
 const About = () => {
   const { t } = useTranslation();
-  const reducedMotion = useReducedMotion();
-  const illustrationRef = useRef(null);
-  const loadIllustration = useInView(illustrationRef, { once: true, margin: '500px 0px' });
-  const illustrationVisible = useInView(illustrationRef, { amount: 0.2 });
   const stats = t('about.stats', { returnObjects: true });
   const paragraphs = t('about.paragraphs', { returnObjects: true });
 
   return <section className="editorial-section p2-about" id="about" aria-labelledby="about-title">
     <div className="portfolio-container">
-      <SectionHeading number="01" kicker={t('hero.avatarRole')} title={t('about.title')} id="about-title" />
+      <SectionHeading kicker={t('hero.avatarRole')} title={t('about.title')} id="about-title" />
       <div className="about-editorial-grid">
-        <Reveal className="about-visual">
-          <div className="about-illustration" ref={illustrationRef} aria-hidden="true">
-            {loadIllustration && <Suspense fallback={null}>
-              <AboutIllustration reducedMotion={reducedMotion} visible={illustrationVisible} />
-            </Suspense>}
-          </div>
-          <p className="about-availability"><span aria-hidden="true" />{t('about.badge')}</p>
-          <a href="#contact" className="editorial-text-link">{t('about.hireMe')}<HiArrowUpRight aria-hidden="true" /></a>
-        </Reveal>
-        <Reveal className="about-biography" delay={0.08}>
+        <Reveal className="about-biography" variant="slide">
           {paragraphs.map((paragraph, index) => <p className={index === 0 ? 'about-lead' : undefined} key={paragraph}>{paragraph}</p>)}
         </Reveal>
+        <Reveal className="about-visual" variant="depth">
+          <figure className="about-portrait">
+            <span className="about-portrait-rule" aria-hidden="true" />
+            <Portrait alt="Bhavik Patel" width="1086" height="1448" loading="lazy" decoding="async" />
+            <figcaption><span>Bhavik Patel</span><small>{t('hero.avatarStack')}</small></figcaption>
+          </figure>
+          <div className="about-portrait-footer"><p className="about-availability"><span aria-hidden="true" />{t('about.badge')}</p>
+            <a href="#contact" className="editorial-text-link">{t('about.hireMe')}<HiArrowUpRight aria-hidden="true" /></a></div>
+        </Reveal>
       </div>
-      <Reveal className="about-statistics" delay={0.12}>{stats.map((stat) => <AboutStat key={stat} text={stat} />)}</Reveal>
+      <Reveal className="about-statistics" delay={0.12} variant="line">{stats.map((stat) => <AboutStat key={stat} text={stat} />)}</Reveal>
     </div>
   </section>;
 };

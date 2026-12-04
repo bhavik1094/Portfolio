@@ -1,51 +1,59 @@
-/* Shared foundations. Section-specific compositions remain in their own stylesheets. */
+@import './cinematic.css';
+.profile-picture { display: contents; }
+
+/* One material palette shared by every scene and its accessible fallback. */
 :root {
-  --bg: #f7f7f3;
-  --bg-2: #f0f0ec;
-  --bg-3: #e8e8e3;
+  --bg: #f5f4f0;
+  --bg-2: #ebeae6;
+  --bg-3: #deded8;
   --card: #ffffff;
   --card-hover: #ffffff;
-  --header-bg: rgba(255, 255, 252, 0.94);
-  --text: #171719;
-  --muted: #66666e;
-  --primary: #6f55c9;
-  --accent: #6f55c9;
+  --header-bg: rgba(245, 244, 240, 0.92);
+  --text: #171b1e;
+  --muted: #606668;
+  --primary: #795c3c;
+  --accent: #795c3c;
   --on-accent: #ffffff;
-  --accent-soft: #ece8fa;
-  --border: #deded9;
-  --border-strong: #bcbcb6;
+  --accent-soft: #e8dfd2;
+  --border: #d3d3cd;
+  --border-strong: #9a9d99;
   --shadow: 0 20px 60px -24px #17171920;
   --font-body: 'Inter', 'Nirmala UI', 'Yu Gothic', system-ui, sans-serif;
   --font-display: 'Manrope', 'Nirmala UI', 'Yu Gothic', system-ui, sans-serif;
-  --font-hero: 'Antonio', Impact, 'Arial Narrow', sans-serif;
-  --content-width: 1280px;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section-space: clamp(5rem, 9vw, 9rem);
+  --font-hero: 'Manrope', 'Nirmala UI', 'Yu Gothic', system-ui, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --content-width: 1560px;
+  --gutter: clamp(1.25rem, 5.5vw, 6.5rem);
+  --section-space: clamp(6rem, 12vw, 12rem);
+  --metal: #656d72;
+  --surface-sheen: linear-gradient(135deg, #ffffff80, #ffffff00 40%, #6c6f7610);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 body.dark {
-  --bg: #141416;
-  --bg-2: #1c1c20;
-  --bg-3: #242429;
-  --card: #1c1c20;
-  --card-hover: #25252b;
-  --header-bg: rgba(28, 28, 32, 0.95);
-  --text: #f4f3ed;
-  --muted: #b0afb8;
-  --primary: #a894f4;
-  --accent: #a894f4;
-  --on-accent: #171719;
-  --accent-soft: #302842;
-  --border: #35353c;
-  --border-strong: #5e5e68;
-  --shadow: 0 24px 70px -24px #00000070;
+  --bg: #090a0b;
+  --bg-2: #111315;
+  --bg-3: #1b1f22;
+  --card: #121517;
+  --card-hover: #1b1f22;
+  --header-bg: rgba(14, 16, 18, 0.91);
+  --text: #edece6;
+  --muted: #aaa9a5;
+  --primary: #c9a77d;
+  --accent: #c9a77d;
+  --on-accent: #090a0b;
+  --accent-soft: #29231c;
+  --border: #292d30;
+  --border-strong: #565c60;
+  --metal: #adb4ba;
+  --surface-sheen: linear-gradient(135deg, #ffffff0d, #ffffff00 40%, #ffffff04);
+  --shadow: 0 30px 90px -24px #000000a0;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { position: relative; scroll-behavior: smooth; scroll-padding-top: 110px; }
 body, body.dark { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-body::before { content: none; }
+body::before { content: ''; position: fixed; inset: 0; z-index: 5500; pointer-events: none; opacity: 0.027; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -56,15 +64,16 @@ button, a, input, textarea, select { touch-action: manipulation; }
 #main-content:focus { outline: none; }
 [data-navigation-focus]:focus { outline: none; }
 .portfolio-container { width: 100%; max-width: var(--content-width); margin-inline: auto; padding-inline: var(--gutter); }
+main { overflow: clip; }
 .portfolio-container :where(div, article, figure, header, form) { min-width: 0; }
-main > section:not(.editorial-hero) { padding-block: var(--section-space); }
+main > :where(section:not(.editorial-hero)) { padding-block: var(--section-space); }
 main > .p2-working { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 .section-heading { max-width: 780px; margin: 0 auto 3rem; text-align: center; }
 .section-heading p { margin: 1rem auto 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
 .section-title, .about-heading { font-family: var(--font-display); color: var(--text); font-size: clamp(2.4rem, 4.6vw, 4.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.055em; margin: 0.75rem 0 0; }
 .section-kicker, .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
 .text-gradient-blue, .text-gradient-orange, .text-gradient-green, .text-gradient-purple { background: none; -webkit-text-fill-color: currentColor; color: var(--text); }
-.glass-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; box-shadow: none; }
+.glass-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; box-shadow: none; }
 .glass-card:hover { border-color: var(--border-strong); box-shadow: none; }
 .availability-badge { animation: none; }
 .button, .hire-button, .project-actions a { font-weight: 500; box-shadow: none; }

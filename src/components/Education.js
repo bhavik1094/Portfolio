@@ -16,7 +16,7 @@ const Education = () => {
   const items = t('education.items', { returnObjects: true });
   return <section className="editorial-section p2-education" id="education" aria-labelledby="education-title">
     <div className="portfolio-container">
-      <SectionHeading number="06" kicker={t('education.kicker')} title={t('education.title')} id="education-title" />
+      <SectionHeading kicker={t('education.kicker')} title={t('education.title')} id="education-title" />
       <div className="academic-list">
         {items.map((item, index) => <Reveal as="article" className="academic-entry" key={item.degree} delay={index * 0.06}>
           <div className="academic-meta">

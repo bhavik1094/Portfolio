@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from 'framer-motion';
+import { motion, useAnimationFrame, useInView, useMotionValue } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import { HiPause, HiPlay } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import { Reveal } from './Editorial';

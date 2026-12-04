@@ -7,7 +7,6 @@ import i18n, { supportedLanguages } from './i18n';
 import Projects, { ProjectArtwork } from './components/Projects';
 
 const expectedProjects = [
-  { id: 'dineflow-pos', title: 'DineFlow POS' },
   { id: 'invoiceflow-ui', title: 'InvoiceFlow UI', liveUrl: 'https://invoiceflow-ui.vercel.app/' },
   { id: 'luxora-ecommerce', title: 'Luxora E-commerce', liveUrl: 'https://luxora-ecommerce-template.vercel.app/' },
   { id: 'invoxa', title: 'Invoxa', liveUrl: 'https://invoxa-beige.vercel.app/' },
@@ -33,18 +32,16 @@ test.each(supportedLanguages.map(({ value }) => value))('%s preserves the showca
   expect(screen.getByRole('group', { name: i18n.t('projects.title') }).querySelectorAll('button')).toHaveLength(3);
   const items = i18n.t('projects.items', { returnObjects: true });
   expect(items.map(({ id, title }) => ({ id, title }))).toEqual(expectedProjects.map(({ id, title }) => ({ id, title })));
-  const featured = i18n.t('projects.featured', { returnObjects: true });
-  expect(featured.id).toBe('dineflow-pos');
-  expect(featured.title).toBe(items[0].title);
-  expect(featured.overview).toBe(items[0].description);
-  expect(featured.technologies).toEqual(items[0].technologies);
+  const primary = document.querySelector('#projects article');
+  expect(primary).toHaveClass('work-featured');
+  expect(within(primary).getByRole('heading', { name: 'InvoiceFlow UI' })).toBeVisible();
   for (const item of items) expect(item.screenshotAlt).toEqual(expect.stringContaining(item.title));
 
   for (const project of expectedProjects) {
     const article = screen.getByRole('heading', { level: 3, name: project.title }).closest('article');
     expect(within(article).getByRole('button', { name: `${i18n.t('projects.viewDetails')}: ${project.title}` })).toBeEnabled();
-    const destination = within(article).getByRole('link', { name: `${i18n.t(project.liveUrl ? 'projects.liveDemo' : 'projects.discussProject')} — ${project.title}` });
-    expect(destination).toHaveAttribute('href', project.liveUrl || '#contact');
+    const destination = within(article).getByRole('link', { name: `${i18n.t('projects.liveDemo')} — ${project.title}` });
+    expect(destination).toHaveAttribute('href', project.liveUrl);
     const links = within(article).getAllByRole('link');
     for (const link of links.filter((link) => link.getAttribute('href').startsWith('https://'))) {
       expect(link).toHaveAttribute('target', '_blank');
@@ -52,7 +49,7 @@ test.each(supportedLanguages.map(({ value }) => value))('%s preserves the showca
     }
     if (project.id === 'shree-krishna-nasta-house') {
       expect(links).toHaveLength(2);
-      expect(within(article).getByRole('link', { name: `${i18n.t('projects.github')} — ${project.title}` })).toHaveAttribute('href', 'https://github.com/bhavik1094');
+      expect(within(article).getByRole('link', { name: `${i18n.t('projects.github')} — ${project.title}` })).toHaveAttribute('href', 'https://github.com/bhavik1094/shreekrishnanastahouse');
     } else {
       expect(links).toHaveLength(1);
       expect(within(article).queryByRole('link', { name: `${i18n.t('projects.github')} — ${project.title}` })).not.toBeInTheDocument();
@@ -65,13 +62,15 @@ test.each(supportedLanguages.map(({ value }) => value))('%s preserves the showca
 test('dashboard and website filters show the correct sets and restore the complete lineup', async () => {
   render(<Projects />);
   const filters = [
-    { key: 'filterDashboards', titles: ['DineFlow POS', 'InvoiceFlow UI', 'Invoxa', 'Aurelia Admin'] },
+    { key: 'filterDashboards', titles: ['InvoiceFlow UI', 'Invoxa', 'Aurelia Admin'] },
     { key: 'filterWebsites', titles: ['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House'] },
     { key: 'filterAll', titles: expectedProjects.map(({ title }) => title) },
   ];
   for (const { key, titles } of filters) {
     await userEvent.click(screen.getByRole('button', { name: i18n.t(`projects.${key}`) }));
     await waitFor(() => expect(projectTitles()).toEqual(titles));
+    expect(Array.from(document.querySelectorAll('.work-row-index'), el => el.textContent))
+      .toEqual(titles.map((_, index) => String(index + 1).padStart(2, '0')));
     for (const filter of filters) {
       expect(screen.getByRole('button', { name: i18n.t(`projects.${filter.key}`) })).toHaveAttribute('aria-pressed', String(filter.key === key));
     }
@@ -108,11 +107,17 @@ test('only existing screenshot assets are requested, with editorial artwork for 
     if (imageFile) {
       const screenshot = within(article).getByRole('img', { name: items.find((item) => item.id === id).screenshotAlt });
       expect(screenshot).toHaveAttribute('src', `${import.meta.env.BASE_URL}images/projects/${imageFile}`);
-      expect(screenshot).toHaveAttribute('loading', id === 'dineflow-pos' ? 'eager' : 'lazy');
-      expect(artwork).not.toHaveAttribute('aria-hidden', 'true');
+      expect(screenshot).toHaveAttribute('loading', id === 'invoiceflow-ui' ? 'eager' : 'lazy');
+      expect(screenshot.closest('[aria-hidden="true"]')).toBeNull();
     } else {
       expect(within(article).queryByRole('img')).not.toBeInTheDocument();
       expect(artwork).toHaveAttribute('aria-hidden', 'true');
+      const cover = artwork.querySelector('.work-cover');
+      expect(cover).toHaveAttribute('alt', '');
+      expect(cover).toHaveAttribute('src', `${import.meta.env.BASE_URL}media/covers/${id}.webp`);
+      expect(existsSync(join(process.cwd(), 'public', 'media', 'covers', `${id}.webp`))).toBe(true);
+      expect(artwork).toHaveTextContent(i18n.t('projects.decorativePreview'));
+      fireEvent.error(cover);
       expect(artwork).toHaveTextContent(title);
     }
   }
@@ -144,11 +149,16 @@ test('InvoiceFlow displays all supplied badges and highlights and opens its comp
   for (const text of [project.overview, project.problemSolved, ...project.implementation, ...technologies, ...highlights]) {
     expect(within(dialog).getAllByText(text).length).toBeGreaterThan(0);
   }
-  if (!['webp', 'svg'].some((extension) => existsSync(join(process.cwd(), `public/images/projects/invoiceflow-ui.${extension}`)))) {
-    expect(within(dialog).getByText(i18n.t('projects.galleryPending'))).toBeVisible();
-  }
-  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
-  expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://invoiceflow-ui.vercel.app/');
+  const gallery = dialog.querySelector('.work-case-gallery');
+  const views = within(gallery).getAllByRole('img');
+  expect(views.map(image => image.src.split('/').pop())).toEqual([
+    'invoiceflow-ui.webp', 'invoiceflow-ui-new-invoice.webp', 'invoiceflow-ui-invoice-preview.webp',
+    'invoiceflow-ui-customers.webp', 'invoiceflow-ui-reports.webp', 'invoiceflow-ui-mobile-dashboard.webp',
+  ]);
+  expect(new Set(views.map(image => image.alt)).size).toBe(6);
+  expect(within(gallery).getAllByRole('link').map(link => link.href)).toEqual(views.map(image => image.src));
+  expect(within(dialog).queryByText(i18n.t('projects.galleryPending'))).not.toBeInTheDocument();
+  expect(within(dialog).getByRole('link', { name: /Live Demo/ })).toHaveAttribute('href', 'https://invoiceflow-ui.vercel.app/');
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
@@ -189,31 +199,40 @@ test('Luxora presents the supplied storefront features, technologies and demo sc
   expect(within(dialog).getByText(project.categoryLabel)).toBeVisible();
   expect(Array.from(dialog.querySelectorAll('.work-tech li'), (item) => item.textContent)).toEqual(technologies);
   expect(Array.from(dialog.querySelectorAll('.work-highlights li'), (item) => item.textContent)).toEqual(features);
-  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
-  expect(within(dialog).getByRole('link')).toHaveAttribute('href', liveDemo.getAttribute('href'));
+  expect(within(dialog).getByRole('link', { name: liveDemo.textContent })).toHaveAttribute('href', liveDemo.getAttribute('href'));
+  const gallery = within(dialog.querySelector('.work-case-gallery'));
+  const images = gallery.getAllByRole('img');
+  expect(images.map(image => image.src.split('/').pop())).toEqual(
+    ['', '-collection', '-product-detail', '-cart-drawer', '-checkout', '-mobile-home', '-mobile-product']
+      .map(suffix => 'luxora-ecommerce' + suffix + '.webp')
+  );
+  expect(new Set(images.map(image => image.alt)).size).toBe(7);
+  expect(gallery.getAllByRole('link').map(link => link.href)).toEqual(images.map(image => image.src));
+  expect(within(dialog).queryByText(i18n.t('projects.galleryPending'))).not.toBeInTheDocument();
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
 });
 
-test('DineFlow remains the primary full-stack showcase and its contact fallback closes the dialog', async () => {
+test('the primary scene loads the dashboard first and tolerates missing support and hero images', () => {
   render(<Projects />);
   const primary = document.querySelector('.work-featured');
-  expect(within(primary).getByRole('heading', { name: 'DineFlow POS' })).toBeVisible();
-  expect(within(primary).getAllByText('ASP.NET Core').length).toBeGreaterThan(0);
+  expect(within(primary).getByRole('heading', { name: 'InvoiceFlow UI' })).toBeVisible();
+  const dashboard = primary.querySelector('.invoice-dashboard img');
+  expect(dashboard).toHaveAttribute('loading', 'eager');
+  expect(primary.querySelectorAll('.invoice-layer')).toHaveLength(6);
+  fireEvent.error(primary.querySelector('.invoice-customers img'));
+  expect(primary.querySelectorAll('.invoice-layer')).toHaveLength(5);
+  expect(dashboard).toBeVisible();
+  fireEvent.error(dashboard);
+  expect(primary.querySelector('.work-art')).toHaveTextContent('InvoiceFlow UI');
   const featuredCards = Array.from(document.querySelectorAll('.work-card')).filter((card) => within(card).queryByText(i18n.t('projects.featuredKicker')));
-  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['InvoiceFlow UI', 'Luxora E-commerce', 'Invoxa', 'Aurelia Admin']);
-  await userEvent.click(within(primary).getByRole('button'));
-  const dialog = screen.getByRole('dialog', { name: 'DineFlow POS' });
-  const discuss = within(dialog).getByRole('link', { name: `${i18n.t('projects.discussProject')} — DineFlow POS` });
-  expect(discuss).toHaveAttribute('href', '#contact');
-  await userEvent.click(discuss);
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['Luxora E-commerce', 'Invoxa', 'Aurelia Admin']);
 });
 
 test.each([false, true])('an authentic screenshot has descriptive alt text and falls back safely on failure (featured: %s)', (featured) => {
   const project = {
-    id: 'invoxa', title: 'Invoxa', tone: 'ink', technologies: ['React', 'TypeScript'],
+    id: 'invoxa', title: 'Invoxa', tone: 'sage', technologies: ['React', 'TypeScript'],
     imageUrl: '/Portfolio/images/projects/invoxa.webp', screenshotAlt: 'Invoxa invoice dashboard',
   };
   const { container } = render(<ProjectArtwork project={project} number={2} featured={featured} />);

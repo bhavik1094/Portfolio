@@ -1,0 +1,95 @@
+.luxora-title-word { white-space: nowrap; }
+.work-device-plane.device-luxora {
+  width: 96%;
+  max-width: min(985px, calc((100svh - 270px) * 1.55));
+  aspect-ratio: 1.55;
+}
+.luxora-campaign {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+.luxora-campaign::before {
+  content: '';
+  position: absolute;
+  inset: -3% -3% -4%;
+  border-radius: 3px;
+  background:
+    linear-gradient(112deg, transparent 31%, #c1976630 45%, #654b3210 61%, transparent 75%),
+    radial-gradient(ellipse at 70% 44%, #423427, #211c19 58%, #151312);
+  transform: translateZ(-100px);
+}
+.luxora-floor {
+  position: absolute;
+  left: 3%; right: 3%; bottom: 2%; height: 17%;
+  background: radial-gradient(ellipse, #0b0907d9, #58412b4a 40%, transparent 72%);
+  transform: translateY(calc(var(--luxora-travel, 0) * 8px));
+}
+.luxora-frame {
+  --depth: 0px;
+  --retreat: 20px;
+  --slide: 0px;
+  --turn: 0deg;
+  --settle: 0deg;
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  padding: 1px;
+  background: linear-gradient(105deg, #97816a, #473b32 48%, #b49778);
+  box-shadow: 1px 2px 0 #40372f, 2px 8px 15px -7px #050403c7;
+  border-radius: 2px;
+  transform: translate3d(calc(var(--luxora-travel, 0) * var(--slide)), 0,
+    calc(var(--depth) - var(--luxora-travel, 0) * var(--retreat)))
+    rotateY(calc(var(--turn) + var(--luxora-travel, 0) * var(--settle)));
+}
+.luxora-frame img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.luxora-collection { left: 1%; top: 6%; width: 23%; --depth: -35px; --turn: 6deg; --slide: -20px; }
+.luxora-checkout { left: 29%; top: 2%; width: 23%; --depth: -67px; --turn: -5deg; --slide: 9px; }
+.luxora-cart { left: 56%; top: 7%; width: 6.5%; --depth: -23px; --slide: 13px; }
+.luxora-home {
+  left: 1%; top: 34%; width: 69%;
+  --depth: 14px; --retreat: 64px; --settle: -3deg;
+  padding: clamp(3px, .34vw, 6px);
+  border: 1px solid #837260;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #282420 12%, #a88f70 43%, #38322d 50%, #1b1917 76%);
+  background-size: 155% 100%;
+  background-position: var(--glint, 50%) center;
+  box-shadow: 1px 2px 0 #6c6052, 1px 4px 0 #27221e, 0 12px 25px -10px #060503bf;
+}
+.luxora-home img { border-radius: 2px; }
+.luxora-home::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 3px); left: 38%; width: 24%; height: 22%;
+  background: linear-gradient(98deg, #4e453c, #ab9880 45%, #615347 54%, #302b26 85%);
+  clip-path: polygon(38% 0, 64% 0, 68% 87%, 96% 90%, 100% 96%, 99% 100%, 0 100%, 1% 94%, 31% 87%);
+}
+.luxora-product { width: 31%; top: 10%; right: 2%; --depth: 12px; --retreat: 74px; --turn: -8deg; --settle: 13deg; --slide: 16px; }
+.luxora-mobileHome, .luxora-mobileProduct {
+  padding: 3px;
+  border: 1px solid #a28c76;
+  border-radius: clamp(7px, .9vw, 15px);
+  background: linear-gradient(115deg, #918371, #2f2822 30%, #211d19 76%, #ab977f);
+  box-shadow: 2px 1px #39312b, 0 8px 12px #120d0980;
+}
+.luxora-mobileHome { width: 15.5%; right: 1%; bottom: 1%; --depth: 39px; --slide: 14px; --turn: -5deg; }
+.luxora-mobileProduct { display: none; }
+.work-open:has(.luxora-campaign) { background: #191613; }
+.work-open > .luxora-campaign { width: 92%; height: auto; aspect-ratio: 1.55; margin: auto; }
+.work-gallery-frame:has(img[src*="luxora-ecommerce-cart-drawer"]) { width: min(100%, 230px); justify-self: center; }
+.work-gallery-mobile:has(img[src*="luxora-ecommerce-mobile"]) { width: min(100%, 280px); }
+@media (max-width: 600px) {
+  .work-open:has(.luxora-campaign) { aspect-ratio: 1.22; }
+  .work-open > .luxora-campaign { width: 93%; aspect-ratio: 1.15; }
+  .work-open .luxora-frame { display: none; }
+  .work-open .luxora-mobileHome { display: block; width: 37%; left: 9%; bottom: 8%; --turn: 3deg; }
+  .work-open .luxora-mobileProduct { display: block; width: 34%; right: 11%; bottom: 4%; --depth: 13px; --turn: -4deg; }
+  .work-open .luxora-campaign:not(:has(.luxora-mobileHome, .luxora-mobileProduct)) .luxora-home { display: block; left: 4%; top: 24%; width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luxora-frame { transform: none; }
+}

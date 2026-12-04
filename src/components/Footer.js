@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { HiArrowUp } from 'react-icons/hi2';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import { useTranslation } from 'react-i18next';
 import { Reveal } from './Editorial';
 import '../assets/Footer.css';

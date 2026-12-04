@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaCopy, FaCheck } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import { useTranslation } from 'react-i18next';
 import { Reveal, SectionHeading } from './Editorial';
 import '../assets/Contact.css';
@@ -104,7 +105,7 @@ const Contact = () => {
 
   return <section className="editorial-section p2-contact" id="contact" aria-labelledby="contact-title">
     <div className="portfolio-container">
-      <SectionHeading number="09" kicker={t('contact.kicker')} title={t('contact.title')} id="contact-title" />
+      <SectionHeading kicker={t('contact.kicker')} title={t('contact.title')} id="contact-title" />
       <div className="p2-contact-layout">
         <Reveal className="p2-contact-direct">
           <h3>{t('contact.directLinks')}</h3>
@@ -117,29 +118,29 @@ const Contact = () => {
               {isCopied ? <FaCheck aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
             </button>
           </div>
+          <a href="https://linkedin.com/in/bhavik1094" target="_blank" rel="noreferrer" className="editorial-text-link p2-contact-intro-link">
+            {t('contact.introLink')}<HiArrowUpRight aria-hidden="true" />
+          </a>
           <div className="p2-contact-socials">
             <a href={`mailto:${emailAddress}`}><FaEnvelope aria-hidden="true" />{t('contact.email')}<HiArrowUpRight aria-hidden="true" /></a>
             <a href="https://linkedin.com/in/bhavik1094" target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true" />{t('contact.linkedIn')}<HiArrowUpRight aria-hidden="true" /></a>
             <a href="https://github.com/bhavik1094" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />{t('contact.github')}<HiArrowUpRight aria-hidden="true" /></a>
           </div>
-          <a href="https://linkedin.com/in/bhavik1094" target="_blank" rel="noreferrer" className="editorial-text-link p2-contact-intro-link">
-            {t('contact.introLink', 'Book a 15-minute intro on LinkedIn')}<HiArrowUpRight aria-hidden="true" />
-          </a>
         </Reveal>
 
         <Reveal delay={0.08} className="p2-contact-form-wrap">
           <form className="p2-contact-form" onSubmit={handleSubmit} aria-busy={isSubmitting} aria-label={t('contact.send')}>
             <div className="p2-contact-field">
-              <label htmlFor="contact-name"><span aria-hidden="true">01 /</span>{t('contact.namePlaceholder')}</label>
-              <input id="contact-name" type="text" name="name" autoComplete="name" placeholder={t('contact.namePlaceholder')} value={form.name} onChange={handleChange} required />
+              <label htmlFor="contact-name">{t('contact.namePlaceholder')}</label>
+              <input id="contact-name" type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} required />
             </div>
             <div className="p2-contact-field">
-              <label htmlFor="contact-email"><span aria-hidden="true">02 /</span>{t('contact.emailPlaceholder')}</label>
-              <input id="contact-email" type="email" name="email" autoComplete="email" placeholder={t('contact.emailPlaceholder')} value={form.email} onChange={handleChange} required />
+              <label htmlFor="contact-email">{t('contact.emailPlaceholder')}</label>
+              <input id="contact-email" type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} required />
             </div>
             <div className="p2-contact-field">
-              <label htmlFor="contact-message"><span aria-hidden="true">03 /</span>{t('contact.messagePlaceholder')}</label>
-              <textarea id="contact-message" name="message" placeholder={t('contact.messagePlaceholder')} rows="4" value={form.message} onChange={handleChange} required />
+              <label htmlFor="contact-message">{t('contact.messagePlaceholder')}</label>
+              <textarea id="contact-message" name="message" rows="4" value={form.message} onChange={handleChange} required />
             </div>
             {hasError && <p className="p2-contact-error" role="alert">{t('contact.requiredError')}</p>}
             <div className="p2-contact-submit-row">

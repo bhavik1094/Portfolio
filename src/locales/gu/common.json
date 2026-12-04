@@ -16,8 +16,23 @@
     "pause": "એનિમેશન થોભાવો",
     "resume": "એનિમેશન ચાલુ કરો", "kicker": "હાલમાં કામ કરું છું", "title": "આધુનિક product stack", "ariaLabel": "હાલની technologies", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
+    "openScreenshot": "પૂર્ણ કદમાં છબી ખોલો: {{name}}",
+    "luxoraViews": {
+      "collection": "નવી આવકનું કલેક્શન, ફિલ્ટર અને ચાર કૉલમમાં ઉત્પાદનો",
+      "product": "સાટિન ડ્રેસની કિંમત, રંગ, સાઇઝ અને ખરીદીના વિકલ્પો",
+      "cart": "શૉપિંગ બૅગમાં એક કાળો સાટિન ડ્રેસ અને પેટાસરવાળો",
+      "checkout": "મહેમાન તરીકે ચેકઆઉટ માટે ડિલિવરીનું સરનામું અને ઑર્ડરનો સારાંશ",
+      "mobileHome": "મોબાઇલ હોમપેજ પર પુરુષોના વસ્ત્રોનું Effortlessly Refined અભિયાન",
+      "mobileProduct": "મોબાઇલ પર સાટિન ડ્રેસના ફોટા અને બૅગમાં ઉમેરવાનું બટન"
+    },
+    "invoiceViews": {
+      "builder": "ગ્રાહકની બિલિંગ વિગતો અને કુલ રકમ સાથે નવું ઇન્વૉઇસ",
+      "document": "ઇન્વૉઇસ INV-2026-007નું પ્રિન્ટ દૃશ્ય, વસ્તુ અને બાકી રકમ સાથે",
+      "customers": "સ્થિતિ પ્રમાણે ફિલ્ટર અને બાકી રકમ સાથે ગ્રાહકોની યાદી",
+      "reports": "આવક, ખર્ચ અને ચોખ્ખી આવકની સરખામણી કરતા માસિક અહેવાલો",
+      "mobile": "ઝડપી ક્રિયાઓ, ફિલ્ટર અને આવક સાથે મોબાઇલ ડેશબોર્ડ"
+    },
     "viewDetails": "પ્રોજેક્ટ જુઓ",
-    "discussProject": "પ્રોજેક્ટ વિશે ચર્ચા કરો",
     "artworkLabel": "પ્રોજેક્ટ અભ્યાસ",
     "filterAll": "બધા પ્રોજેક્ટ",
     "kicker": "Featured Work",
@@ -27,52 +42,7 @@
     "github": "GitHub",
     "liveDemo": "Live Demo",
     "closeDetails": "પ્રોજેક્ટ વિગતો બંધ કરો",
-    "featured": {
-      "id": "dineflow-pos",
-      "title": "DineFlow POS",
-      "overview": "React અને ASP.NET Core વડે બનાવેલું રેસ્ટોરન્ટ POS કાર્યક્ષેત્ર, જેમાં ઓર્ડર, ટેબલ વ્યવસ્થાપન, કિચન વર્કફ્લો, બિલિંગ અને કામગીરીના રિપોર્ટ્સ સામેલ છે.",
-      "architecture": [
-        "React + Vite ફ્રન્ટએન્ડ",
-        "ASP.NET Core REST API",
-        "Entity Framework Core + PostgreSQL",
-        "ભૂમિકા અનુસાર કામગીરીના વર્કફ્લો"
-      ],
-      "features": [
-        "ઓર્ડર અને ટેબલ વ્યવસ્થાપન",
-        "કિચન વર્કફ્લો",
-        "બિલિંગ અને કામગીરીના રિપોર્ટ્સ"
-      ],
-      "technologies": [
-        "React",
-        "Vite",
-        "JavaScript",
-        "Tailwind CSS",
-        "Zustand",
-        "Recharts",
-        "ASP.NET Core",
-        "Entity Framework Core",
-        "PostgreSQL"
-      ]
-    },
     "items": [
-      {
-        "id": "dineflow-pos",
-        "title": "DineFlow POS",
-        "categoryLabel": "ફુલ-સ્ટેક રેસ્ટોરન્ટ POS",
-        "description": "React અને ASP.NET Core વડે બનાવેલું રેસ્ટોરન્ટ POS કાર્યક્ષેત્ર, જેમાં ઓર્ડર, ટેબલ વ્યવસ્થાપન, કિચન વર્કફ્લો, બિલિંગ અને કામગીરીના રિપોર્ટ્સ સામેલ છે.",
-        "technologies": [
-          "React",
-          "Vite",
-          "JavaScript",
-          "Tailwind CSS",
-          "Zustand",
-          "Recharts",
-          "ASP.NET Core",
-          "Entity Framework Core",
-          "PostgreSQL"
-        ],
-        "screenshotAlt": "DineFlow POSનું રેસ્ટોરન્ટ કાર્યક્ષેત્ર"
-      },
       {
         "id": "invoiceflow-ui",
         "title": "InvoiceFlow UI",
@@ -92,7 +62,7 @@
           "Lucide React",
           "Vitest"
         ],
-        "screenshotAlt": "InvoiceFlow UI ડેશબોર્ડનું હોમપેજ",
+        "screenshotAlt": "InvoiceFlow UI ડેશબોર્ડ પર આવક, ચૂકવેલ ઇન્વૉઇસ અને બાકી ચુકવણીઓ",
         "overview": "InvoiceFlow UI એ ઇન્વૉઇસ વ્યવસ્થાપનની કાર્યપ્રણાલી સમજવા માટે React અને Vite વડે બનાવેલું પ્રીમિયમ ફ્રન્ટએન્ડ છે. વાસ્તવિક જેવા ડેમો ડેટા ઇન્વૉઇસ, ગ્રાહકો, ક્વોટેશન, ચૂકવણી, ખર્ચ, એનાલિટિક્સ અને રિપોર્ટ્સને લાઇટ અને ડાર્ક થીમ્સ ધરાવતા રિસ્પોન્સિવ SaaS ઇન્ટરફેસમાં જોડે છે.",
         "problemSolved": "ઇન્વૉઇસ અને રોજિંદી નાણાકીય માહિતી ઘણી વાર અલગ-અલગ સ્ક્રીન અને ટૂલ્સમાં વિખેરાઈ જાય છે. InvoiceFlow UI આ કાર્યપ્રણાલીઓને એક સુસંગત ડેમો ઇન્ટરફેસમાં લાવે છે, જેથી વપરાશકર્તાઓ ગ્રાહકોની પ્રવૃત્તિ, બિલિંગ અને વ્યવસાયની કામગીરી એક જ જગ્યાએ સમજી શકે.",
         "features": [
@@ -132,7 +102,7 @@
           "date-fns",
           "Vitest"
         ],
-        "screenshotAlt": "Luxora E-commerce સ્ટોરફ્રન્ટનું એડિટોરિયલ શૈલીનું ચિત્રણ",
+        "screenshotAlt": "Luxora E-commerceનું હોમપેજ અને Timeless Elegance ફૅશન અભિયાન",
         "features": [
           "પ્રીમિયમ સ્ટોરફ્રન્ટ UI",
           "પ્રોડક્ટ કેટલોગ",
@@ -221,7 +191,17 @@
     "featuresLabel": "મુખ્ય સુવિધાઓ",
     "implementationLabel": "ટેક્નિકલ અમલીકરણ",
     "galleryLabel": "સ્ક્રીનશોટ્સ",
-    "galleryPending": "અહીં સ્ક્રીનશોટ્સ ઉમેરવામાં આવશે. ઉપરનું ચિત્ર પ્લેસહોલ્ડર છે."
+    "galleryPending": "અહીં સ્ક્રીનશોટ્સ ઉમેરવામાં આવશે. ઉપરનું ચિત્ર પ્લેસહોલ્ડર છે.",
+    "showcaseLabel": "ઇન્ટરેક્ટિવ પ્રોજેક્ટ શોકેસ",
+    "scrollHint": "જોવા માટે સ્ક્રોલ કરો",
+    "previousProject": "પાછલો પ્રોજેક્ટ",
+    "nextProject": "આગળનો પ્રોજેક્ટ",
+    "skipShowcase": "શોકેસ છોડો",
+    "showcaseHelp": "પ્રોજેક્ટ્સ જોવા માટે એરો કીનો ઉપયોગ કરો. Home અને End વડે પ્રથમ અને છેલ્લા પ્રોજેક્ટ પર જાઓ.",
+    "decorativePreview": "પ્રોજેક્ટનું સુશોભન ચિત્રણ",
+    "screenshotLabel": "પ્રોજેક્ટ સ્ક્રીનશોટ",
+    "projectPosition": "પ્રોજેક્ટ {{current}} / {{total}}",
+    "technologiesLabel": "ટેક્નોલોજી"
   },
   "experience": { "kicker": "Career Timeline", "title": "અનુભવ", "intro": "SaaS portals, secure APIs, dashboards અને AI automationમાં impact-focused engineering.", "roles": [
     { "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Controller-Service-Repository architectureથી scalable backend APIs બનાવ્યાં.", "Reusable component systems સાથે React + TypeScript dashboards વિકસાવ્યાં.", "JWT authentication, MongoDB persistence અને API tracking systems અમલમાં મૂક્યાં."] },
@@ -244,7 +224,7 @@
   "contact": {
     "sending": "મોકલાઈ રહ્યું છે…",
     "fallbackNotice": "તમારો સંદેશ ઈમેલ એપમાં ખુલ્યો છે. કૃપા કરીને ત્યાંથી મોકલો.",
-    "introLink": "LinkedIn પર 15 મિનિટની પરિચય મુલાકાત ગોઠવો", "kicker": "રિમોટ માટે ઉપલબ્ધ", "title": "ચાલો scalable products સાથે બનાવીએ.", "subtitle": "Remote full-stack engineering opportunities માટે ઉપલબ્ધ.", "directLinks": "Direct links", "description": "Senior full-stack roles, SaaS product work, API platforms અથવા AI workflow automation માટે સંપર્ક કરો.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "તમારું નામ", "emailPlaceholder": "તમારો ઈમેલ", "messagePlaceholder": "તમારો સંદેશ", "requiredError": "કૃપા કરીને બધા fields ભરો.", "sent": "Message Sent", "send": "Send Message" },
+    "introLink": "15 મિનિટની પરિચય મુલાકાત માટે LinkedIn પર સંપર્ક કરો", "kicker": "રિમોટ માટે ઉપલબ્ધ", "title": "ચાલો scalable products સાથે બનાવીએ.", "subtitle": "Remote full-stack engineering opportunities માટે ઉપલબ્ધ.", "directLinks": "Direct links", "description": "Senior full-stack roles, SaaS product work, API platforms અથવા AI workflow automation માટે સંપર્ક કરો.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "તમારું નામ", "emailPlaceholder": "તમારો ઈમેલ", "messagePlaceholder": "તમારો સંદેશ", "requiredError": "કૃપા કરીને બધા fields ભરો.", "sent": "Message Sent", "send": "Send Message" },
   "resume": { "kicker": "રિઝ્યુમે પ્રીવ્યુ", "title": "Bhavik Patel - Full-Stack Engineer", "download": "રિઝ્યુમે ડાઉનલોડ", "close": "પ્રીવ્યુ બંધ કરો", "closeAria": "રિઝ્યુમે પ્રીવ્યુ બંધ કરો", "iframeTitle": "Bhavik Patel Resume Preview" },
   "footer": { "rights": "Bhavik Patel. સર્વ અધિકારો અનામત.", "backToTop": "ટોચ પર પાછા" }
 }

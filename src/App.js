@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { MotionConfig, useReducedMotion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
+import useReducedMotion from './useReducedMotion';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -19,9 +20,9 @@ import './assets/foundation.css';
 
 const getInitialTheme = () => {
   try {
-    return localStorage.getItem('portfolioTheme') === 'dark';
+    return localStorage.getItem('portfolioTheme') !== 'light';
   } catch {
-    return false;
+    return true;
   }
 };
 
@@ -32,8 +33,9 @@ function App() {
 
   useEffect(() => {
     document.body.classList.toggle('dark', darkMode);
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', darkMode ? '#141416' : '#f7f7f3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', darkMode ? '#090a0b' : '#f5f4f0');
     try {
       localStorage.setItem('portfolioTheme', darkMode ? 'dark' : 'light');
     } catch { /* Theme switching still works when storage is unavailable. */ }
@@ -44,7 +46,7 @@ function App() {
   }, [reducedMotion]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
       <a className="skip-link" href="#main-content">{t('nav.skipContent')}</a>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
       <main id="main-content" tabIndex={-1}>

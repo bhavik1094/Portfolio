@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import useReducedMotion from '../useReducedMotion';
 import { FaMoon, FaSun } from 'react-icons/fa';
 import { HiArrowDownTray } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './LanguageSelector';
+import Portrait from './Portrait';
 import '../assets/Navbar.css';
 
 const compactQuery = '(max-width: 1120px)';
@@ -66,7 +68,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    const frame = requestAnimationFrame(() => menuRef.current?.querySelector('a')?.focus());
+    const frame = requestAnimationFrame(() => {
+      const panel = menuRef.current;
+      if (panel && !panel.contains(document.activeElement)) panel.querySelector('a')?.focus({ preventScroll: true });
+    });
     const onKey = (event) => {
       if (event.key === 'Escape') { event.preventDefault(); setIsOpen(false); toggleRef.current?.focus(); }
       if (event.key === 'Tab') {
@@ -119,7 +124,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
         <nav className="site-nav" aria-label={t('nav.mainLabel')}>
           <div className="site-nav-top">
             <a className="site-brand" href="#home" onClick={closeMenu} aria-label="Bhavik Patel">
-              <img src={`${import.meta.env.BASE_URL}Bhavik%20Patel%20Photo.jpeg`} alt="" width="36" height="36" />
+              <Portrait alt="" width="36" height="36" />
               {!compact && <span>{t('nav.brand')}<span className="site-brand-dot">.</span></span>}
             </a>
             {compact ? <>

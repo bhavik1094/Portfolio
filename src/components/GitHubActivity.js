@@ -40,7 +40,7 @@ const GitHubActivity = () => {
 
   return <section className="editorial-section p2-github" id="github-activity" aria-labelledby="github-title">
     <div className="portfolio-container">
-      <SectionHeading number="08" kicker={t('github.kicker')} title={t('github.title')} id="github-title" />
+      <SectionHeading kicker={t('github.kicker')} title={t('github.title')} id="github-title" />
       <div className="github-editorial-grid">
         <Reveal className="github-overview">
           <a className="github-profile editorial-text-link" href="https://github.com/bhavik1094" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />@bhavik1094<HiArrowUpRight aria-hidden="true" /></a>

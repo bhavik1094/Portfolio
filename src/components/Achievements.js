@@ -11,7 +11,7 @@ const Achievements = () => {
   const achievements = t('achievements.items', { returnObjects: true });
   return <section className="editorial-section p2-achievements" id="achievements" aria-labelledby="achievements-title">
     <div className="portfolio-container">
-      <SectionHeading number="07" kicker={t('achievements.kicker')} title={t('achievements.title')} id="achievements-title" />
+      <SectionHeading kicker={t('achievements.kicker')} title={t('achievements.title')} id="achievements-title" />
       <div className="recognition-grid">{achievements.map((item, index) => {
         const Icon = icons[index] || FaAward;
         return <Reveal as="article" className="recognition-card" key={item.title} delay={index * 0.06}>

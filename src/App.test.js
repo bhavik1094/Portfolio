@@ -36,28 +36,28 @@ afterEach(async () => {
   document.body.style.overflow = '';
 });
 
-test('starts in light mode and persists the theme toggle across visits', async () => {
+test('starts in cinematic dark mode and preserves an explicitly saved light preference', async () => {
   const firstVisit = render(<App />);
   await userEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleNavigation') }));
   const toggle = screen.getByRole('button', { name: i18n.t('nav.toggleTheme') });
 
-  expect(document.body).not.toHaveClass('dark');
-  await userEvent.click(toggle);
   expect(document.body).toHaveClass('dark');
-  expect(localStorage.getItem('portfolioTheme')).toBe('dark');
+  await userEvent.click(toggle);
+  expect(document.body).not.toHaveClass('dark');
+  expect(localStorage.getItem('portfolioTheme')).toBe('light');
 
   firstVisit.unmount();
   render(<App />);
-  expect(document.body).toHaveClass('dark');
+  expect(document.body).not.toHaveClass('dark');
   await userEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleNavigation') }));
   await userEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleTheme') }));
-  expect(document.body).not.toHaveClass('dark');
-  expect(localStorage.getItem('portfolioTheme')).toBe('light');
+  expect(document.body).toHaveClass('dark');
+  expect(localStorage.getItem('portfolioTheme')).toBe('dark');
 });
 
 test('language switching preserves the contact draft and selected project filter', async () => {
   render(<App />);
-  const nameField = screen.getByPlaceholderText(i18n.t('contact.namePlaceholder'));
+  const nameField = screen.getByLabelText(i18n.t('contact.namePlaceholder'));
   await userEvent.type(nameField, 'A portfolio visitor');
   await userEvent.click(screen.getByRole('button', { name: i18n.t('projects.filterWebsites') }));
   const projectSection = document.getElementById('projects');
@@ -65,7 +65,7 @@ test('language switching preserves the contact draft and selected project filter
 
   await act(async () => { await i18n.changeLanguage('fr'); });
 
-  expect(screen.getByPlaceholderText(i18n.t('contact.namePlaceholder'))).toHaveValue('A portfolio visitor');
+  expect(screen.getByLabelText(i18n.t('contact.namePlaceholder'))).toHaveValue('A portfolio visitor');
   await waitFor(() => expect(within(projectSection).getAllByRole('heading', { level: 3 })).toHaveLength(3));
   expect(document.documentElement).toHaveAttribute('lang', 'fr');
   expect(localStorage.getItem('portfolioLanguage')).toBe('fr');
@@ -78,8 +78,9 @@ test.each(supportedLanguages.map(({ value }) => value))('renders the professiona
 
   expect(screen.getByRole('heading', {
     level: 1,
-    name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}`,
+    name: 'Bhavik Patel',
   })).toBeVisible();
+  expect(screen.getByRole('heading', { level: 2, name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}` })).toBeVisible();
   expect(screen.getByText(i18n.t('hero.headline'))).toBeInTheDocument();
   expect(screen.getByRole('button', { name: i18n.t('hero.previewResume') })).toBeEnabled();
   expect(screen.getByRole('link', { name: i18n.t('hero.downloadResume') })).toHaveAttribute('href', resumePath);
@@ -145,7 +146,8 @@ test('the language selector changes the visible professional title', async () =>
   await userEvent.click(screen.getByRole('button', { name: i18n.t('nav.toggleNavigation') }));
   await userEvent.click(screen.getByRole('combobox', { name: i18n.t('language.ariaLabel') }));
   await userEvent.click(screen.getByRole('option', { name: /Français/ }));
-  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Full-stack Ingénieur');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Bhavik Patel');
+  expect(screen.getByRole('heading', { level: 2, name: 'Full-stack Ingénieur' })).toBeVisible();
   expect(localStorage.getItem('portfolioLanguage')).toBe('fr');
 });
 

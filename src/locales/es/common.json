@@ -16,8 +16,23 @@
     "pause": "Pausar animación",
     "resume": "Reanudar animación", "kicker": "Trabajando actualmente con", "title": "Stack de producto moderno", "ariaLabel": "Tecnologías actuales", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
+    "openScreenshot": "Abrir imagen a tamaño completo: {{name}}",
+    "luxoraViews": {
+      "collection": "Novedades con filtros y catálogo de productos en cuatro columnas",
+      "product": "Vestido de satén con precio, colores, tallas y opciones de compra",
+      "cart": "Bolsa de compra con un vestido negro de satén y el subtotal",
+      "checkout": "Compra como invitado con dirección de entrega y resumen del pedido",
+      "mobileHome": "Inicio móvil con la campaña de moda masculina «Effortlessly Refined»",
+      "mobileProduct": "Ficha móvil del vestido de satén con fotografías y botón para añadirlo a la bolsa"
+    },
+    "invoiceViews": {
+      "builder": "Nueva factura con datos de facturación y total actualizado",
+      "document": "Vista de impresión de la factura INV-2026-007 con su partida y saldo pendiente",
+      "customers": "Directorio de clientes con filtros de estado y saldos pendientes",
+      "reports": "Informes mensuales de ingresos, gastos y beneficio neto",
+      "mobile": "Panel móvil con acciones rápidas, filtros e ingresos"
+    },
     "viewDetails": "Ver proyecto",
-    "discussProject": "Hablar del proyecto",
     "artworkLabel": "Estudio de proyecto",
     "filterAll": "Todos los proyectos",
     "kicker": "Trabajo destacado",
@@ -27,52 +42,7 @@
     "github": "GitHub",
     "liveDemo": "Live Demo",
     "closeDetails": "Cerrar detalles del proyecto",
-    "featured": {
-      "id": "dineflow-pos",
-      "title": "DineFlow POS",
-      "overview": "Un espacio de trabajo TPV para restaurantes desarrollado con React y ASP.NET Core, con pedidos, gestión de mesas, procesos de cocina, facturación e informes operativos.",
-      "architecture": [
-        "Frontend React + Vite",
-        "API REST ASP.NET Core",
-        "Entity Framework Core + PostgreSQL",
-        "Procesos operativos adaptados a cada rol"
-      ],
-      "features": [
-        "Pedidos y gestión de mesas",
-        "Procesos de cocina",
-        "Facturación e informes operativos"
-      ],
-      "technologies": [
-        "React",
-        "Vite",
-        "JavaScript",
-        "Tailwind CSS",
-        "Zustand",
-        "Recharts",
-        "ASP.NET Core",
-        "Entity Framework Core",
-        "PostgreSQL"
-      ]
-    },
     "items": [
-      {
-        "id": "dineflow-pos",
-        "title": "DineFlow POS",
-        "categoryLabel": "TPV de restaurante full-stack",
-        "description": "Un espacio de trabajo TPV para restaurantes desarrollado con React y ASP.NET Core, con pedidos, gestión de mesas, procesos de cocina, facturación e informes operativos.",
-        "technologies": [
-          "React",
-          "Vite",
-          "JavaScript",
-          "Tailwind CSS",
-          "Zustand",
-          "Recharts",
-          "ASP.NET Core",
-          "Entity Framework Core",
-          "PostgreSQL"
-        ],
-        "screenshotAlt": "Espacio de trabajo de restaurante DineFlow POS"
-      },
       {
         "id": "invoiceflow-ui",
         "title": "InvoiceFlow UI",
@@ -92,7 +62,7 @@
           "Lucide React",
           "Vitest"
         ],
-        "screenshotAlt": "Página de inicio del panel InvoiceFlow UI",
+        "screenshotAlt": "Panel de InvoiceFlow UI con ingresos, facturas pagadas y pagos pendientes",
         "overview": "InvoiceFlow UI es un frontend premium desarrollado con React y Vite para explorar los procesos de gestión de facturas. Los datos de demostración realistas conectan facturas, clientes, presupuestos, pagos, gastos, análisis e informes en una interfaz SaaS adaptable con temas claro y oscuro.",
         "problemSolved": "La información de facturación y las finanzas cotidianas suelen quedar dispersas entre distintas pantallas y herramientas. InvoiceFlow UI reúne estos procesos en una interfaz de demostración coherente para explorar la actividad de los clientes, la facturación y el rendimiento del negocio en un solo lugar.",
         "features": [
@@ -132,7 +102,7 @@
           "date-fns",
           "Vitest"
         ],
-        "screenshotAlt": "Ilustración de estilo editorial de la tienda Luxora E-commerce",
+        "screenshotAlt": "Página de inicio de Luxora E-commerce con la campaña de moda «Timeless Elegance»",
         "features": [
           "Interfaz de tienda premium",
           "Catálogo de productos",
@@ -221,7 +191,17 @@
     "featuresLabel": "Funciones principales",
     "implementationLabel": "Implementación técnica",
     "galleryLabel": "Capturas de pantalla",
-    "galleryPending": "Las capturas de pantalla se añadirán aquí. La ilustración superior es provisional."
+    "galleryPending": "Las capturas de pantalla se añadirán aquí. La ilustración superior es provisional.",
+    "showcaseLabel": "Presentación interactiva de proyectos",
+    "scrollHint": "Desplázate para explorar",
+    "previousProject": "Proyecto anterior",
+    "nextProject": "Proyecto siguiente",
+    "skipShowcase": "Saltar presentación",
+    "showcaseHelp": "Usa las flechas para explorar los proyectos. Inicio y Fin llevan al primer y al último proyecto.",
+    "decorativePreview": "Ilustración decorativa del proyecto",
+    "screenshotLabel": "Captura de pantalla del proyecto",
+    "projectPosition": "Proyecto {{current}} de {{total}}",
+    "technologiesLabel": "Tecnologías"
   },
   "experience": { "kicker": "Trayectoria", "title": "Experiencia", "intro": "Engineering orientado a impacto en portales SaaS, APIs seguras, dashboards y automatización IA.", "roles": [{ "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Construí APIs backend escalables con arquitectura Controller-Service-Repository.", "Desarrollé dashboards React + TypeScript con sistemas de componentes reutilizables.", "Implementé JWT authentication, persistencia MongoDB y tracking de APIs."] }, { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": ["Construí portales API y Finance usados por 500+ partners healthcare.", "Desarrollé REST APIs seguras, dashboards, analytics y workflows financieros.", "Creé agentes de automatización IA con OpenAI, LangChain y Ollama."] }, { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dec 2018-May 2019", "tech": ["ASP.NET", "C#", "SQL", "Web Forms"], "points": ["Mantuve y mejoré proyectos ASP.NET existentes.", "Colaboré con seniors para entregar features estables."] }] },
   "skills": { "kicker": "Kit técnico", "title": "Habilidades", "groups": [{ "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] }, { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] }, { "title": "Base de datos", "items": ["SQL Server", "MongoDB", "MySQL"] }, { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] }, { "title": "AI & Automatización", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }] },
@@ -240,7 +220,7 @@
   "contact": {
     "sending": "Enviando…",
     "fallbackNotice": "Tu aplicación de correo contiene tu mensaje. Envíalo desde allí.",
-    "introLink": "Concertar una presentación de 15 minutos en LinkedIn", "kicker": "Disponible remoto", "title": "Construyamos productos escalables juntos.", "subtitle": "Disponible para oportunidades remotas de full-stack engineering.", "directLinks": "Enlaces directos", "description": "Contáctame para roles senior full-stack, productos SaaS, plataformas API o automatización IA.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Tu nombre", "emailPlaceholder": "Tu email", "messagePlaceholder": "Tu mensaje", "requiredError": "Completa todos los campos.", "sent": "Mensaje enviado", "send": "Enviar mensaje" },
+    "introLink": "Solicitar una charla de 15 minutos en LinkedIn", "kicker": "Disponible remoto", "title": "Construyamos productos escalables juntos.", "subtitle": "Disponible para oportunidades remotas de full-stack engineering.", "directLinks": "Enlaces directos", "description": "Contáctame para roles senior full-stack, productos SaaS, plataformas API o automatización IA.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Tu nombre", "emailPlaceholder": "Tu email", "messagePlaceholder": "Tu mensaje", "requiredError": "Completa todos los campos.", "sent": "Mensaje enviado", "send": "Enviar mensaje" },
   "resume": { "kicker": "Vista previa del CV", "title": "Bhavik Patel - Full-Stack Engineer", "download": "Descargar CV", "close": "Cerrar vista previa", "closeAria": "Cerrar vista previa del CV", "iframeTitle": "Vista previa del CV de Bhavik Patel" },
   "footer": { "rights": "Bhavik Patel. Todos los derechos reservados.", "backToTop": "Volver arriba" }
 }

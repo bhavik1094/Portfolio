@@ -1,0 +1,68 @@
+{
+  "baseUrl": "http://127.0.0.1:4176/Portfolio/",
+  "screenshots": [
+    "desktop-dark.png",
+    "desktop-about.png",
+    "desktop-projects.png",
+    "desktop-invoiceflow-light.png",
+    "desktop-luxora-light.png",
+    "desktop-transition.png",
+    "desktop-luxora.png",
+    "tablet-dark.png",
+    "mobile-dark.png",
+    "mobile-light.png",
+    "mobile-project.png",
+    "mobile-contact.png"
+  ],
+  "checks": [
+    "Desktop dark: no document overflow",
+    "Default dark theme and semantic name",
+    "Local muted loop plays in the opening scene and pauses offscreen",
+    "InvoiceFlow and Luxora render in both desktop themes",
+    "One product at rest and identical intermediate poses when scrubbing backward",
+    "All six project scenes reached in both scroll directions",
+    "Previous button and Home, End, ArrowDown and ArrowUp keys reach the intended gallery frames",
+    "Keyboard, next control, website and dashboard filters, and Luxora live destination",
+    "Skip showcase exits native rail and moves keyboard focus",
+    "WebGL context loss leaves readable fallback",
+    "Changing motion preference in the open desktop tab releases the rail and removes video",
+    "Tablet dark: no document overflow",
+    "Reduced-motion non-pinned project fallback",
+    "Mobile dark: no document overflow",
+    "Mobile light: no document overflow",
+    "Mobile menu and light-theme switching",
+    "All six projects remain available on mobile",
+    "Project dialog focuses close control and handles Escape",
+    "Real PDF resume preview and Escape",
+    "Download serves a PDF and original contact destinations are present",
+    "A failed Luxora support panel drops independently and a failed hero falls back to the project title",
+    "Mobile en: no document overflow",
+    "Mobile hi: no document overflow",
+    "Mobile gu: no document overflow",
+    "Mobile de: no document overflow",
+    "Mobile fr: no document overflow",
+    "Mobile es: no document overflow",
+    "Mobile ja: no document overflow",
+    "Mobile landscape, Japanese: no document overflow"
+  ],
+  "consoleErrors": [],
+  "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
+  "media": {
+    "width": 1152,
+    "height": 648,
+    "seconds": 8,
+    "muted": true,
+    "loop": true
+  },
+  "timing": {
+    "domContentLoadedMs": 205,
+    "firstContentfulPaintMs": 328,
+    "heroFrames": {
+      "sampleCount": 36,
+      "medianMs": 17,
+      "p95Ms": 17
+    }
+  },
+  "heroScene": "ready",
+  "status": "passed"
+}

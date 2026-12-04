@@ -1,0 +1,108 @@
+{
+  "baseUrl": "http://127.0.0.1:4176/Portfolio/",
+  "screenshots": [],
+  "checks": [
+    "All six configured live-demo links opened separate tabs with HTTP 200 and rendered page content."
+  ],
+  "consoleErrors": [],
+  "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
+  "destinations": [
+    {
+      "href": "https://github.com/bhavik1094",
+      "url": "https://github.com/bhavik1094",
+      "title": "bhavik1094 (Bhavik Patel) · GitHub",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://linkedin.com/in/bhavik1094",
+      "url": "https://www.linkedin.com/authwall",
+      "title": "Sign Up | LinkedIn",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://invoiceflow-ui.vercel.app/",
+      "url": "https://invoiceflow-ui.vercel.app/",
+      "title": "Dashboard · InvoiceFlow",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://luxora-ecommerce-template.vercel.app/",
+      "url": "https://luxora-ecommerce-template.vercel.app/",
+      "title": "LUXORA | Modern Luxury Fashion",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://invoxa-beige.vercel.app/",
+      "url": "https://invoxa-beige.vercel.app/",
+      "title": "Overview · Invoxa",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://aurelia-admin-five.vercel.app/",
+      "url": "https://aurelia-admin-five.vercel.app/",
+      "title": "Dashboard · Aurelia Admin",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://adhyashakti-solar.vercel.app/",
+      "url": "https://adhyashakti-solar.vercel.app/",
+      "title": "Residential Rooftop Solar | Adhyashakti Solar",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://github.com/bhavik1094/shreekrishnanastahouse",
+      "url": "https://github.com/bhavik1094/shreekrishnanastahouse",
+      "title": "GitHub - bhavik1094/shreekrishnanastahouse: Shree Krishna Nasta House website — original static site and React migration. · GitHub",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://www.shreekrishnanastahouse.com/",
+      "url": "https://www.shreekrishnanastahouse.com/",
+      "title": "Shree Krishna Nasta House — Authentic Gujarati Snacks, Paris",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://github.com/bhavik1094/Portfolio",
+      "url": "https://github.com/bhavik1094/Portfolio",
+      "title": "GitHub - bhavik1094/Portfolio: A personal portfolio built using React.js and Bootstrap, showcasing Bhavik Patel's projects, skills, and experience as a Full Stack Developer. · GitHub",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://github.com/bhavik1094/moneymate-ai",
+      "url": "https://github.com/bhavik1094/moneymate-ai",
+      "title": "GitHub - bhavik1094/moneymate-ai: AI-powered personal finance mobile application built with React Native, Expo, TypeScript, and ASP.NET Core. · GitHub",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    },
+    {
+      "href": "https://github.com/bhavik1094/ai-taskflow-api",
+      "url": "https://github.com/bhavik1094/ai-taskflow-api",
+      "title": "GitHub - bhavik1094/ai-taskflow-api: Secure .NET Core Web API for AI TaskFlow – features JWT authentication, role-based access, project & task management, and clean service-repository architecture. · GitHub",
+      "status": 200,
+      "loaded": true,
+      "hasContent": true
+    }
+  ],
+  "status": "passed"
+}

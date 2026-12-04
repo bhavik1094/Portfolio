@@ -12,12 +12,12 @@ A modern, high-performance, single-page developer portfolio built for **Bhavik P
 
 ## ✨ Features
 
-- 🎨 **Glassmorphism Dark UI**: Designed with CSS custom properties, backdrop blur, ambient gradient background animations, and custom typography.
+- The opening pairs Bhavik’s professional portrait with metallic 3D lettering and an original, silent eight-second studio loop. New visitors see the dark theme. Returning visitors keep their saved theme.
 - 🌐 **7-Language i18n Support**: Instant client-side translation across English, Hindi, Gujarati, German, French, Spanish, and Japanese using `i18next` and custom flag selection dropdowns.
-- ⚡ **Optimized Vite Bundling**: Custom Rollup manual chunking for lightning-fast loads (`~6.5s` production build time).
+- Vite defers Three.js and its font to a separate chunk. The selectable HTML title renders immediately and remains available on touch devices, with reduced motion, or after WebGL context loss.
 - 🎬 **Smooth Motion & Micro-interactions**: Powered by `framer-motion` section scroll animations and modal transitions.
 - 📄 **Live Resume Modal**: Interactive preview of `Bhavik M Patel Resume.pdf` with direct download capability.
-- 💼 **Recruiter Case Studies**: Detailed featured project card and interactive modal views for full-stack SaaS applications.
+- On wide pointer devices, the sticky showcase opens with InvoiceFlow UI and scrolls through six projects. Visitors can also use the previous and next buttons, arrow keys, or skip link. Touch and reduced-motion visitors can browse the complete list and open the same case studies.
 - 📧 **Interactive Contact**: Form validation with pre-formatted `mailto:` client fallback.
 
 ---
@@ -26,7 +26,7 @@ A modern, high-performance, single-page developer portfolio built for **Bhavik P
 
 - **Frontend Core**: React 19, JavaScript (ES6+), HTML5, Vanilla CSS
 - **Bundler & Build Tool**: Vite 6 with `@vitejs/plugin-react`
-- **Animations & Graphics**: Framer Motion, Lottie React, React Icons
+- **Animations & Graphics**: Three.js, Framer Motion, CSS 3D transforms and React Icons
 - **Internationalization**: `i18next`, `react-i18next`, `react-select`
 - **Testing Framework**: Vitest, `@testing-library/react`, JSDOM
 - **Deployment Target**: GitHub Pages (`gh-pages`)
@@ -85,18 +85,36 @@ src/
 ├── App.js                  # App root, dark theme state & i18n transition wrapper
 ├── i18n.js                 # Language configuration & document attribute sync
 ├── setupTests.js           # Test setup & JSDOM mocks
-├── assets/                 # Modular CSS files & design tokens (premium.css)
+├── assets/                 # Section styles, foundation.css design tokens and licensed 3D font
 ├── components/             # Reusable UI sections
 │   ├── Navbar.js           # Header, navigation links & controls
 │   ├── Hero.js             # Hero banner & primary CTAs
-│   ├── Projects.js         # Case study grid & detail modals
+│   ├── HeroScene.js        # Deferred Three.js typography and resource cleanup
+│   ├── CinematicBackdrop.js # Local video, poster and procedural lighting
+│   ├── Projects.js         # Translated project details, filters and dialogs
+│   ├── ProjectShowcase.js  # Native-scroll desktop gallery
+│   ├── projectAssets.js    # Build-time discovery of project screenshots
 │   ├── Experience.js       # Career history timeline
-│   ├── Skills.js           # Tech toolkit grid
+│   ├── Skills.js           # Interactive technology groups
 │   ├── Contact.js          # Form validation & direct reach-out
 │   ├── ResumeModal.js      # PDF resume viewer overlay
 │   └── ...                 # Additional presentation components
 └── locales/                # Translation JSON key maps (en, hi, gu, de, fr, es, ja)
 ```
+
+---
+
+## Media and local verification
+
+The original professional photograph stays in `public/`. Its optimized WebP is shared by the hero, profile and navigation. The opening video, `public/media/hero-loop.webm`, contains original animated lighting on graphite surfaces. Replace it with a compressed loop under the same filename, or supply `hero-loop.mp4` if WebM is absent. The poster and procedural lighting work independently of video playback. Restart Vite or rebuild after changing media filenames.
+
+Add authentic desktop and mobile project images under `public/images/projects/`. The stable filenames, supported formats and example gallery are in [PROJECT_SCREENSHOTS.md](PROJECT_SCREENSHOTS.md).
+
+For local browser verification, build the portfolio and run `npm run preview -- --host 127.0.0.1 --port 4176`. With Node 22+ and Chromium installed, set `PORTFOLIO_QA_URL` to `http://127.0.0.1:4176/Portfolio/` and run `node scripts/browser-qa.mjs` from a second terminal. Set `CHROME_PATH` when Chrome is outside the standard Windows installation path. The script uses an isolated browser profile and saves its report and screenshots in [artifacts/cinematic](artifacts/cinematic/).
+
+Run `node scripts/browser-qa.mjs --sections` to capture all twelve sections at four viewport sizes and exercise the desktop wheel and mobile touch controls. Run `node scripts/browser-qa.mjs --links` to open each public destination in Chrome and record its response. [Screenshot index and browser results](artifacts/cinematic/viewports/README.md)
+
+The default build uses the GitHub Pages base `/Portfolio/`. With the `VERCEL` environment variable set, Vite builds for `/`.
 
 ---
 

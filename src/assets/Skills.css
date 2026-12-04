@@ -1,13 +1,32 @@
-.p2-skills .toolkit-group { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--border); }
+.p2-skills { background: var(--bg-2); }
+.toolkit-composition { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.p2-skills .toolkit-group { padding: 1.5rem 0; border-top: 1px solid var(--border); transition: border-color 250ms; }
+.p2-skills .toolkit-group.is-active { border-color: var(--primary); }
 .p2-skills .toolkit-group:last-child { padding-bottom: 0; }
 .p2-skills .toolkit-group-heading { display: flex; align-items: baseline; gap: 1.25rem; }
-.p2-skills .toolkit-group-heading > span { font-size: 0.7rem; color: var(--primary); font-variant-numeric: tabular-nums; }
-.p2-skills .toolkit-group-heading h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--text); line-height: 1.25; font-weight: 500; letter-spacing: -0.045em; margin: 0; }
-.p2-skills .toolkit-items { display: flex; flex-wrap: wrap; align-content: start; gap: 0.65rem; padding: 0; margin: 0; list-style: none; }
-.p2-skills .toolkit-items li { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 43px; padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-size: 0.8rem; line-height: 1.5; transition: background 220ms, color 220ms, border-color 220ms; }
-.p2-skills .toolkit-items li svg { flex-shrink: 0; color: currentColor; font-size: 1rem; opacity: 0.75; }
-.p2-skills .toolkit-items li:hover { color: var(--text); background: var(--accent-soft); border-color: var(--primary); }
-@media (max-width: 809px) {
-  .p2-skills .toolkit-group { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 1.75rem; }
-  .p2-skills .toolkit-group-heading { gap: 1rem; }
-}
+.p2-skills .toolkit-group-heading > span { font-family: var(--font-mono); font-size: 0.65rem; color: var(--primary); font-variant-numeric: tabular-nums; }
+.p2-skills .toolkit-group-heading h3 { margin: 0; flex: 1; }
+.toolkit-group-heading button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 48px; border: 0; padding: 0.4rem 0; background: none; text-align: left; color: var(--muted); font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 2.1rem); line-height: 1.4; font-weight: 400; letter-spacing: -0.04em; cursor: pointer; transition: color 250ms; }
+.toolkit-group-heading button[aria-pressed='true'], .toolkit-group-heading button:hover { color: var(--text); }
+.toolkit-group-heading button > span { color: var(--primary); font-family: var(--font-body); font-size: 1.2rem; transform: rotate(-45deg); transition: transform 300ms; }
+.toolkit-group-heading button[aria-pressed='true'] > span { transform: rotate(0deg); }
+.p2-skills .toolkit-items { display: flex; flex-wrap: wrap; align-content: start; gap: 0.6rem 1.1rem; padding: 1rem 0 0 2.1rem; margin: 0; list-style: none; }
+.p2-skills .toolkit-items li { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 30px; color: var(--muted); font-size: 0.75rem; line-height: 1.5; transition: color 220ms; }
+.p2-skills .toolkit-items li svg { flex-shrink: 0; color: var(--metal); font-size: 0.95rem; opacity: 0.8; }
+.p2-skills .toolkit-group.is-active .toolkit-items li { color: var(--text); }
+.toolkit-orbit { position: sticky; top: 160px; width: 100%; aspect-ratio: 1; max-width: 520px; margin-block: 4rem; perspective: 900px; isolation: isolate; }
+.toolkit-orbit::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 68%); filter: blur(30px); }
+.toolkit-orbit-ring { position: absolute; border: 1px solid var(--border-strong); border-radius: 50%; inset: 8%; transform: rotateX(58deg) rotate(-30deg); }
+.toolkit-orbit-ring.is-inner { inset: 20%; transform: rotateX(-35deg) rotate(25deg); border-color: var(--border); }
+.toolkit-orbit-ring.is-outer::after { content: ''; position: absolute; inset: -10%; border: 1px solid var(--border); border-radius: 50%; }
+.toolkit-orbit-center { position: absolute; inset: 31%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.75rem; }
+.toolkit-orbit-center > svg { font-size: 2.5rem; color: var(--primary); }
+.toolkit-orbit-center strong { font-family: var(--font-display); font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 400; line-height: 1.35; }
+.toolkit-orbit-center > span { color: var(--muted); font-family: var(--font-mono); font-size: 0.6rem; }
+.toolkit-orbit-node { position: absolute; inset: 43%; transform: rotate(var(--orbit-angle)) translateY(-180%) rotate(calc(-1 * var(--orbit-angle))); }
+.toolkit-orbit-node > span { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+.toolkit-orbit-node svg { padding: 0.85rem; width: 50px; height: 50px; background: var(--card); border: 1px solid var(--border-strong); color: var(--metal); box-shadow: var(--shadow); }
+.toolkit-orbit-node small { max-width: 110px; text-align: center; color: var(--muted); font-size: 0.6rem; line-height: 1.4; white-space: nowrap; }
+.toolkit-orbit-node small::after { content: attr(data-label); }
+@media (max-width: 1000px) { .toolkit-composition { grid-template-columns: 1fr; } .toolkit-orbit { display: none; } }
+@media (max-width: 480px) { .p2-skills .toolkit-items { padding-left: 0; } .p2-skills .toolkit-group-heading { gap: 0.8rem; } }

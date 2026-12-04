@@ -1,0 +1,111 @@
+.work-device-plane.device-invoice {
+  width: 98%;
+  max-width: min(990px, calc((100svh - 245px) * 1.54));
+  aspect-ratio: 1.56;
+}
+
+.invoice-studio {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+.invoice-studio::before {
+  content: '';
+  position: absolute;
+  inset: 3% -3% -3%;
+  background: radial-gradient(ellipse at 58% 61%, #52476b73, #26252e33 49%, transparent 74%);
+  pointer-events: none;
+}
+.invoice-floor {
+  position: absolute;
+  inset: 79% 5% 0;
+  background: radial-gradient(ellipse, #0c0a10db 2%, #43394f70 43%, transparent 71%);
+  transform: translateY(calc(var(--invoice-travel, 0) * 14px));
+}
+.invoice-layer {
+  --drift: 0px;
+  --lift: 0px;
+  --depth: 0px;
+  --angle: 0deg;
+  --roll: 0deg;
+  display: block;
+  position: absolute;
+  box-sizing: border-box;
+  transform: translate3d(calc(var(--invoice-travel, 0) * var(--drift)), calc(var(--invoice-travel, 0) * var(--lift)), var(--depth))
+    rotateY(var(--angle)) rotateZ(var(--roll));
+}
+.invoice-layer img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.invoice-customers, .invoice-reports, .invoice-builder {
+  padding: 2px;
+  border-radius: 5px;
+  background: linear-gradient(125deg, #bcc0cd, #4e505a 60%, #8e809d);
+  box-shadow: 0 7px 16px #04050b66, 0 1px 1px #cbc3dc55;
+}
+.invoice-customers { width: 35%; top: 16%; left: 1%; --depth: -65px; --drift: -28px; --lift: 12px; --angle: -10deg; --roll: -4deg; }
+.invoice-builder { width: 42%; top: 3%; left: 29%; --depth: -32px; --lift: -18px; --roll: -1deg; }
+.invoice-reports { width: 34%; top: 14%; right: 0; --depth: -75px; --drift: 32px; --lift: -10px; --angle: 11deg; --roll: 4deg; }
+.invoice-dashboard {
+  left: 6%; top: 31%; width: 79%;
+  --depth: calc(16px - var(--invoice-travel, 0) * 57px);
+  --lift: 10px;
+  padding: clamp(3px, .42vw, 7px);
+  border: 1px solid #87919e;
+  border-radius: 8px;
+  background: linear-gradient(116deg, #383d45 10%, #ccc7e0 45%, #22252e 64%, #656973);
+  background-size: 145% 100%;
+  background-position: var(--glint, 50%) center;
+  box-shadow: inset 0 1px 1px #fff8, 1px 3px 0 #3b4049, 0 14px 25px -12px #000b;
+}
+.invoice-dashboard img { border-radius: 3px; }
+.invoice-dashboard::after {
+  content: '';
+  position: absolute;
+  left: -4%; right: -4%; top: 100%; height: 3.8%;
+  border-radius: 1% 1% 7% 7% / 20% 20% 90% 90%;
+  background: linear-gradient(#c3c7d1, #9c9da9 32%, #525662 57%, #272c34 95%);
+  box-shadow: 0 5px 8px #0005;
+}
+.invoice-document {
+  width: 20%; left: 3%; bottom: -1%;
+  --depth: 32px; --angle: -7deg; --roll: -5deg; --drift: -18px; --lift: 24px;
+  padding: 1px; background: #e0e1e7;
+  box-shadow: 1px 2px #9696a1, 0 9px 16px #090a106e;
+}
+.invoice-mobile {
+  width: 17.5%; right: 0; bottom: 5%;
+  --depth: 38px; --angle: -9deg; --roll: 2deg; --drift: 19px; --lift: 18px;
+  padding: 3px;
+  border: 1px solid #aaaabd; border-radius: clamp(7px, .8vw, 14px);
+  background: linear-gradient(115deg, #9292a4, #292a30 22%, #15151d 78%, #767383);
+  box-shadow: 2px 1px #434550, 0 7px 14px #07091080;
+}
+.work-open:has(.invoice-studio) {
+  background: radial-gradient(ellipse at 51% 40%, #3a3743, #1c1c23 50%, #101115);
+  perspective: 1050px;
+}
+.work-open > .invoice-studio { width: 90%; height: auto; aspect-ratio: 1.56; margin: auto; }
+.work-scene-silver .work-stage-halo {
+  background: radial-gradient(ellipse at 55% 52%, #45404f8c, transparent 70%);
+}
+html[data-theme="light"] .device-invoice .invoice-studio::before {
+  inset: -4% -2% -6%;
+  border-radius: 6px;
+  transform: translateZ(-95px);
+  background: radial-gradient(ellipse at 53% 36%, #44414d, #212128 52%, #121318 90%);
+}
+.work-open .work-open-arrow { z-index: 2; }
+.work-gallery-frame:has(figcaption a) figcaption { align-items: baseline; font-size: .82rem; letter-spacing: normal; }
+.work-gallery-frame figcaption a { display: inline-flex; gap: .5em; align-items: baseline; color: inherit; }
+.work-gallery-frame figcaption svg { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .work-open .invoice-customers, .work-open .invoice-reports, .work-open .invoice-builder,
+  .work-open .invoice-document { display: none; }
+  .work-open .invoice-dashboard { top: 20%; left: 1%; width: 83%; }
+  .work-open .invoice-mobile { width: 25%; bottom: 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invoice-layer { transform: none; }
+}
