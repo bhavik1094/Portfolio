@@ -1,0 +1,681 @@
+{
+  "baseUrl": "http://127.0.0.1:4176/Portfolio/",
+  "screenshots": [
+    "1920x1080/home.webp",
+    "1920x1080/about.webp",
+    "1920x1080/working-with.webp",
+    "1920x1080/projects.webp",
+    "1920x1080/project-01.webp",
+    "1920x1080/project-transition.webp",
+    "1920x1080/project-02.webp",
+    "1920x1080/project-03.webp",
+    "1920x1080/project-04.webp",
+    "1920x1080/project-05.webp",
+    "1920x1080/project-06.webp",
+    "1920x1080/services.webp",
+    "1920x1080/process.webp",
+    "1920x1080/experience.webp",
+    "1920x1080/skills.webp",
+    "1920x1080/engineering-mindset.webp",
+    "1920x1080/education.webp",
+    "1920x1080/achievements.webp",
+    "1920x1080/github-activity.webp",
+    "1920x1080/contact.webp",
+    "1920x1080/footer.webp",
+    "1440x900/home.webp",
+    "1440x900/about.webp",
+    "1440x900/working-with.webp",
+    "1440x900/projects.webp",
+    "1440x900/project-01.webp",
+    "1440x900/project-transition.webp",
+    "1440x900/project-02.webp",
+    "1440x900/project-03.webp",
+    "1440x900/project-04.webp",
+    "1440x900/project-05.webp",
+    "1440x900/project-06.webp",
+    "1440x900/services.webp",
+    "1440x900/process.webp",
+    "1440x900/experience.webp",
+    "1440x900/skills.webp",
+    "1440x900/engineering-mindset.webp",
+    "1440x900/education.webp",
+    "1440x900/achievements.webp",
+    "1440x900/github-activity.webp",
+    "1440x900/contact.webp",
+    "1440x900/footer.webp",
+    "768x1024/home.webp",
+    "768x1024/about.webp",
+    "768x1024/working-with.webp",
+    "768x1024/projects.webp",
+    "768x1024/project-01.webp",
+    "768x1024/project-02.webp",
+    "768x1024/services.webp",
+    "768x1024/process.webp",
+    "768x1024/experience.webp",
+    "768x1024/skills.webp",
+    "768x1024/engineering-mindset.webp",
+    "768x1024/education.webp",
+    "768x1024/achievements.webp",
+    "768x1024/github-activity.webp",
+    "768x1024/contact.webp",
+    "768x1024/footer.webp",
+    "390x844/home.webp",
+    "390x844/about.webp",
+    "390x844/working-with.webp",
+    "390x844/projects.webp",
+    "390x844/project-01.webp",
+    "390x844/project-02.webp",
+    "390x844/services.webp",
+    "390x844/process.webp",
+    "390x844/experience.webp",
+    "390x844/skills.webp",
+    "390x844/engineering-mindset.webp",
+    "390x844/education.webp",
+    "390x844/achievements.webp",
+    "390x844/github-activity.webp",
+    "390x844/contact.webp",
+    "390x844/footer.webp",
+    "390x844/case-study.webp",
+    "390x844/invoice-gallery-dashboard.webp",
+    "390x844/invoice-gallery-mobile.webp",
+    "390x844/luxora-gallery-home.webp",
+    "390x844/luxora-gallery-mobile-product.webp",
+    "390x844/contact-form-light.webp"
+  ],
+  "checks": [
+    "1920x1080: fourteen section screenshots, valid local anchors, no document overflow",
+    "1440x900: fourteen section screenshots, valid local anchors, no document overflow",
+    "768x1024: fourteen section screenshots, valid local anchors, no document overflow",
+    "Mobile navigation, hero CTAs, service panels, process and case-study contact links, marquee and skill groups",
+    "Copy-email controls supplied the correct address; form required-field validation and success UI exercised with isolated clipboard and simulated delivery",
+    "390x844: fourteen section screenshots, valid local anchors, no document overflow"
+  ],
+  "consoleErrors": [],
+  "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
+  "viewports": [
+    {
+      "size": "1920x1080",
+      "sections": [
+        "home",
+        "about",
+        "working-with",
+        "projects",
+        "services",
+        "process",
+        "experience",
+        "skills",
+        "engineering-mindset",
+        "education",
+        "achievements",
+        "github-activity",
+        "contact",
+        "footer"
+      ],
+      "wheel": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.16701,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333744,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.50031,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667044,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.83361,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 06",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.83361,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667044,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.50031,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333744,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.16701,
+          "stageTop": 0
+        }
+      ],
+      "caseStudies": [],
+      "links": [],
+      "clip": [],
+      "hero": {
+        "mode": "ready",
+        "webgl": true,
+        "video": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+        "playing": true
+      },
+      "invoiceScene": [
+        {
+          "file": "invoiceflow-ui-customers.webp",
+          "width": 342.5,
+          "height": 157.547,
+          "nativeWidth": 460,
+          "nativeHeight": 211
+        },
+        {
+          "file": "invoiceflow-ui-reports.webp",
+          "width": 332.594,
+          "height": 158.156,
+          "nativeWidth": 460,
+          "nativeHeight": 219
+        },
+        {
+          "file": "invoiceflow-ui-new-invoice.webp",
+          "width": 411.797,
+          "height": 195.359,
+          "nativeWidth": 460,
+          "nativeHeight": 218
+        },
+        {
+          "file": "invoiceflow-ui.webp",
+          "width": 766.094,
+          "height": 366.016,
+          "nativeWidth": 780,
+          "nativeHeight": 372
+        },
+        {
+          "file": "invoiceflow-ui-invoice-preview.webp",
+          "width": 196,
+          "height": 187.094,
+          "nativeWidth": 460,
+          "nativeHeight": 439
+        },
+        {
+          "file": "invoiceflow-ui-mobile-dashboard.webp",
+          "width": 165.25,
+          "height": 337.75,
+          "nativeWidth": 296,
+          "nativeHeight": 605
+        }
+      ],
+      "luxoraScene": [
+        {
+          "file": "luxora-ecommerce-checkout.webp",
+          "width": 224.547,
+          "height": 301.578,
+          "nativeWidth": 422,
+          "nativeHeight": 567
+        },
+        {
+          "file": "luxora-ecommerce-collection.webp",
+          "width": 224.547,
+          "height": 293.781,
+          "nativeWidth": 422,
+          "nativeHeight": 552
+        },
+        {
+          "file": "luxora-ecommerce-cart-drawer.webp",
+          "width": 62.0156,
+          "height": 245.359,
+          "nativeWidth": 230,
+          "nativeHeight": 910
+        },
+        {
+          "file": "luxora-ecommerce.webp",
+          "width": 665.641,
+          "height": 317.281,
+          "nativeWidth": 825,
+          "nativeHeight": 393
+        },
+        {
+          "file": "luxora-ecommerce-product-detail.webp",
+          "width": 303.344,
+          "height": 380.625,
+          "nativeWidth": 422,
+          "nativeHeight": 530
+        },
+        {
+          "file": "luxora-ecommerce-mobile-home.webp",
+          "width": 144.672,
+          "height": 310.297,
+          "nativeWidth": 283,
+          "nativeHeight": 607
+        }
+      ],
+      "releasedAfterLast": true,
+      "invoiceTransitionFrames": {
+        "intervals": 19,
+        "medianMs": 17,
+        "p95Ms": 17
+      }
+    },
+    {
+      "size": "1440x900",
+      "sections": [
+        "home",
+        "about",
+        "working-with",
+        "projects",
+        "services",
+        "process",
+        "experience",
+        "skills",
+        "engineering-mindset",
+        "education",
+        "achievements",
+        "github-activity",
+        "contact",
+        "footer"
+      ],
+      "wheel": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.167094,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333761,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.500428,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667094,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.833761,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 06",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.833761,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667094,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.500428,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333761,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.167094,
+          "stageTop": 0
+        }
+      ],
+      "caseStudies": [],
+      "links": [],
+      "clip": [],
+      "hero": {
+        "mode": "ready",
+        "webgl": true,
+        "video": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+        "playing": true
+      },
+      "invoiceScene": [
+        {
+          "file": "invoiceflow-ui-customers.webp",
+          "width": 262.438,
+          "height": 120.719,
+          "nativeWidth": 345,
+          "nativeHeight": 158
+        },
+        {
+          "file": "invoiceflow-ui-reports.webp",
+          "width": 254.828,
+          "height": 121.031,
+          "nativeWidth": 345,
+          "nativeHeight": 164
+        },
+        {
+          "file": "invoiceflow-ui-new-invoice.webp",
+          "width": 315.734,
+          "height": 149.969,
+          "nativeWidth": 345,
+          "nativeHeight": 164
+        },
+        {
+          "file": "invoiceflow-ui.webp",
+          "width": 587.312,
+          "height": 280.594,
+          "nativeWidth": 662,
+          "nativeHeight": 316
+        },
+        {
+          "file": "invoiceflow-ui-invoice-preview.webp",
+          "width": 150.25,
+          "height": 143.484,
+          "nativeWidth": 345,
+          "nativeHeight": 330
+        },
+        {
+          "file": "invoiceflow-ui-mobile-dashboard.webp",
+          "width": 125.219,
+          "height": 255.922,
+          "nativeWidth": 296,
+          "nativeHeight": 605
+        }
+      ],
+      "luxoraScene": [
+        {
+          "file": "luxora-ecommerce-checkout.webp",
+          "width": 169.516,
+          "height": 227.562,
+          "nativeWidth": 316,
+          "nativeHeight": 425
+        },
+        {
+          "file": "luxora-ecommerce-collection.webp",
+          "width": 169.516,
+          "height": 221.641,
+          "nativeWidth": 316,
+          "nativeHeight": 414
+        },
+        {
+          "file": "luxora-ecommerce-cart-drawer.webp",
+          "width": 46.4688,
+          "height": 183.844,
+          "nativeWidth": 230,
+          "nativeHeight": 910
+        },
+        {
+          "file": "luxora-ecommerce.webp",
+          "width": 502.781,
+          "height": 239.656,
+          "nativeWidth": 619,
+          "nativeHeight": 295
+        },
+        {
+          "file": "luxora-ecommerce-product-detail.webp",
+          "width": 229.172,
+          "height": 287.609,
+          "nativeWidth": 316,
+          "nativeHeight": 397
+        },
+        {
+          "file": "luxora-ecommerce-mobile-home.webp",
+          "width": 107.578,
+          "height": 230.734,
+          "nativeWidth": 283,
+          "nativeHeight": 607
+        }
+      ],
+      "releasedAfterLast": true,
+      "invoiceTransitionFrames": {
+        "intervals": 20,
+        "medianMs": 17,
+        "p95Ms": 17
+      }
+    },
+    {
+      "size": "768x1024",
+      "sections": [
+        "home",
+        "about",
+        "working-with",
+        "projects",
+        "services",
+        "process",
+        "experience",
+        "skills",
+        "engineering-mindset",
+        "education",
+        "achievements",
+        "github-activity",
+        "contact",
+        "footer"
+      ],
+      "wheel": [],
+      "caseStudies": [],
+      "links": [],
+      "clip": [],
+      "hero": {
+        "mode": "fallback",
+        "webgl": false,
+        "video": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+        "playing": true
+      },
+      "invoiceScene": [
+        {
+          "file": "invoiceflow-ui-customers.webp",
+          "width": 210.672,
+          "height": 96.9062,
+          "nativeWidth": 268,
+          "nativeHeight": 123
+        },
+        {
+          "file": "invoiceflow-ui-reports.webp",
+          "width": 204.547,
+          "height": 97.1562,
+          "nativeWidth": 268,
+          "nativeHeight": 127
+        },
+        {
+          "file": "invoiceflow-ui-new-invoice.webp",
+          "width": 253.609,
+          "height": 120.453,
+          "nativeWidth": 268,
+          "nativeHeight": 127
+        },
+        {
+          "file": "invoiceflow-ui.webp",
+          "width": 476.125,
+          "height": 227.469,
+          "nativeWidth": 576,
+          "nativeHeight": 275
+        },
+        {
+          "file": "invoiceflow-ui-invoice-preview.webp",
+          "width": 120.672,
+          "height": 115.234,
+          "nativeWidth": 268,
+          "nativeHeight": 256
+        },
+        {
+          "file": "invoiceflow-ui-mobile-dashboard.webp",
+          "width": 99.3281,
+          "height": 203.016,
+          "nativeWidth": 296,
+          "nativeHeight": 605
+        }
+      ],
+      "touchScroll": {
+        "start": 2966,
+        "down": 3207,
+        "back": 2966
+      },
+      "luxoraScene": [
+        {
+          "file": "luxora-ecommerce-checkout.webp",
+          "width": 142.203,
+          "height": 190.906,
+          "nativeWidth": 276,
+          "nativeHeight": 371
+        },
+        {
+          "file": "luxora-ecommerce-collection.webp",
+          "width": 142.203,
+          "height": 185.922,
+          "nativeWidth": 276,
+          "nativeHeight": 361
+        },
+        {
+          "file": "luxora-ecommerce-cart-drawer.webp",
+          "width": 38.75,
+          "height": 153.312,
+          "nativeWidth": 230,
+          "nativeHeight": 910
+        },
+        {
+          "file": "luxora-ecommerce.webp",
+          "width": 424.625,
+          "height": 202.391,
+          "nativeWidth": 499,
+          "nativeHeight": 237
+        },
+        {
+          "file": "luxora-ecommerce-product-detail.webp",
+          "width": 192.359,
+          "height": 241.406,
+          "nativeWidth": 276,
+          "nativeHeight": 346
+        },
+        {
+          "file": "luxora-ecommerce-mobile-home.webp",
+          "width": 89.1719,
+          "height": 191.25,
+          "nativeWidth": 283,
+          "nativeHeight": 607
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "sections": [
+        "home",
+        "about",
+        "working-with",
+        "projects",
+        "services",
+        "process",
+        "experience",
+        "skills",
+        "engineering-mindset",
+        "education",
+        "achievements",
+        "github-activity",
+        "contact",
+        "footer"
+      ],
+      "wheel": [],
+      "caseStudies": [
+        "InvoiceFlow UI",
+        "Luxora E-commerce",
+        "Invoxa",
+        "Aurelia Admin",
+        "Adhyashakti Solar",
+        "Shree Krishna Nasta House"
+      ],
+      "links": [
+        "https://invoiceflow-ui.vercel.app/",
+        "https://luxora-ecommerce-template.vercel.app/",
+        "https://invoxa-beige.vercel.app/",
+        "https://aurelia-admin-five.vercel.app/",
+        "https://adhyashakti-solar.vercel.app/",
+        "https://github.com/bhavik1094/shreekrishnanastahouse",
+        "https://www.shreekrishnanastahouse.com/"
+      ],
+      "clip": [],
+      "hero": {
+        "mode": "fallback",
+        "webgl": false,
+        "video": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+        "playing": true
+      },
+      "invoiceScene": [
+        {
+          "file": "invoiceflow-ui.webp",
+          "width": 249.797,
+          "height": 119.266,
+          "nativeWidth": 292,
+          "nativeHeight": 139
+        },
+        {
+          "file": "invoiceflow-ui-mobile-dashboard.webp",
+          "width": 69.6406,
+          "height": 142.328,
+          "nativeWidth": 296,
+          "nativeHeight": 605
+        }
+      ],
+      "touchScroll": {
+        "start": 3278,
+        "down": 3519,
+        "back": 3278
+      },
+      "luxoraScene": [
+        {
+          "file": "luxora-ecommerce-mobile-product.webp",
+          "width": 101.109,
+          "height": 217.484,
+          "nativeWidth": 278,
+          "nativeHeight": 598
+        },
+        {
+          "file": "luxora-ecommerce-mobile-home.webp",
+          "width": 110.75,
+          "height": 237.531,
+          "nativeWidth": 283,
+          "nativeHeight": 607
+        }
+      ]
+    }
+  ],
+  "status": "passed"
+}

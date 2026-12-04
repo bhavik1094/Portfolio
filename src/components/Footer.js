@@ -32,7 +32,7 @@ const Footer = () => {
         </a>
         <div className="p2-footer-socials" role="group" aria-label={t('hero.socialLinks')}>
           <a href="https://github.com/bhavik1094" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><FaGithub aria-hidden="true" /></a>
-          <a href="https://linkedin.com/in/bhavik1094" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin aria-hidden="true" /></a>
+          <a href="https://www.linkedin.com/in/bhavik-patel-6691a0158/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin aria-hidden="true" /></a>
           <a href="mailto:bmpatel1994@gmail.com" aria-label={t('contact.email')} title={t('contact.email')}><FaEnvelope aria-hidden="true" /></a>
         </div>
       </Reveal>

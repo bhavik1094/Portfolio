@@ -29,7 +29,8 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
       report.screenshots.push(size + '/' + name + '.webp');
     };
     const sections = await evaluate("[...document.querySelectorAll('main > section, main > footer')].map(e=>e.id || 'footer')");
-    assert.equal(sections.length, 12);
+    assert.equal(sections.length, 14);
+    assert.ok(sections.includes('services') && sections.includes('process'));
     result.hero = await evaluate("({mode:document.querySelector('#home').dataset.scene,webgl:!!document.querySelector('.hero-webgl canvas')?.getContext('webgl2'),video:document.querySelector('.cinematic-video')?.currentSrc,playing:document.querySelector('.cinematic-video')?.currentTime>0})");
     for (const name of sections) {
       const selector = name === 'footer' ? 'main > footer' : '#' + name;
@@ -114,7 +115,7 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
       }
       await auditControls({ send, evaluate, until, capture, report });
     }
-    report.checks.push(size + ': twelve section screenshots, valid local anchors, no document overflow');
+    report.checks.push(size + ': fourteen section screenshots, valid local anchors, no document overflow');
   }
 }
 
@@ -190,6 +191,7 @@ async function auditWheelGallery({ send, evaluate, until, capture, result, width
 }
 
 async function auditControls({ send, evaluate, until, capture, report }) {
+  const atSection = id => until(`location.hash==='#${id}' && Math.abs(document.getElementById('${id}').getBoundingClientRect().top-110)<4`, 'Navigation missed ' + id);
   const tap = async (selector) => {
     const element = 'document.querySelector(' + JSON.stringify(selector) + ')';
     await until(element, 'Control missing: ' + selector);
@@ -201,15 +203,32 @@ async function auditControls({ send, evaluate, until, capture, report }) {
     await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
     await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   };
-  for (const id of ['about', 'projects', 'experience', 'skills', 'education', 'contact']) {
+  for (const id of ['about', 'projects', 'services', 'experience', 'skills', 'education', 'contact']) {
     await tap('.site-menu-toggle');
     await tap('.site-nav-link[href="#' + id + '"]');
-    await until(`location.hash==='#${id}' && Math.abs(document.querySelector('#${id}').getBoundingClientRect().top-110)<4`, 'Navigation missed ' + id);
+    await atSection(id);
   }
   await tap('.p2-footer-scroll');
   await until('scrollY < 2', 'Back to top failed');
   await tap('.hero-work-link');
-  await until("location.hash==='#projects' && Math.abs(document.querySelector('#projects').getBoundingClientRect().top-110)<4", 'Hero project CTA failed');
+  await atSection('projects');
+  await tap('.hero-hire-link');
+  await atSection('contact');
+  await tap('#about a[href="#services"]');
+  await atSection('services');
+  await tap('.service-index article:nth-child(2) button');
+  assert.equal(await evaluate("document.querySelector('#service-panel-1').hidden"), false);
+  await tap('#services a[href="#process"]');
+  await atSection('process');
+  await tap('.site-menu-toggle');
+  await until("document.querySelector('.site-nav-link[href=\"#services\"]')?.getAttribute('aria-current')==='location'", 'Process lost its Services navigation indicator');
+  await tap('.site-menu-toggle');
+  await tap('#process a[href="#contact"]');
+  await atSection('contact');
+  await tap('.work-editorial-row:nth-child(2) .work-open');
+  await tap('.case-contact');
+  await until("!document.querySelector('[role=dialog]') && document.activeElement.id==='contact-title'", 'Case study handoff failed');
+  await atSection('contact');
   await tap('.working-pause');
   await until("document.querySelector('.working-pause').getAttribute('aria-pressed')==='true'", 'Marquee did not pause');
   await tap('.working-pause');
@@ -217,8 +236,8 @@ async function auditControls({ send, evaluate, until, capture, report }) {
   const groups = await evaluate("document.querySelectorAll('.toolkit-group').length");
   for (let i=0; i<groups; i++) {
     const selector = '.toolkit-group:nth-child('+(i+1)+') button';
-    await tap(selector);
-    await until(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-pressed')==='true'`, 'Skill selection did not update');
+    if (await evaluate(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-expanded')==='false'`)) await tap(selector);
+    await until(`document.querySelector(${JSON.stringify(selector)}).getAttribute('aria-expanded')==='true'`, 'Skill selection did not update');
   }
   // Isolate the operating-system clipboard and the email delivery service.
   await evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.qaCopy=text}})");
@@ -237,7 +256,7 @@ async function auditControls({ send, evaluate, until, capture, report }) {
   await evaluate(`window.qaOriginalFetch=window.fetch;window.fetch=(url,options)=>{
     if(String(url)==='https://formsubmit.co/ajax/bmpatel1994@gmail.com'){
       window.qaContact={method:options.method,...JSON.parse(options.body)};
-      return Promise.resolve(new Response('{}',{status:200}));}
+      return Promise.resolve(new Response(JSON.stringify({success:'true'}),{status:200}));}
     return window.qaOriginalFetch(url,options)}`);
   try {
     await tap('.p2-contact-submit');
@@ -254,9 +273,9 @@ async function auditControls({ send, evaluate, until, capture, report }) {
   await until("document.documentElement.dataset.theme==='light'", 'Light theme failed');
   await tap('.site-menu-toggle');
   await evaluate("document.querySelector('.p2-contact-form').scrollIntoView({block:'center',behavior:'instant'})");
-  await until("!document.querySelector('.p2-contact-toast,.editorial-toast') && !document.querySelector('.p2-contact-feedback').textContent.trim()", 'Contact feedback did not clear');
+  await until("!document.querySelector('.p2-contact-toast,.editorial-toast')", 'Copy notification did not clear');
   await capture('contact-form-light');
-  report.checks.push('Mobile touch navigation to all six header destinations, back to top, hero project CTA, marquee pause/resume and all skill groups');
+  report.checks.push('Mobile navigation, hero CTAs, service panels, process and case-study contact links, marquee and skill groups');
   report.checks.push('Copy-email controls supplied the correct address; form required-field validation and success UI exercised with isolated clipboard and simulated delivery');
 }
 

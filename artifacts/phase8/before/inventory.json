@@ -1,0 +1,132 @@
+[
+  {
+    "file": "assets/HeroScene-roYqcNGm.js",
+    "bytes": 630063,
+    "gzip": 167805,
+    "entry": false
+  },
+  {
+    "file": "assets/i18n-DLwXlPSf.js",
+    "bytes": 150161,
+    "gzip": 51118,
+    "entry": true
+  },
+  {
+    "file": "assets/index-B6UELNvu.css",
+    "bytes": 89296,
+    "gzip": 18649,
+    "entry": true
+  },
+  {
+    "file": "assets/index-F_Y58Bhj.js",
+    "bytes": 413402,
+    "gzip": 124467,
+    "entry": true
+  },
+  {
+    "file": "assets/vendor-DJD9LQrw.js",
+    "bytes": 139161,
+    "gzip": 46132,
+    "entry": true
+  },
+  {
+    "file": "Bhavik Patel Photo.jpeg",
+    "bytes": 79067
+  },
+  {
+    "file": "favicon.ico",
+    "bytes": 3870
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-customers.webp",
+    "bytes": 46836
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-invoice-preview.webp",
+    "bytes": 27716
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-mobile-dashboard.webp",
+    "bytes": 21766
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-new-invoice.webp",
+    "bytes": 60754
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-reports.webp",
+    "bytes": 55638
+  },
+  {
+    "file": "images/projects/invoiceflow-ui.webp",
+    "bytes": 69464
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-cart-drawer.webp",
+    "bytes": 7388
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-checkout.webp",
+    "bytes": 38360
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-collection.webp",
+    "bytes": 149166
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-mobile-home.webp",
+    "bytes": 125574
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-mobile-product.webp",
+    "bytes": 36314
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-product-detail.webp",
+    "bytes": 80074
+  },
+  {
+    "file": "images/projects/luxora-ecommerce.webp",
+    "bytes": 120800
+  },
+  {
+    "file": "logo192.png",
+    "bytes": 5347
+  },
+  {
+    "file": "logo512.png",
+    "bytes": 9664
+  },
+  {
+    "file": "media/bhavik-patel.webp",
+    "bytes": 54974
+  },
+  {
+    "file": "media/covers/adhyashakti-solar.webp",
+    "bytes": 138916
+  },
+  {
+    "file": "media/covers/aurelia-admin.webp",
+    "bytes": 31652
+  },
+  {
+    "file": "media/covers/invoxa.webp",
+    "bytes": 86812
+  },
+  {
+    "file": "media/covers/shree-krishna-nasta-house.webp",
+    "bytes": 181616
+  },
+  {
+    "file": "media/hero-loop.webm",
+    "bytes": 46100
+  },
+  {
+    "file": "media/hero-poster.svg",
+    "bytes": 1153
+  },
+  {
+    "file": "media/hero-poster.webp",
+    "bytes": 5496
+  }
+]

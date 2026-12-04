@@ -43,15 +43,17 @@ test.each(supportedLanguages.map(({ value }) => value))('%s preserves the showca
     const destination = within(article).getByRole('link', { name: `${i18n.t('projects.liveDemo')} — ${project.title}` });
     expect(destination).toHaveAttribute('href', project.liveUrl);
     const links = within(article).getAllByRole('link');
+    expect(within(article).getByRole('link', { name: project.title })).toHaveAttribute('href',
+      import.meta.env.BASE_URL + (language === 'en' ? '' : language + '/') + 'projects/' + project.id + '/');
     for (const link of links.filter((link) => link.getAttribute('href').startsWith('https://'))) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link.rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
     }
     if (project.id === 'shree-krishna-nasta-house') {
-      expect(links).toHaveLength(2);
+      expect(links).toHaveLength(3);
       expect(within(article).getByRole('link', { name: `${i18n.t('projects.github')} — ${project.title}` })).toHaveAttribute('href', 'https://github.com/bhavik1094/shreekrishnanastahouse');
     } else {
-      expect(links).toHaveLength(1);
+      expect(links).toHaveLength(2);
       expect(within(article).queryByRole('link', { name: `${i18n.t('projects.github')} — ${project.title}` })).not.toBeInTheDocument();
     }
   }
@@ -89,7 +91,7 @@ test('changing language preserves the selected website and its filter', async ()
   const project = i18n.t('projects.items', { returnObjects: true }).find(({ id }) => id === 'adhyashakti-solar');
   const dialog = screen.getByRole('dialog', { name: 'Adhyashakti Solar' });
   expect(within(dialog).getByText(project.description)).toBeVisible();
-  expect(within(dialog).getByRole('link')).toHaveAttribute('href', 'https://adhyashakti-solar.vercel.app/');
+  expect(within(dialog).getByRole('link', { name: new RegExp(i18n.t('projects.liveDemo')) })).toHaveAttribute('href', 'https://adhyashakti-solar.vercel.app/');
   expect(screen.getByRole('button', { name: i18n.t('projects.filterWebsites') })).toHaveAttribute('aria-pressed', 'true');
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());

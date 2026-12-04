@@ -12,7 +12,7 @@ test('Escape closes language choices before closing compact navigation', async (
   render(<Navbar darkMode={false} setDarkMode={vi.fn()} />);
   const toggle = screen.getByRole('button', { name: i18n.t('nav.toggleNavigation') });
   await userEvent.click(toggle);
-  const language = screen.getByRole('combobox', { name: i18n.t('language.ariaLabel') });
+  const language = await screen.findByRole('combobox', { name: i18n.t('language.ariaLabel'), expanded: false });
   await userEvent.click(language);
   expect(language).toHaveAttribute('aria-expanded', 'true');
 

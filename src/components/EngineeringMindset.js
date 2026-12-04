@@ -13,10 +13,10 @@ const EngineeringMindset = () => {
   return <section className="editorial-section p2-mindset" id="engineering-mindset" aria-labelledby="mindset-title">
     <div className="portfolio-container">
       <SectionHeading kicker={t('mindset.kicker')} title={t('mindset.title')} id="mindset-title" />
+      <p className="mindset-intro">{t('mindset.intro')}</p>
       <ul className="principles-grid">{principles.map((principle, index) => {
         const Icon = icons[index] || HiSparkles;
         return <Reveal as="li" className="engineering-principle" key={principle} delay={(index % 2) * 0.05}>
-          <span className="principle-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <span className="principle-label">{principle}</span>
           <Icon aria-hidden="true" />
         </Reveal>;

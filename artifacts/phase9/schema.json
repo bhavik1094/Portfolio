@@ -1,0 +1,34 @@
+{
+  "pages": 49,
+  "vocabulary": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "types": [
+    "BreadcrumbList",
+    "CreativeWork",
+    "ListItem",
+    "Person",
+    "ProfilePage",
+    "WebApplication",
+    "WebPage",
+    "WebSite"
+  ],
+  "properties": [
+    "alternateName",
+    "author",
+    "breadcrumb",
+    "description",
+    "image",
+    "inLanguage",
+    "isPartOf",
+    "item",
+    "itemListElement",
+    "jobTitle",
+    "keywords",
+    "knowsAbout",
+    "mainEntity",
+    "name",
+    "position",
+    "publisher",
+    "sameAs",
+    "url"
+  ]
+}

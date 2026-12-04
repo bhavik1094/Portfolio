@@ -5,7 +5,7 @@ const videoFile = ['webm', 'mp4'].map((extension) => `hero-loop.${extension}`)
   .find((filename) => mediaFiles.has(`/public/media/${filename}`));
 const poster = `${import.meta.env.BASE_URL}media/hero-poster.webp`;
 
-// Local media is optional. The procedural studio is always present underneath it.
+// The still frame remains visible when playback is unavailable.
 const CinematicBackdrop = ({ reducedMotion }) => {
   const backdropRef = useRef(null);
   const videoRef = useRef(null);
@@ -16,7 +16,7 @@ const CinematicBackdrop = ({ reducedMotion }) => {
 
   useEffect(() => {
     const connection = navigator.connection;
-    const updateConnection = () => setSaveData(Boolean(connection?.saveData));
+    const updateConnection = () => setSaveData(Boolean(connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType)));
     updateConnection();
     connection?.addEventListener?.('change', updateConnection);
     return () => connection?.removeEventListener?.('change', updateConnection);
@@ -45,8 +45,6 @@ const CinematicBackdrop = ({ reducedMotion }) => {
     {poster && <img className="cinematic-poster" src={poster} alt="" decoding="async" />}
     {canPlay && <video ref={videoRef} className="cinematic-video" muted loop playsInline autoPlay={isActive} preload="none" poster={poster}
       src={`${import.meta.env.BASE_URL}media/${videoFile}`} onError={() => setMediaFailed(true)} tabIndex={-1} />}
-    <div className="cinematic-light cinematic-light-one" />
-    <div className="cinematic-light cinematic-light-two" />
     <div className="cinematic-vignette" />
   </div>;
 };

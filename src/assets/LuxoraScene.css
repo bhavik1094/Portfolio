@@ -28,6 +28,9 @@
   background: radial-gradient(ellipse, #0b0907d9, #58412b4a 40%, transparent 72%);
   transform: translateY(calc(var(--luxora-travel, 0) * 8px));
 }
+.device-luxora .luxora-campaign::before {
+  background: radial-gradient(ellipse at 63% 57%, #825e3d59, #5a432521 44%, transparent 70%);
+}
 .luxora-frame {
   --depth: 0px;
   --retreat: 20px;
@@ -57,7 +60,7 @@
   border-radius: 5px;
   background: linear-gradient(110deg, #282420 12%, #a88f70 43%, #38322d 50%, #1b1917 76%);
   background-size: 155% 100%;
-  background-position: var(--glint, 50%) center;
+  background-position: calc(var(--glint, 50%) + var(--pointer-x, 0) * 5%) center;
   box-shadow: 1px 2px 0 #6c6052, 1px 4px 0 #27221e, 0 12px 25px -10px #060503bf;
 }
 .luxora-home img { border-radius: 2px; }

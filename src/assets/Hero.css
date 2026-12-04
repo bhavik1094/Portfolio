@@ -3,11 +3,7 @@
 .cinematic-backdrop { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
 .cinematic-poster, .cinematic-video { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; opacity: .56; }
 .cinematic-video { opacity: .56; object-position: 70% center; }
-.cinematic-light { position: absolute; width: 74%; height: 88%; border-radius: 50%; filter: blur(50px); opacity: 0.55; will-change: transform; animation: hero-studio-drift 20s ease-in-out infinite alternate; }
-.cinematic-light-one { right: -20%; top: -36%; background: radial-gradient(ellipse, #8197b027, transparent 68%); }
-.cinematic-light-two { left: -38%; top: 5%; background: radial-gradient(ellipse, #c9a77d1e, transparent 65%); animation-delay: -9s; animation-duration: 27s; }
-.cinematic-vignette { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, transparent 24%, transparent 80%, var(--bg) 100%); }
-.cinematic-backdrop[data-active="false"] .cinematic-light { animation-play-state: paused; }
+.cinematic-vignette { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 31% 82%, var(--bg)), linear-gradient(102deg, transparent 44%, color-mix(in srgb, var(--bg) 20%, transparent) 84%); }
 .hero-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding-bottom: clamp(1.75rem, 3vw, 3rem); }
 .hero-status { display: inline-flex; align-items: center; gap: 0.75rem; max-width: 100%; margin: 0; color: var(--muted); font-size: .78rem; font-weight: 500; line-height: 1.8; letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-status > span { flex: 0 0 5px; height: 5px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 15px color-mix(in srgb, var(--primary) 35%, transparent); }
@@ -67,8 +63,6 @@
 body:not(.dark) .hero-name-word { background-image: linear-gradient(165deg, #555b63, #22272f 38%, #707984 62%, #303841); text-shadow: none; }
 body:not(.dark) .hero-name-sculpture { mix-blend-mode: multiply; }
 body:not(.dark) .cinematic-poster, body:not(.dark) .cinematic-video { opacity: .12; }
-body:not(.dark) .cinematic-light { opacity: 0.6; }
-@keyframes hero-studio-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-8%, 12%, 0) scale(1.12); } }
 @media (min-width: 1600px) { .hero-stage { gap: 6rem; } .hero-title { font-size: 12rem; } }
 @media (min-width: 810px) and (max-width: 1050px) { .hero-title { font-size: 11.5vw; } .hero-stage { gap: 1.5rem; } .hero-portrait { width: 90%; } .hero-detail-row { gap: 2rem; } }
 @media (max-width: 809px) {
@@ -98,7 +92,6 @@ body:not(.dark) .cinematic-light { opacity: 0.6; }
   .hero-baseline { align-items: flex-start; gap: 1rem; }
   .hero-tech-list { gap: 0.6rem 1.1rem; font-size: .78rem; }
   .hero-scroll-link { width: 44px; justify-content: center; font-size: 0; gap: 0; border: 1px solid var(--border); border-radius: 50%; }
-  .cinematic-light { filter: blur(30px); }
 }
 @media (max-width: 380px) { .hero-title { font-size: 15.5vw; } .hero-topline { gap: 1rem; } .hero-profession > span { padding-inline: 0.2rem; } }
 @media (prefers-reduced-motion: reduce) {

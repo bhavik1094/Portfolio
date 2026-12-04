@@ -4,15 +4,36 @@ import useReducedMotion from '../useReducedMotion';
 import { FaMoon, FaSun } from 'react-icons/fa';
 import { HiArrowDownTray } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
-import LanguageSelector from './LanguageSelector';
+import { supportedLanguages } from '../i18n';
 import Portrait from './Portrait';
 import '../assets/Navbar.css';
 
 const compactQuery = '(max-width: 1120px)';
-const sectionIds = ['home', 'about', 'projects', 'experience', 'skills', 'education', 'contact'];
+let enhancedSelector;
+function LanguageControl({ alignMenu }) {
+  const { t, i18n } = useTranslation();
+  const [Selector, setSelector] = useState(() => enhancedSelector);
+  const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    if (Selector) return undefined;
+    let mounted = true;
+    import('./LanguageSelector').then(({ default: component }) => {
+      enhancedSelector = component;
+      if (mounted) setSelector(() => component);
+    }).catch(() => { /* The native picker remains available offline. */ });
+    return () => { mounted = false; };
+  }, [Selector]);
+  if (Selector && !editing) return <Selector alignMenu={alignMenu} />;
+  return <select className="site-language-loading" aria-label={t('language.ariaLabel')} value={i18n.resolvedLanguage}
+    onFocus={() => setEditing(true)} onBlur={() => setEditing(false)} onChange={e => i18n.changeLanguage(e.target.value)}>
+    {supportedLanguages.map(language => <option key={language.value} value={language.value}>{language.nativeLabel}</option>)}
+  </select>;
+}
+const sectionIds = ['home', 'about', 'projects', 'services', 'experience', 'skills', 'education', 'contact'];
+const sectionOwner = { 'working-with': 'about', process: 'services', 'engineering-mindset': 'skills', achievements: 'education', 'github-activity': 'education' };
 const resumePath = `${import.meta.env.BASE_URL}Bhavik%20M%20Patel%20Resume.pdf`;
 
-const Navbar = ({ darkMode, setDarkMode }) => {
+const Navbar = ({ darkMode, setDarkMode, sectionsReady = true }) => {
   const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -50,12 +71,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
       // IntersectionObserver percentages resolve against width, including vertical
       // margins. Use height-derived pixels so wide screens retain a visible band.
       const bottomInset = Math.max(0, height - Math.max(topInset + 1, Math.round(height * 0.4)));
+      const sections = Array.from(document.querySelectorAll('main section[id]')).filter(({ id }) => sectionIds.includes(id) || sectionOwner[id]).reverse();
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
-        const current = [...sectionIds].reverse().find((id) => visible.has(id));
-        if (current) setActiveSection(current);
+        const current = sections.find((section) => visible.has(section.id));
+        if (current) setActiveSection(sectionOwner[current.id] || current.id);
       }, { rootMargin: `-${topInset}px 0px -${bottomInset}px 0px`, threshold: 0 });
-      sectionIds.forEach((id) => { const element = document.getElementById(id); if (element) observer.observe(element); });
+      sections.forEach((section) => observer.observe(section));
     };
     const onResize = () => {
       cancelAnimationFrame(resizeFrame);
@@ -64,7 +86,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
     observeSections();
     window.addEventListener('resize', onResize);
     return () => { observer?.disconnect(); cancelAnimationFrame(resizeFrame); window.removeEventListener('resize', onResize); };
-  }, []);
+  }, [sectionsReady]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -108,10 +130,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
     }
   };
   const renderLinks = () => links.map(({ id, label }) => <a key={id} href={`#${id}`} className={`site-nav-link ${id === 'contact' ? 'site-nav-contact' : ''}`} aria-current={activeSection === id ? 'location' : undefined} onClick={(event) => navigate(event, id)}>
-    <span className="site-nav-label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+    <span className="site-nav-label">{label}</span>
   </a>);
   const renderControls = () => <div className="site-nav-controls">
-    <LanguageSelector alignMenu={compact ? 'left' : 'right'} />
+    <LanguageControl alignMenu={compact ? 'left' : 'right'} />
     <button type="button" className="site-theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={t('nav.toggleTheme')} aria-pressed={darkMode} title={t('nav.toggleTheme')}>{darkMode ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}</button>
     <a href={resumePath} download className="site-resume-link"><HiArrowDownTray aria-hidden="true" /><span>{t('nav.resume')}</span></a>
   </div>;
@@ -134,7 +156,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           </div>
           <AnimatePresence initial={false}>
             {compact && isOpen && <motion.div id="site-navigation-panel" className="site-nav-panel" ref={menuRef}
-              initial={reducedMotion ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: reducedMotion ? 0 : 0.25 }}>
+              initial={reducedMotion ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reducedMotion ? 0 : .18, ease: [.2,.75,.25,1] }}>
               <div className="site-nav-panel-inner"><div className="site-nav-links">{renderLinks()}</div>{renderControls()}</div>
             </motion.div>}
           </AnimatePresence>

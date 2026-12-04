@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://127.0.0.1:4176/Portfolio/",
+  "screenshots": [],
+  "checks": [],
+  "consoleErrors": [],
+  "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
+  "recording": {
+    "file": "portfolio-scroll.mp4",
+    "capturedBrowserFrames": 989,
+    "elapsedSeconds": 19.58,
+    "viewport": "1440x900",
+    "method": "Chrome DevTools screencast, timestamped native scroll"
+  },
+  "status": "passed"
+}

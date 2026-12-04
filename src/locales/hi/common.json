@@ -1,17 +1,27 @@
 {
+  "seo": {
+    "projectIndex": "सभी प्रोजेक्ट पेज",
+    "openPage": "प्रोजेक्ट पेज खोलें",
+    "role": "सीनियर सॉफ़्टवेयर इंजीनियर",
+    "description": "आणंद, भारत के React और ASP.NET Core डेवलपर। बिलिंग डैशबोर्ड, ई-कॉमर्स स्टोर और पार्टनर API देखें या रिमोट प्रोजेक्ट पर चर्चा करें।"
+  },
   "language": { "label": "भाषा", "placeholder": "भाषा चुनें", "ariaLabel": "पोर्टफोलियो भाषा चुनें" },
   "nav": {
     "about": "परिचय",
     "mainLabel": "मुख्य नेविगेशन",
-    "skipContent": "मुख्य सामग्री पर जाएँ", "brand": "Bhavik", "availability": "रिमोट फुल-स्टैक", "projects": "प्रोजेक्ट्स", "skills": "स्किल्स", "experience": "अनुभव", "education": "शिक्षा", "contact": "संपर्क", "resume": "रिज्यूमे", "toggleTheme": "थीम बदलें", "toggleNavigation": "नेविगेशन खोलें/बंद करें" },
+    "skipContent": "मुख्य सामग्री पर जाएँ", "brand": "Bhavik", "availability": "रिमोट फुल-स्टैक", "projects": "प्रोजेक्ट्स", "skills": "स्किल्स", "experience": "अनुभव", "education": "शिक्षा", "contact": "संपर्क", "resume": "रिज्यूमे", "toggleTheme": "थीम बदलें", "toggleNavigation": "नेविगेशन खोलें/बंद करें",
+    "services": "सेवाएँ" },
   "hero": {
     "displayFirst": "फुल-स्टैक",
     "displaySecond": "इंजीनियर",
     "copied": "कॉपी हो गया!",
     "copyEmail": "ईमेल कॉपी करें",
     "emailCopied": "ईमेल कॉपी हो गया",
-    "scrollLabel": "मेरा काम देखें", "badge": "रिमोट फुल-स्टैक अवसरों के लिए उपलब्ध", "headline": "React, .NET और AI के साथ स्केलेबल SaaS प्रोडक्ट बनाता हूं", "subtext": "मैं Bhavik Patel हूं, एक Full-Stack Engineer जो सुरक्षित APIs, आधुनिक dashboards और AI-powered workflow automation बनाता है.", "tech": ["React", "TypeScript", ".NET Core", "SQL Server", "MongoDB", "OpenAI"], "viewProjects": "प्रोजेक्ट्स देखें", "previewResume": "रिज्यूमे प्रीव्यू", "downloadResume": "रिज्यूमे डाउनलोड", "contactMe": "संपर्क करें", "socialLinks": "सोशल लिंक", "avatarRole": "Senior Full-Stack Developer", "avatarStack": "React + .NET + AI", "avatarPills": ["API Architecture", "Dashboards", "Automation"] },
-  "about": { "title": "मेरे बारे में", "badge": "काम के लिए उपलब्ध", "paragraphs": ["मैं 5+ वर्षों के अनुभव वाला full-stack developer हूं, जिसने healthcare और business teams के लिए secure SaaS platforms, internal dashboards और integration-heavy products बनाए हैं.", "मेरा काम React, ASP.NET Core, SQL Server, MongoDB और modern API architecture तक फैला है, साथ ही OpenAI, LangChain और Ollama से AI automation भी शामिल है.", "मैं remote teams के लिए product-minded engineering लाता हूं: clean interfaces, traceable backend systems, practical automation और ऐसा code जो आगे बढ़ाना आसान हो."], "stats": ["5+ वर्ष अनुभव", "500+ पार्टनर सर्व्ड", "SaaS + AI अनुभव"], "hireMe": "मुझे हायर करें" },
+    "scrollLabel": "मेरा काम देखें", "badge": "रिमोट फुल-स्टैक अवसरों के लिए उपलब्ध", "headline": "मैं React और .NET से ऐसे ऐप बनाता हूँ जो टीमों को बिल बनाने, पार्टनर की पहुँच सँभालने और ऑनलाइन बेचने में मदद करते हैं।", "subtext": "वित्तीय टीम के लिए बना बिलिंग कार्यक्षेत्र और कैटलॉग से चेकआउट तक का फ़ैशन स्टोर देखें।", "tech": ["React", "TypeScript", ".NET Core", "SQL Server", "MongoDB", "OpenAI"], "viewProjects": "मेरे प्रोजेक्ट देखें", "previewResume": "रिज्यूमे प्रीव्यू", "downloadResume": "रिज्यूमे डाउनलोड", "contactMe": "संपर्क करें", "socialLinks": "सोशल लिंक", "avatarRole": "Senior Full-Stack Developer", "avatarStack": "React + .NET + AI", "avatarPills": ["API Architecture", "Dashboards", "Automation"] },
+  "about": { "title": "इंटरफ़ेस के पीछे", "badge": "काम के लिए उपलब्ध", "paragraphs": [
+      "Sikka.ai में मैंने ऐसे डैशबोर्ड बनाए जिन पर स्वास्थ्य सेवा के पार्टनर अपना API उपयोग देख सकते थे। मैंने उनकी पहुँच, रिपोर्टिंग और संबंधित API पर भी काम किया।",
+      "आज भी मैं उस निर्णय से शुरुआत करता हूँ जो उपयोगकर्ता को लेना है। फिर इंटरफ़ेस से डेटा और उसे सँभालने वाली सेवा तक पूरा रास्ता देखता हूँ।"
+    ], "stats": ["5+ वर्ष सॉफ़्टवेयर विकास में", "20+ REST API विकसित", "500+ स्वास्थ्य सेवा पार्टनर इन API से जुड़े"], "hireMe": "अपने प्रोजेक्ट पर बात करें" },
   "working": {
     "pause": "एनिमेशन रोकें",
     "resume": "एनिमेशन जारी रखें", "kicker": "वर्तमान में उपयोग", "title": "आधुनिक प्रोडक्ट स्टैक", "ariaLabel": "वर्तमान तकनीकें", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
@@ -32,7 +42,7 @@
       "reports": "राजस्व, खर्च और शुद्ध आय की तुलना करने वाली मासिक रिपोर्ट",
       "mobile": "त्वरित कार्रवाइयों, फ़िल्टर और राजस्व वाला मोबाइल डैशबोर्ड"
     },
-    "viewDetails": "प्रोजेक्ट देखें",
+    "viewDetails": "केस स्टडी देखें",
     "artworkLabel": "प्रोजेक्ट अध्ययन",
     "filterAll": "सभी प्रोजेक्ट",
     "kicker": "मुख्य कार्य",
@@ -82,7 +92,9 @@
           "React Hook Form + Zod से वैलिडेट किए गए संरचित फ़ॉर्म",
           "Recharts एनालिटिक्स और AG Grid डेटा टेबल",
           "पुनः उपयोग योग्य Tailwind CSS कॉम्पोनेंट और Vitest टेस्ट कवरेज"
-        ]
+        ],
+        "scope": "फ़्रंटएंड डेमो · नमूना डेटा",
+        "story": "बिलिंग टीम को इनवॉइस के साथ बकाया भी देखना होता है। InvoiceFlow एक डेमो में ग्राहक, कोटेशन, भुगतान और शेष राशि जोड़ता है।"
       },
       {
         "id": "luxora-ecommerce",
@@ -115,7 +127,9 @@
           "लाइट और डार्क मोड",
           "पुनः उपयोग योग्य कॉम्पोनेंट",
           "डेमो डेटा"
-        ]
+        ],
+        "scope": "स्टोर डेमो · सिम्युलेटेड चेकआउट",
+        "story": "फ़िल्टर किए गए कलेक्शन से ड्रेस, बैग और अतिथि चेकआउट तक का सफ़र देखें। डेमो में वास्तविक भुगतान नहीं लिया जाता।"
       },
       {
         "id": "invoxa",
@@ -129,7 +143,9 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Invoxa डैशबोर्ड का होमपेज"
+        "screenshotAlt": "Invoxa डैशबोर्ड का होमपेज",
+        "scope": "बिलिंग डैशबोर्ड डेमो",
+        "story": "एक React डैशबोर्ड में ग्राहक के रिकॉर्ड से PDF इनवॉइस बनाएँ और वित्तीय सारांश देखें।"
       },
       {
         "id": "aurelia-admin",
@@ -155,7 +171,9 @@
         "features": [
           "उन्नत डेटा टेबल",
           "अनुकूलन योग्य थीम"
-        ]
+        ],
+        "scope": "दोबारा उपयोग योग्य एडमिन टेम्पलेट",
+        "story": "आंतरिक टूल बनाने वाली टीमों के लिए Aurelia चार्ट, फ़िल्टर योग्य तालिकाएँ और थीम नियंत्रण एक React इंटरफ़ेस में देता है।"
       },
       {
         "id": "adhyashakti-solar",
@@ -168,7 +186,9 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Adhyashakti Solar का होमपेज"
+        "screenshotAlt": "Adhyashakti Solar का होमपेज",
+        "scope": "व्यावसायिक वेबसाइट",
+        "story": "सौर ऊर्जा सेवाओं की तुलना करने वाले लोग अपने फ़ोन से विकल्प देखकर सीधे पूछताछ फ़ॉर्म तक पहुँच सकते हैं।"
       },
       {
         "id": "shree-krishna-nasta-house",
@@ -181,7 +201,9 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Shree Krishna Nasta House का होमपेज"
+        "screenshotAlt": "Shree Krishna Nasta House का होमपेज",
+        "scope": "व्यावसायिक वेबसाइट · WhatsApp ऑर्डर",
+        "story": "पेरिस में ग्राहक श्रेणियों में बँटे मेन्यू से गुजराती व्यंजन चुनकर अपना ऑर्डर WhatsApp पर दुकान को भेजते हैं।"
       }
     ],
     "filterDashboards": "डैशबोर्ड",
@@ -204,27 +226,60 @@
     "technologiesLabel": "टेक्नोलॉजी"
   },
   "experience": { "kicker": "करियर टाइमलाइन", "title": "अनुभव", "intro": "SaaS portals, secure APIs, dashboards और AI automation में impact-focused engineering.", "roles": [
-    { "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Controller-Service-Repository architecture से scalable backend APIs बनाए.", "Reusable component systems के साथ React + TypeScript dashboards विकसित किए.", "JWT authentication, MongoDB persistence और API tracking systems लागू किए."] },
-    { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": ["500+ healthcare partners द्वारा उपयोग किए गए API और Finance portals बनाए.", "Secure REST APIs, dashboards, analytics और financial workflows विकसित किए.", "OpenAI, LangChain और Ollama का उपयोग कर AI automation agents बनाए."] },
-    { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dec 2018-May 2019", "tech": ["ASP.NET", "C#", "SQL", "Web Forms"], "points": ["Existing ASP.NET projects को maintain और enhance किया.", "Stable product features deliver करने के लिए senior developers के साथ सहयोग किया."] }
+    { "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": [
+          "स्वास्थ्य सेवा एकीकरण के लिए प्रमाणित पार्टनर API और MongoDB सेवाएँ बनाईं।",
+          "React और TypeScript में पुनः उपयोग योग्य इंटरफ़ेस बनाए और Docker से ऐप पैकेज किए।"
+        ],
+        "location": "कार्यालय · वडोदरा" },
+    { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": [
+          "स्वास्थ्य सेवा पार्टनरों के लिए API प्रबंधन और विश्लेषण के डैशबोर्ड बनाए।",
+          "SQL Server में लेनदेन पर काम किया और OpenAI व LangChain से मैनुअल चरण स्वचालित किए।"
+        ],
+        "location": "हाइब्रिड · वडोदरा" },
+    { "company": "Knovos", "role": "Software Engineering Intern", "period": "दिसंबर 2018 – अप्रैल 2019", "tech": [
+          ".NET Framework",
+          "SQL",
+          "Ext JS"
+        ], "points": ["कानूनी सॉफ़्टवेयर में दस्तावेज़ संसाधन और संवेदनशील जानकारी छिपाने के मॉड्यूल बनाए।", "एजाइल टीम में .NET Framework, SQL और Ext JS के साथ काम किया।"],
+        "location": "कार्यालय · गांधीनगर" }
   ] },
   "skills": { "kicker": "टेक्निकल टूलकिट", "title": "स्किल्स", "groups": [
-    { "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] },
-    { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] },
-    { "title": "Database", "items": ["SQL Server", "MongoDB", "MySQL"] },
-    { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] },
-    { "title": "AI & Automation", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }
+    { "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"],
+        "practice": "दोबारा उपयोग योग्य घटक फ़ॉर्म और तालिकाओं में एकरूपता रखते हैं।" },
+    { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"],
+        "practice": "अनुमतियों और इनपुट की जाँच API पर होती है।" },
+    { "title": "Database", "items": ["SQL Server", "MongoDB", "MySQL"],
+        "practice": "डेटा मॉडल ग्राहक, इनवॉइस और लेनदेन के रिश्ते दिखाता है।" },
+    { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"],
+        "practice": "दस्तावेज़ीकृत API और दोहराए जा सकने वाले बिल्ड से हैंडओवर आसान होता है।" },
+    { "title": "AI & Automation", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"],
+        "practice": "स्वास्थ्य सेवाओं में मैंने OpenAI और LangChain से मैनुअल चरण स्वचालित किए।" }
   ] },
   "mindset": { "kicker": "इंजीनियरिंग माइंडसेट", "title": "प्रोडक्ट टीमों के लिए बनाया गया", "intro": "मैं maintainable systems, secure workflows और ऐसे interfaces पर ध्यान देता हूं जिन्हें teams launch के बाद भी बढ़ा सकें.", "principles": ["Scalable APIs", "Clean Architecture", "JWT Security", "RBAC", "Performance Optimization", "AI Integrations", "Reusable Components", "Full-Stack SaaS Development"] },
   "education": { "kicker": "शैक्षणिक पृष्ठभूमि", "title": "शिक्षा", "cgpa": "CGPA", "items": [
-    { "degree": "Bachelor in Computer Applications", "institution": "Sardar Patel University", "period": "2013-2016", "cgpa": "8.06", "description": "Programming, database design और web application fundamentals में मजबूत आधार बनाया." },
-    { "degree": "Masters in Computer Applications", "institution": "Sardar Patel University", "period": "2017-2019", "cgpa": "7.5", "description": "Application architecture और full-stack development पर केंद्रित advanced software engineering studies." }
+    {
+        "degree": "Bachelor in Computer Applications",
+        "institution": "Sardar Patel University",
+        "period": "2013-2016",
+        "cgpa": "8.06"
+      },
+    {
+        "degree": "Masters in Computer Applications",
+        "institution": "Sardar Patel University",
+        "period": "2017-2019",
+        "cgpa": "8.14 / 10"
+      }
   ] },
-  "achievements": { "kicker": "Wins & Proof", "title": "उपलब्धियां", "items": [
-    { "title": "Winner - Agent Hackathon 2025", "description": "Real-time knowledge automation के लिए LangChain और OpenAI से practical AI workflow agent बनाया." },
-    { "title": "Winner - LLM Bot Battle 2024", "description": "Fast और accurate workflow support के लिए LLM-powered assistant experience design और ship किया." },
-    { "title": "Full Stack SaaS Portfolio Project - AI TaskFlow", "description": "Auth, roles, dashboard views और production-style architecture के साथ full-stack SaaS task platform बनाया." }
-  ] },
+  "achievements": { "kicker": "सम्मान", "title": "उपलब्धियां", "items": [
+      {
+        "title": "Winner - Agent Hackathon 2025",
+        "description": "Sikka.ai"
+      },
+      {
+        "title": "Winner - LLM Bot Battle 2024",
+        "description": "Sikka.ai"
+      }
+    ] },
   "github": {
     "loading": "हाल के रिपॉज़िटरी लोड हो रहे हैं…",
     "fallback": "लाइव गतिविधि उपलब्ध नहीं है। चुनिंदा रिपॉज़िटरी दिखाई गई हैं।",
@@ -233,15 +288,64 @@
     "taskflowDescription": "React, TypeScript और .NET Core से बना AI टास्क ऑटोमेशन प्लेटफ़ॉर्म।",
     "portfolioDescription": "सात भाषाओं, थीम और Vitest टेस्ट वाला डेवलपर पोर्टफोलियो।",
     "stars": "स्टार",
-    "forks": "फ़ोर्क", "kicker": "GitHub Activity", "title": "निर्माण का प्रमाण", "cards": [
-    { "title": "Contributions", "value": "Consistent", "detail": "Active project building, SaaS experiments और production-style portfolio work." },
-    { "title": "Streak", "value": "Shipping", "detail": "React, .NET, API और AI automation work में frequent iteration पर focus." },
-    { "title": "Top Languages", "value": "TS / C# / SQL", "detail": "Frontend systems, backend APIs, database workflows और automation tooling." }
-  ] },
+    "forks": "फ़ोर्क",
+    "kicker": "GitHub Activity",
+    "title": "निर्माण का प्रमाण"
+  },
   "contact": {
     "sending": "भेजा जा रहा है…",
-    "fallbackNotice": "आपका संदेश ईमेल ऐप में खुल गया है। कृपया उसे वहीं से भेजें।",
-    "introLink": "LinkedIn पर 15 मिनट की परिचय वार्ता के लिए संपर्क करें", "kicker": "Remote के लिए उपलब्ध", "title": "आइए scalable products साथ बनाएं.", "subtitle": "Remote full-stack engineering opportunities के लिए उपलब्ध.", "directLinks": "Direct links", "description": "Senior full-stack roles, SaaS product work, API platforms या AI workflow automation के लिए संपर्क करें.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "आपका नाम", "emailPlaceholder": "आपका ईमेल", "messagePlaceholder": "आपका संदेश", "requiredError": "कृपया सभी फ़ील्ड भरें.", "sent": "Message Sent", "send": "Send Message" },
+    "fallbackNotice": "डिलीवरी की पुष्टि नहीं हुई है। आपका ड्राफ़्ट सुरक्षित है। फिर कोशिश करें या ईमेल से भेजें।",
+    "introLink": "LinkedIn पर 15 मिनट की परिचय वार्ता के लिए संपर्क करें", "kicker": "Remote के लिए उपलब्ध", "title": "आप क्या बनाना चाहेंगे?", "subtitle": "Remote full-stack engineering opportunities के लिए उपलब्ध.", "directLinks": "Direct links", "description": "अपने उत्पाद, टीम के किसी काम या उस पद के बारे में बताएँ जिसके लिए आप भर्ती कर रहे हैं।", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "आपका नाम", "emailPlaceholder": "आपका ईमेल", "messagePlaceholder": "आपका संदेश", "requiredError": "कृपया सभी फ़ील्ड भरें.", "sent": "डिलीवरी के लिए स्वीकार हुआ", "send": "Send Message",
+    "brief": "इसे कौन इस्तेमाल करेगा, क्या बदलना है और क्या कोई तय तारीख है?",
+    "openDraft": "ईमेल ड्राफ़्ट खोलें" },
   "resume": { "kicker": "रिज्यूमे प्रीव्यू", "title": "Bhavik Patel - Full-Stack Engineer", "download": "रिज्यूमे डाउनलोड", "close": "प्रीव्यू बंद करें", "closeAria": "रिज्यूमे प्रीव्यू बंद करें", "iframeTitle": "Bhavik Patel Resume Preview" },
-  "footer": { "rights": "Bhavik Patel. सर्वाधिकार सुरक्षित.", "backToTop": "ऊपर जाएं" }
+  "footer": { "rights": "Bhavik Patel. सर्वाधिकार सुरक्षित.", "backToTop": "ऊपर जाएं" },
+  "services": {
+    "title": "आपके लिए क्या बना सकता हूँ",
+    "intro": "आप किस काम को आसान बनाना चाहते हैं? शुरुआत उन लोगों से होती है जो उत्पाद का इस्तेमाल करेंगे।",
+    "items": [
+      {
+        "title": "कारोबार के लिए ऐप",
+        "body": "बिलिंग, रिपोर्ट और खातों को एक जगह लाएँ। मैं टीम की रोज़मर्रा की स्क्रीन को संबंधित रिकॉर्ड और व्यावसायिक नियमों से जोड़ता हूँ।"
+      },
+      {
+        "title": "ऑनलाइन स्टोर",
+        "body": "खोजने योग्य कैटलॉग, स्पष्ट उत्पाद विकल्प और मोबाइल के अनुकूल बैग व चेकआउट से खरीदार चयन से ऑर्डर तक पहुँचते हैं।"
+      },
+      {
+        "title": "पार्टनर पोर्टल और API",
+        "body": "प्रमाणित एंडपॉइंट, प्रबंधन स्क्रीन और स्पष्ट दस्तावेज़ों से पार्टनर आपकी सेवाओं से नियंत्रित तरीके से जुड़ सकते हैं।"
+      },
+      {
+        "title": "व्यावसायिक वेबसाइट",
+        "body": "सेवाओं की सूची या मेन्यू से पूछताछ और ऑर्डर तक का रास्ता छोटा करें। ग्राहक फ़ोन से अपनी ज़रूरत खोजकर संपर्क कर सकते हैं।"
+      }
+    ]
+  },
+  "process": {
+    "kicker": "काम करने का तरीका",
+    "title": "पहली बातचीत से हैंडओवर तक",
+    "steps": [
+      {
+        "title": "समस्या को समझना",
+        "body": "तय करें कि उपयोगकर्ता कौन हैं, रुकावट कहाँ है और पहले संस्करण से क्या हासिल करना है।"
+      },
+      {
+        "title": "ढाँचा तय करना",
+        "body": "विकास से पहले मुख्य स्क्रीन, डेटा, अनुमतियों और एकीकरण पर सहमति बनाएँ।"
+      },
+      {
+        "title": "पूरा प्रवाह बनाना",
+        "body": "शुरू से अंत तक चलने वाला एक कार्य देखें ताकि आपकी प्रतिक्रिया अगले चरण में शामिल हो।"
+      },
+      {
+        "title": "कठिन स्थितियाँ जाँचना",
+        "body": "इनपुट, अनुमतियाँ, विफलता, कीबोर्ड उपयोग और छोटे स्क्रीन पर व्यवहार जाँचें।"
+      },
+      {
+        "title": "हैंडओवर की तैयारी",
+        "body": "रिलीज़, कॉन्फ़िगरेशन और ज्ञात सीमाएँ समझें। आगे की ज़िम्मेदारी और ज़रूरी काम तय करें।"
+      }
+    ]
+  }
 }

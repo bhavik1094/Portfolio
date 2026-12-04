@@ -11,9 +11,9 @@ const entrances = {
   line: { y: 0 },
 };
 
-export const Reveal = ({ as = 'div', delay = 0, variant, children, ...props }) => {
+const AnimatedReveal = ({ as, delay, variant, children, ...props }) => {
   const reducedMotion = useReducedMotion();
-  if (!variant || reducedMotion) {
+  if (reducedMotion) {
     const StaticElement = as;
     return <StaticElement {...props}>{children}</StaticElement>;
   }
@@ -26,9 +26,15 @@ export const Reveal = ({ as = 'div', delay = 0, variant, children, ...props }) =
   </Element>;
 };
 
-export const SectionHeading = ({ kicker, title, id }) => <Reveal className="editorial-heading" variant="line">
+export const Reveal = ({ as: Element = 'div', delay = 0, variant, children, ...props }) => variant
+  ? <AnimatedReveal as={Element} delay={delay} variant={variant} {...props}>{children}</AnimatedReveal>
+  : <Element {...props}>{children}</Element>;
+
+export const SectionHeading = ({ kicker, title, id, tabIndex, reveal = false }) => <Reveal className="editorial-heading" variant={reveal ? 'line' : undefined}>
   <div className="editorial-heading-title">
     <p className="editorial-eyebrow">{kicker}</p>
-    <h2 id={id}><motion.span variants={{ hidden: { y: '118%' }, visible: { y: 0 } }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>{title}</motion.span></h2>
+    <h2 id={id} tabIndex={tabIndex}>{reveal
+      ? <motion.span variants={{ hidden: { y: '.34em', opacity: .45 }, visible: { y: 0, opacity: 1 } }} transition={{ duration: .62, ease: [0.18, .74, .23, 1] }}>{title}</motion.span>
+      : <span>{title}</span>}</h2>
   </div>
 </Reveal>;

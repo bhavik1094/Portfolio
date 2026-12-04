@@ -1,0 +1,21 @@
+{
+  "checked": [
+    "production",
+    "preview",
+    "pages"
+  ],
+  "canonicalOverride": true,
+  "verificationTokenToggle": true,
+  "consentEvents": [
+    {
+      "event": "page_view",
+      "language": "fr",
+      "project": "invoxa"
+    },
+    {
+      "event": "live_demo",
+      "language": "fr",
+      "project": "invoxa"
+    }
+  ]
+}

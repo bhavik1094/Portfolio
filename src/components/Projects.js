@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import useReducedMotion from '../useReducedMotion';
+import useNearViewport from '../useNearViewport';
 import { FaGithub } from 'react-icons/fa';
 import { HiArrowUpRight, HiXMark } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,10 @@ import LuxoraScene from './LuxoraScene';
 import resolveProjectAssets from './projectAssets';
 import '../assets/Projects.css';
 
+import { projectMetadata } from '../seo/projects.mjs';
+import { route } from '../seo/routes.mjs';
+import { observeShowcase, track } from '../seo/analytics';
+
 const filterCategories = [
   { id: 'all', labelKey: 'projects.filterAll' },
   { id: 'dashboard', labelKey: 'projects.filterDashboards' },
@@ -18,16 +22,6 @@ const filterCategories = [
 ];
 
 const coverFiles = new Set(Object.keys(import.meta.glob('/public/media/covers/*.webp')));
-
-// Destinations, visual direction and filters are independent of translated copy.
-const projectMetadata = {
-  'invoiceflow-ui': { tone: 'silver', device: 'invoice', lead: 'dashboard', category: ['dashboard'], featured: true, liveUrl: 'https://invoiceflow-ui.vercel.app/' },
-  'luxora-ecommerce': { tone: 'copper', device: 'luxora', lead: 'home', category: ['website'], featured: true, liveUrl: 'https://luxora-ecommerce-template.vercel.app/', githubUrl: null },
-  invoxa: { tone: 'sage', category: ['dashboard'], featured: true, liveUrl: 'https://invoxa-beige.vercel.app/' },
-  'aurelia-admin': { tone: 'violet', category: ['dashboard'], featured: true, liveUrl: 'https://aurelia-admin-five.vercel.app/' },
-  'adhyashakti-solar': { tone: 'solar', category: ['website'], liveUrl: 'https://adhyashakti-solar.vercel.app/' },
-  'shree-krishna-nasta-house': { tone: 'sand', category: ['website'], liveUrl: 'https://www.shreekrishnanastahouse.com/', githubUrl: 'https://github.com/bhavik1094/shreekrishnanastahouse' },
-};
 
 /** No image source is emitted until a matching local file exists. */
 export const ProjectArtwork = ({ project, featured = false }) => {
@@ -46,9 +40,9 @@ export const ProjectArtwork = ({ project, featured = false }) => {
   </div>;
 };
 
-const ProjectLinks = ({ project, t }) => <div className="work-links">
+const ProjectLinks = ({ project, t }) => <div className="work-links" data-project={project.id}>
   {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}><FaGithub aria-hidden="true" />{t('projects.github')}<span className="sr-only"> — {project.title}</span></a>}
-  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>{t('projects.liveDemo')}<HiArrowUpRight aria-hidden="true" /><span className="sr-only"> — {project.title}</span></a>}
+  {project.liveUrl && <a data-event="live_demo" href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()}>{t('projects.liveDemo')}<HiArrowUpRight aria-hidden="true" /><span className="sr-only"> — {project.title}</span></a>}
 </div>;
 
 const ProjectTitle = ({ project }) => project.id === 'luxora-ecommerce'
@@ -63,7 +57,8 @@ const ProjectGallery = ({ project, number, t }) => {
     {assets.length ? assets.map((asset, index) => <figure className={`work-gallery-frame${asset.mobile ? ' work-gallery-mobile' : ''}`} key={asset.src}>
       {failed.includes(asset.src)
         ? <ProjectArtwork project={{ ...project, imageUrl: undefined }} number={number} />
-        : <img src={asset.src} alt={asset.alt || (index === 0 ? project.screenshotAlt : `${project.screenshotAlt} — ${index + 1}`)} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, asset.src])} />}
+        : <img src={asset.src} srcSet={asset.srcSet} sizes="(max-width: 900px) 90vw, 900px" width={asset.width} height={asset.height}
+          alt={asset.alt || (index === 0 ? project.screenshotAlt : `${project.screenshotAlt} — ${index + 1}`)} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, asset.src])} />}
       <figcaption><span>{String(index + 1).padStart(2, '0')}</span>
         {asset.view && !failed.includes(asset.src) ? <a href={asset.src} target="_blank" rel="noopener noreferrer"
           aria-label={t('projects.openScreenshot', { name: asset.alt })}>{asset.alt}<HiArrowUpRight aria-hidden="true" /></a>
@@ -74,7 +69,7 @@ const ProjectGallery = ({ project, number, t }) => {
 };
 
 const useImmersiveShowcase = (reducedMotion) => {
-  const [eligible, setEligible] = useState(false);
+  const [eligible, setEligible] = useState(() => window.matchMedia?.('(min-width: 1024px) and (pointer: fine)').matches ?? false);
   useEffect(() => {
     if (!window.matchMedia) return undefined;
     const query = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
@@ -97,6 +92,8 @@ const Projects = () => {
   const reduceMotion = useReducedMotion();
   const immersive = useImmersiveShowcase(reduceMotion);
   const endRef = useRef(null);
+  const [sectionRef, loadArtwork] = useNearViewport();
+  const caseDestination = useRef(null);
   const projects = useMemo(() => {
     return t('projects.items', { returnObjects: true }).map((item) => {
       const metadata = projectMetadata[item.id];
@@ -118,6 +115,7 @@ const Projects = () => {
   const selected = projects.find((project) => project.id === selectedId);
 
   const renderArtwork = (project, featured) => {
+    if (!loadArtwork) return null;
     if (!project.sceneDevice) return <ProjectArtwork project={project} featured={featured} />;
     const fallback = <ProjectArtwork project={{ ...project, imageUrl: undefined }} />;
     if (project.sceneDevice === 'luxora') return <LuxoraScene screens={project.screens} fallback={fallback} />;
@@ -128,6 +126,8 @@ const Projects = () => {
     if (selectedId && !projects.some((project) => project.id === selectedId)) setSelectedId(null);
   }, [projects, selectedId, i18n.language]);
 
+  const openCase = id => { track('case_study_open', id); setSelectedId(id); };
+  useEffect(() => observeShowcase(sectionRef.current), [sectionRef]);
   const chooseCategory = (category) => {
     const visible = projects.filter((project) => category === 'all' || project.category.includes(category));
     setActiveCategory(category);
@@ -140,37 +140,46 @@ const Projects = () => {
 
   const renderCopy = (project, scene = false) => <>
     {project.featured && <span className="work-kicker">{t('projects.featuredKicker')}</span>}
-    <h3><ProjectTitle project={project} /></h3>
+    <h3><a href={import.meta.env.BASE_URL + route(i18n.resolvedLanguage, project.id)} onClick={event => event.stopPropagation()}><ProjectTitle project={project} /></a></h3>
     {project.categoryLabel && <p className="work-project-category">{project.categoryLabel}</p>}
-    <p className={project.id === featuredProject.id ? 'work-featured-overview' : 'work-description'}>{project.description || project.overview}</p>
+    <p className={project.id === featuredProject.id ? 'work-featured-overview' : 'work-description'}>{scene ? project.story : project.description || project.overview}</p>
     {!scene && project.architecture?.length > 0 && <ul className="work-architecture">{project.architecture.map((item) => <li key={item}>{item}</li>)}</ul>}
     {!scene && project.features?.length > 0 && <ul className="work-highlights" aria-label={t('projects.featuresLabel')}>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>}
     <ul className="work-tech" aria-label={t('projects.technologiesLabel')}>{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
     <ProjectLinks project={project} t={t} />
   </>;
 
-  return <section className={`projects-section work-section${immersive ? ' work-immersive' : ' work-static'}`} id="projects" aria-labelledby="work-title">
+  return <section ref={sectionRef} className={`projects-section work-section${immersive ? ' work-immersive' : ' work-static'}`} id="projects" aria-labelledby="work-title">
     <div className="work-heading portfolio-container"><span className="work-kicker">{t('projects.kicker')}</span><h2 id="work-title">{t('projects.title')}</h2><p>{t('projects.intro')}</p></div>
-    {immersive ? <ProjectShowcase projects={filteredProjects} activeId={activeId} onActiveIdChange={setActiveId} onOpen={setSelectedId} t={t} filters={filters} renderCopy={renderCopy} renderArtwork={renderArtwork} endRef={endRef} />
+    {immersive ? <ProjectShowcase projects={filteredProjects} activeId={activeId} onActiveIdChange={setActiveId} onOpen={openCase} t={t} filters={filters} renderCopy={renderCopy} renderArtwork={renderArtwork} endRef={endRef} />
       : <div className="portfolio-container">{filters}<div className="work-list">
         {filteredProjects.map((project, index) => {
           const primary = project.id === featuredProject.id;
           const number = index + 1;
-          return <motion.article className={`work-editorial-row ${primary ? 'work-featured' : 'work-card'} work-scene-${project.tone}`} key={project.id} initial={false} onClick={() => setSelectedId(project.id)}>
+          return <article className={`work-editorial-row ${primary ? 'work-featured' : 'work-card'} work-scene-${project.tone}`} key={project.id} onClick={() => openCase(project.id)}>
             <span className="work-row-index" aria-hidden="true">{String(number).padStart(2, '0')}</span>
             <button className={`work-open${primary ? ' work-featured-visual' : ''}`} type="button" aria-label={`${t('projects.viewDetails')}: ${project.title}`}>
               {renderArtwork(project, primary)}<span className="work-open-arrow"><HiArrowUpRight aria-hidden="true" /></span>
             </button>
             <div className={`work-card-content${primary ? ' work-featured-content' : ''}`}>{renderCopy(project)}</div>
-          </motion.article>;
+          </article>;
         })}
       </div></div>}
     <div ref={endRef} className="work-showcase-exit" id="projects-end" tabIndex={-1} aria-label={t('projects.title')} />
-    <AccessibleDialog isOpen={Boolean(selected)} onClose={() => setSelectedId(null)} titleId="work-dialog-title">
+    {immersive && <div className="portfolio-container"><details className="work-page-index">
+      <summary>{t('seo.projectIndex')}</summary>
+      <ul>{projects.map(project => <li key={project.id}><a href={import.meta.env.BASE_URL + route(i18n.resolvedLanguage, project.id)}>{project.title}</a></li>)}</ul>
+    </details></div>}
+    <AccessibleDialog isOpen={Boolean(selected)} onClose={() => setSelectedId(null)} titleId="work-dialog-title" returnFocusRef={caseDestination}>
       {selected && <>
         <div className="portfolio-dialog-header"><div><span className="portfolio-dialog-kicker">{t('projects.kicker')}</span><h2 className="portfolio-dialog-title" id="work-dialog-title"><ProjectTitle project={selected} /></h2></div><button type="button" className="portfolio-dialog-close" data-dialog-close aria-label={t('projects.closeDetails')} onClick={() => setSelectedId(null)}><HiXMark aria-hidden="true" /></button></div>
         <div className="work-dialog-body">
-          <div className="work-case-intro">{selected.categoryLabel && <p className="work-project-category">{selected.categoryLabel}</p>}<p>{selected.description}</p><ProjectLinks project={selected} t={t} /></div>
+          <div className="work-case-intro"><p className="work-project-category">{selected.scope}</p>
+            <p className="case-story">{selected.story}</p>
+            {selected.categoryLabel && <p className="work-project-category">{selected.categoryLabel}</p>}
+            <p>{selected.description}</p><ProjectLinks project={selected} t={t} />
+            <a className="editorial-text-link" href={import.meta.env.BASE_URL + route(i18n.resolvedLanguage, selected.id)}>{t('seo.openPage')}<HiArrowUpRight aria-hidden="true" /></a>
+          </div>
           <section className="work-case-visuals" aria-labelledby="work-gallery-title"><h3 id="work-gallery-title">{t('projects.galleryLabel')}</h3><ProjectGallery project={selected} number={projects.indexOf(selected) + 1} t={t} /></section>
           <div className="work-case-columns">
             <div>{selected.overview && selected.overview !== selected.description && <section className="work-detail-section" aria-labelledby="work-overview-title"><h3 id="work-overview-title">{t('projects.overviewLabel')}</h3><p>{selected.overview}</p></section>}
@@ -179,6 +188,12 @@ const Projects = () => {
             <div>{(selected.implementation || selected.architecture)?.length > 0 && <section className="work-detail-section" aria-labelledby="work-implementation-title"><h3 id="work-implementation-title">{t('projects.implementationLabel')}</h3><ul className="work-detail-list">{(selected.implementation || selected.architecture).map((item) => <li key={item}>{item}</li>)}</ul></section>}
               <section className="work-detail-section" aria-labelledby="work-technologies-title"><h3 id="work-technologies-title">{t('projects.technologiesLabel')}</h3><ul className="work-tech">{selected.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul></section></div>
           </div>
+          <a className="editorial-text-link case-contact" href="#contact" onClick={(event) => {
+            event.preventDefault();
+            caseDestination.current = document.getElementById('contact-title');
+            if (window.location.hash !== '#contact') window.history.pushState(null, '', '#contact');
+            setSelectedId(null);
+          }}>{t('about.hireMe')}<HiArrowUpRight aria-hidden="true" /></a>
         </div>
       </>}
     </AccessibleDialog>

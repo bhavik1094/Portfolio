@@ -8,14 +8,29 @@ import CinematicBackdrop from './CinematicBackdrop';
 import Magnetic from './Magnetic';
 import ResumeModal from './ResumeModal';
 import Portrait from './Portrait';
+import probeUrl from '../assets/studio-reflections.png';
 import '../assets/Hero.css';
 
-const HeroScene = lazy(() => import('./HeroScene'));
+async function loadStudioPixels() {
+  const image = new Image();
+  image.src = probeUrl;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext('2d');
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, canvas.width, canvas.height).data;
+}
+const HeroScene = lazy(async () => {
+  const [{ default: Scene }, studioPixels] = await Promise.all([import('./HeroScene'), loadStudioPixels()]);
+  return { default: props => <Scene {...props} studioPixels={studioPixels} /> };
+});
 const resumePath = `${import.meta.env.BASE_URL}Bhavik%20M%20Patel%20Resume.pdf`;
 const emailAddress = 'bmpatel1994@gmail.com';
 const socials = [
   { href: 'https://github.com/bhavik1094', label: 'GitHub', icon: FaGithub },
-  { href: 'https://linkedin.com/in/bhavik1094', label: 'LinkedIn', icon: FaLinkedin },
+  { href: 'https://www.linkedin.com/in/bhavik-patel-6691a0158/', label: 'LinkedIn', icon: FaLinkedin },
   { href: `mailto:${emailAddress}`, label: 'Email', icon: FaEnvelope },
 ];
 const ease = [0.22, 1, 0.36, 1];
@@ -54,20 +69,45 @@ const Hero = () => {
   useEffect(() => {
     const query = window.matchMedia('(min-width: 810px) and (hover: hover) and (pointer: fine) and (forced-colors: none)');
     const connection = navigator.connection;
-    const update = () => {
-      const constrained = connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4)
-        || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-      setCanRenderScene(query.matches && !constrained);
+    let inView = false;
+    let loaded = false;
+    let idle;
+    let paint;
+    const portrait = sectionRef.current.querySelector('.hero-portrait img');
+    const cancel = () => {
+      cancelAnimationFrame(paint);
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
     };
-    update();
+    const update = () => {
+      cancel();
+      const constrained = connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType) || (navigator.deviceMemory && navigator.deviceMemory <= 2)
+        || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+      if (!query.matches || constrained || reducedMotion) { loaded = false; setCanRenderScene(false); return; }
+      if (loaded || !inView || document.hidden || !portrait.complete) return;
+      const start = () => { loaded = true; setCanRenderScene(true); };
+      paint = requestAnimationFrame(() => {
+        if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 800 });
+        else paint = requestAnimationFrame(start);
+      });
+    };
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); });
+    observer.observe(sectionRef.current);
+    portrait.addEventListener('load', update);
+    portrait.addEventListener('error', update);
+    document.addEventListener('visibilitychange', update);
     query.addEventListener('change', update);
     connection?.addEventListener?.('change', update);
     return () => {
+      cancel();
+      observer.disconnect();
+      portrait.removeEventListener('load', update);
+      portrait.removeEventListener('error', update);
+      document.removeEventListener('visibilitychange', update);
       query.removeEventListener('change', update);
       connection?.removeEventListener?.('change', update);
-      clearTimeout(copyTimer.current);
     };
-  }, []);
+  }, [reducedMotion]);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
 
   const reveal = (delay = 0) => ({
     initial: reducedMotion ? false : { opacity: 0, y: 22 },
@@ -103,27 +143,27 @@ const Hero = () => {
                 </Suspense></SceneBoundary>}
               </div>
               <h1 id="hero-title" className="hero-title" aria-label="Bhavik Patel">
-                <motion.span className="hero-name-word" {...reveal(0.12)}>BHAVIK</motion.span>
-                <motion.span className="hero-name-word hero-name-surname" {...reveal(0.23)}>PATEL<span className="hero-name-period" aria-hidden="true">.</span></motion.span>
+                <span className="hero-name-word">BHAVIK</span>
+                <span className="hero-name-word hero-name-surname">PATEL<span className="hero-name-period" aria-hidden="true">.</span></span>
               </h1>
             </div>
-            <motion.div className="hero-introduction" {...reveal(0.35)}>
+            <div className="hero-introduction">
               <h2 className="hero-designation">{t('hero.displayFirst')} <span>{t('hero.displaySecond')}</span></h2>
               <p className="hero-positioning">{t('hero.headline')}</p>
               <div className="hero-primary-actions">
                 <Magnetic><a className="hero-work-link" href="#projects">{t('hero.viewProjects')}</a></Magnetic>
                 <Magnetic><a className="hero-hire-link" href="#contact">{t('about.hireMe')}</a></Magnetic>
               </div>
-            </motion.div>
+            </div>
           </div>
-          <motion.figure className="hero-portrait" {...reveal(0.2)}>
+          <figure className="hero-portrait">
             <motion.div className="hero-portrait-parallax" style={canRenderScene && !reducedMotion ? { y: portraitY } : undefined}>
               <a className="hero-portrait-window" href="#contact" aria-label={t('hero.contactMe')}>
                 <Portrait alt="Bhavik Patel" width="1086" height="1448" fetchPriority="high" decoding="async" />
               </a>
             </motion.div>
             <figcaption><span>Bhavik Patel</span><span>{t('hero.avatarRole')}</span></figcaption>
-          </motion.figure>
+          </figure>
         </div>
         <motion.div className="hero-detail-row" {...reveal(0.45)}>
           <div className="hero-detail-copy">

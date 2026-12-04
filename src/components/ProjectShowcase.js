@@ -56,7 +56,7 @@ const ProjectShowcase = ({ projects, activeId, onActiveIdChange, onOpen, t, filt
       frame = 0;
       if (document.hidden || !visible) return;
       const rect = rail.getBoundingClientRect();
-      const travel = Math.max(1, rail.offsetHeight - window.innerHeight);
+      const travel = Math.max(1, rect.height - window.innerHeight);
       const progress = clamp(-rect.top / travel, 0, 1);
       const position = progress * Math.max(0, projects.length - 1);
       const index = Math.round(position);
@@ -73,23 +73,29 @@ const ProjectShowcase = ({ projects, activeId, onActiveIdChange, onOpen, t, filt
       const to = shotSettings[projects[Math.ceil(position)].tone].light;
       const mix = easeBetween(.1, .9, position - first);
       stageRef.current.style.setProperty('--scene-light', from.map((v, i) => Math.round(v + (to[i] - v) * mix)).join(','));
-      stageRef.current.style.setProperty('--copy-travel', `${-cut * 32}px`);
-      stageRef.current.style.setProperty('--copy-alpha', String(1 - easeBetween(.22, .5, Math.abs(cut)) * .32));
+      const handoff = easeBetween(.18, .50, Math.abs(cut));
+      stageRef.current.style.setProperty('--copy-travel', `${-Math.sign(cut) * handoff * 12}px`);
+      stageRef.current.style.setProperty('--copy-alpha', String(1 - handoff * .19));
       planeRefs.current.forEach((plane, planeIndex) => {
         if (!plane) return;
         const distance = planeIndex - position;
         const depth = Math.abs(distance);
-        plane.style.visibility = depth >= .86 ? 'hidden' : 'visible';
-        if (depth >= .86) return;
+        if (depth >= .86) {
+          if (plane.style.visibility !== 'hidden') plane.style.visibility = 'hidden';
+          return;
+        }
+        plane.style.visibility = 'visible';
         const { yaw, pitch } = shotSettings[projects[planeIndex].tone];
         const incoming = distance > 0;
-        const travel = easeBetween(.10, .9, depth);
-        const x = travel * (incoming ? 78 : -24);
-        const z = travel * (incoming ? -300 : -630);
-        plane.style.opacity = String(1 - easeBetween(incoming ? .45 : .27, .84, depth));
-        plane.style.zIndex = incoming ? '1' : '2';
-        plane.style.transform = `translate3d(${x}%, ${travel * (incoming ? 10 : -5)}%, ${z}px) rotateY(${yaw + travel * (incoming ? -31 : 32)}deg) rotateX(${pitch + travel * 5}deg)`;
-        plane.style.setProperty('--glint', `${50 + distance * 90}%`);
+        const travel = easeBetween(.055, .86, depth);
+        const arc = Math.sin(Math.PI * travel);
+        const x = travel * (incoming ? 65 : -21);
+        const z = travel * (incoming ? -265 : -720);
+        plane.style.opacity = String(1 - easeBetween(incoming ? .40 : .16, incoming ? .85 : .70, depth));
+        plane.style.zIndex = incoming ? '2' : '1';
+        plane.style.transform = `translate3d(${x}%, ${travel * (incoming ? 4 : -3) - arc * 2}%, ${z}px) rotateY(${yaw + travel * (incoming ? -23 : 25)}deg) rotateX(${pitch + arc * 3}deg)`;
+        plane.style.setProperty('--glint', `${43 + distance * 72}%`);
+        plane.style.setProperty('--floor-scale', String(1 - travel * .30));
         const device = projects[planeIndex].sceneDevice;
         if (device) {
           const entry = clamp(rect.top / window.innerHeight, 0, 1);

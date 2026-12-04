@@ -121,18 +121,24 @@ test('active section tracking retains an observation area on a wide desktop view
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1440 });
   const observers = [];
   vi.stubGlobal('IntersectionObserver', class {
-    constructor(callback, options = {}) { this.callback = callback; this.options = options; observers.push(this); }
-    observe() {}
-    unobserve() {}
-    disconnect() {}
+    constructor(callback, options = {}) {
+      this.callback = callback;
+      this.options = options;
+      this.targets = new Set();
+      observers.push(this);
+    }
+    observe(element) { this.targets.add(element); }
+    unobserve(element) { this.targets.delete(element); }
+    disconnect() { this.targets.clear(); }
   });
   try {
     render(<App />);
-    const tracker = observers.find(({ options }) => options.rootMargin);
+    const skills = document.getElementById('skills');
+    const tracker = observers.find(observer => observer.targets.has(skills) && observer.options.threshold === 0);
     // Evaluate the actual observer band according to the browser's margin rules.
     const margins = tracker.options.rootMargin.split(' ').map((part) => part.endsWith('%') ? parseFloat(part) * window.innerWidth / 100 : parseFloat(part));
     expect(window.innerHeight + margins[0] + margins[2]).toBeGreaterThan(0);
-    act(() => tracker.callback([{ target: document.getElementById('skills'), isIntersecting: true }]));
+    act(() => tracker.callback([{ target: skills, isIntersecting: true }]));
     const nav = screen.getByRole('navigation', { name: i18n.t('nav.mainLabel') });
     expect(within(nav).getByRole('link', { name: i18n.t('nav.skills') })).toHaveAttribute('aria-current', 'location');
   } finally {

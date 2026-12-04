@@ -19,24 +19,19 @@ const Skills = () => {
   const { t } = useTranslation();
   const groups = t('skills.groups', { returnObjects: true });
   const [activeGroup, setActiveGroup] = useState(0);
-  const selected = groups[activeGroup] || groups[0];
   return <section className="editorial-section p2-skills" id="skills" aria-labelledby="skills-title">
     <div className="portfolio-container">
       <SectionHeading kicker={t('skills.kicker')} title={t('skills.title')} id="skills-title" />
       <div className="toolkit-composition">
         <div className="toolkit-groups">
         {groups.map((group, index) => <Reveal as="article" className={`toolkit-group${activeGroup === index ? ' is-active' : ''}`} key={group.title} delay={index * 0.04} variant="slide">
-          <div className="toolkit-group-heading"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3><button type="button" aria-pressed={activeGroup === index} onClick={() => setActiveGroup(index)}>{group.title}<span aria-hidden="true">↗</span></button></h3></div>
+          <div className="toolkit-group-heading"><h3><button type="button" aria-expanded={activeGroup === index} aria-controls={`skill-practice-${index}`} onClick={() => setActiveGroup(activeGroup === index ? -1 : index)}>{group.title}<span aria-hidden="true">{activeGroup === index ? '−' : '+'}</span></button></h3></div>
           <ul className="toolkit-items">{group.items.map((skill) => {
             const Icon = skillIcons[skill] || HiSparkles;
             return <li key={skill}><Icon aria-hidden="true" /><span>{skill}</span></li>;
           })}</ul>
+          <p id={`skill-practice-${index}`} className="skill-practice" hidden={activeGroup !== index}>{group.practice}</p>
         </Reveal>)}
-        </div>
-        <div className="toolkit-orbit" aria-hidden="true">
-          <div className="toolkit-orbit-ring is-outer" /><div className="toolkit-orbit-ring is-inner" />
-          <div className="toolkit-orbit-center"><FaCode /><strong>{selected.title}</strong><span>{String(activeGroup + 1).padStart(2, '0')} / {String(groups.length).padStart(2, '0')}</span></div>
-          {selected.items.map((skill, index) => { const Icon = skillIcons[skill] || HiSparkles; return <div className="toolkit-orbit-node" key={skill} style={{ '--orbit-angle': `${index * (360 / selected.items.length)}deg` }}><span><Icon /><small data-label={skill} /></span></div>; })}
         </div>
       </div>
     </div>

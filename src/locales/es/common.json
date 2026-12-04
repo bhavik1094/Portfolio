@@ -1,17 +1,27 @@
 {
+  "seo": {
+    "projectIndex": "Todas las páginas de proyectos",
+    "openPage": "Abrir la página del proyecto",
+    "role": "Ingeniero de software sénior",
+    "description": "Desarrollador de React y ASP.NET Core en Anand, India. Explora paneles de facturación, tiendas en línea y API para socios o hablemos de un proyecto remoto."
+  },
   "language": { "label": "Idioma", "placeholder": "Seleccionar idioma", "ariaLabel": "Seleccionar idioma del portafolio" },
   "nav": {
     "about": "Sobre mí",
     "mainLabel": "Navegación principal",
-    "skipContent": "Saltar al contenido", "brand": "Bhavik", "availability": "Full-Stack remoto", "projects": "Proyectos", "skills": "Habilidades", "experience": "Experiencia", "education": "Educación", "contact": "Contacto", "resume": "CV", "toggleTheme": "Cambiar tema", "toggleNavigation": "Alternar navegación" },
+    "skipContent": "Saltar al contenido", "brand": "Bhavik", "availability": "Full-Stack remoto", "projects": "Proyectos", "skills": "Habilidades", "experience": "Experiencia", "education": "Educación", "contact": "Contacto", "resume": "CV", "toggleTheme": "Cambiar tema", "toggleNavigation": "Alternar navegación",
+    "services": "Servicios" },
   "hero": {
     "displayFirst": "Full-stack",
     "displaySecond": "Ingeniero",
     "copied": "¡Copiado!",
     "copyEmail": "Copiar correo",
     "emailCopied": "Correo copiado",
-    "scrollLabel": "Explorar mi trabajo", "badge": "Disponible para oportunidades Full-Stack remotas", "headline": "Construyendo productos SaaS escalables con React, .NET y AI", "subtext": "Soy Bhavik Patel, Full-Stack Engineer que crea APIs seguras, dashboards modernos y automatización de workflows con IA.", "tech": ["React", "TypeScript", ".NET Core", "SQL Server", "MongoDB", "OpenAI"], "viewProjects": "Ver proyectos", "previewResume": "Vista previa del CV", "downloadResume": "Descargar CV", "contactMe": "Contáctame", "socialLinks": "Enlaces sociales", "avatarRole": "Senior Full-Stack Developer", "avatarStack": "React + .NET + AI", "avatarPills": ["Arquitectura API", "Dashboards", "Automatización"] },
-  "about": { "title": "Sobre mí", "badge": "Abierto a oportunidades", "paragraphs": ["Soy full-stack developer con más de 5 años creando plataformas SaaS seguras, dashboards internos y productos con muchas integraciones para equipos de healthcare y negocio.", "Trabajo con React, ASP.NET Core, SQL Server, MongoDB y arquitectura API moderna, además de automatización con OpenAI, LangChain y Ollama.", "Aporto una mentalidad de producto a equipos remotos: interfaces limpias, backends trazables, automatización práctica y código fácil de escalar."], "stats": ["5+ años de experiencia", "500+ partners atendidos", "Experiencia SaaS + AI"], "hireMe": "Contrátame" },
+    "scrollLabel": "Explorar mi trabajo", "badge": "Disponible para oportunidades Full-Stack remotas", "headline": "Desarrollo aplicaciones con React y .NET para facturar, gestionar el acceso de socios y vender en línea.", "subtext": "Explora un espacio de facturación para equipos financieros y una tienda de moda que lleva al comprador del catálogo al pedido.", "tech": ["React", "TypeScript", ".NET Core", "SQL Server", "MongoDB", "OpenAI"], "viewProjects": "Ver mis proyectos", "previewResume": "Vista previa del CV", "downloadResume": "Descargar CV", "contactMe": "Contáctame", "socialLinks": "Enlaces sociales", "avatarRole": "Senior Full-Stack Developer", "avatarStack": "React + .NET + AI", "avatarPills": ["Arquitectura API", "Dashboards", "Automatización"] },
+  "about": { "title": "Detrás de la interfaz", "badge": "Abierto a oportunidades", "paragraphs": [
+      "En Sikka.ai desarrollé paneles para que los socios del sector sanitario consultaran su uso de las API. También trabajé en los permisos, los informes y las propias API.",
+      "Empiezo por la decisión que debe tomar el usuario. Desde ahí sigo el recorrido por la interfaz y los datos hasta el servicio responsable."
+    ], "stats": ["5+ años en desarrollo de software", "20+ API REST desarrolladas", "500+ socios sanitarios atendidos por las API"], "hireMe": "Hablemos de tu proyecto" },
   "working": {
     "pause": "Pausar animación",
     "resume": "Reanudar animación", "kicker": "Trabajando actualmente con", "title": "Stack de producto moderno", "ariaLabel": "Tecnologías actuales", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
@@ -32,7 +42,7 @@
       "reports": "Informes mensuales de ingresos, gastos y beneficio neto",
       "mobile": "Panel móvil con acciones rápidas, filtros e ingresos"
     },
-    "viewDetails": "Ver proyecto",
+    "viewDetails": "Ver caso de estudio",
     "artworkLabel": "Estudio de proyecto",
     "filterAll": "Todos los proyectos",
     "kicker": "Trabajo destacado",
@@ -82,7 +92,9 @@
           "Formularios estructurados validados con React Hook Form + Zod",
           "Análisis con Recharts y tablas de datos AG Grid",
           "Componentes Tailwind CSS reutilizables y cobertura de pruebas Vitest"
-        ]
+        ],
+        "scope": "Demo de interfaz · datos ficticios",
+        "story": "Un equipo de facturación también necesita ver cobros y saldos. InvoiceFlow reúne clientes, presupuestos, pagos y deudas en una demo."
       },
       {
         "id": "luxora-ecommerce",
@@ -115,7 +127,9 @@
           "Modos claro y oscuro",
           "Componentes reutilizables",
           "Datos de demostración"
-        ]
+        ],
+        "scope": "Demo de tienda · pago simulado",
+        "story": "De una colección filtrada a un vestido, al carrito y a la compra como invitado. La demo muestra el recorrido sin procesar pagos."
       },
       {
         "id": "invoxa",
@@ -129,7 +143,9 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Página de inicio del panel Invoxa"
+        "screenshotAlt": "Página de inicio del panel Invoxa",
+        "scope": "Demo de facturación",
+        "story": "Desde el registro de un cliente se puede generar una factura PDF y consultar los resúmenes financieros en un único panel React."
       },
       {
         "id": "aurelia-admin",
@@ -155,7 +171,9 @@
         "features": [
           "Tablas de datos avanzadas",
           "Temas personalizables"
-        ]
+        ],
+        "scope": "Plantilla de administración",
+        "story": "Aurelia combina gráficos, tablas filtrables y temas para los equipos que desarrollan herramientas internas con React."
       },
       {
         "id": "adhyashakti-solar",
@@ -168,7 +186,9 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Página de inicio de Adhyashakti Solar"
+        "screenshotAlt": "Página de inicio de Adhyashakti Solar",
+        "scope": "Web de empresa",
+        "story": "Quienes comparan servicios de energía solar pueden consultar la oferta y abrir el formulario de contacto desde el móvil."
       },
       {
         "id": "shree-krishna-nasta-house",
@@ -181,7 +201,9 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Página de inicio de Shree Krishna Nasta House"
+        "screenshotAlt": "Página de inicio de Shree Krishna Nasta House",
+        "scope": "Web de empresa · pedidos por WhatsApp",
+        "story": "En París, los clientes eligen platos de un menú de cocina guyaratí y envían su pedido al establecimiento por WhatsApp."
       }
     ],
     "filterDashboards": "Paneles",
@@ -203,11 +225,48 @@
     "projectPosition": "Proyecto {{current}} de {{total}}",
     "technologiesLabel": "Tecnologías"
   },
-  "experience": { "kicker": "Trayectoria", "title": "Experiencia", "intro": "Engineering orientado a impacto en portales SaaS, APIs seguras, dashboards y automatización IA.", "roles": [{ "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": ["Construí APIs backend escalables con arquitectura Controller-Service-Repository.", "Desarrollé dashboards React + TypeScript con sistemas de componentes reutilizables.", "Implementé JWT authentication, persistencia MongoDB y tracking de APIs."] }, { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": ["Construí portales API y Finance usados por 500+ partners healthcare.", "Desarrollé REST APIs seguras, dashboards, analytics y workflows financieros.", "Creé agentes de automatización IA con OpenAI, LangChain y Ollama."] }, { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dec 2018-May 2019", "tech": ["ASP.NET", "C#", "SQL", "Web Forms"], "points": ["Mantuve y mejoré proyectos ASP.NET existentes.", "Colaboré con seniors para entregar features estables."] }] },
-  "skills": { "kicker": "Kit técnico", "title": "Habilidades", "groups": [{ "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] }, { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] }, { "title": "Base de datos", "items": ["SQL Server", "MongoDB", "MySQL"] }, { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] }, { "title": "AI & Automatización", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }] },
+  "experience": { "kicker": "Trayectoria", "title": "Experiencia", "intro": "Engineering orientado a impacto en portales SaaS, APIs seguras, dashboards y automatización IA.", "roles": [{ "company": "Valcz India Pvt Ltd", "role": "Software Engineer", "period": "July 2025-Present", "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"], "points": [
+          "Desarrollé API autenticadas para socios y servicios con MongoDB para integraciones sanitarias.",
+          "Creé interfaces reutilizables con React y TypeScript y empaqueté aplicaciones con Docker."
+        ],
+        "location": "Presencial · Vadodara" }, { "company": "Sikka.ai", "role": "Software Engineer", "period": "Apr 2021-Jun 2025", "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"], "points": [
+          "Desarrollé paneles de gestión de API y analítica para socios sanitarios.",
+          "Trabajé con transacciones en SQL Server y automaticé tareas con OpenAI y LangChain."
+        ],
+        "location": "Híbrido · Vadodara" }, { "company": "Knovos", "role": "Software Engineering Intern", "period": "Dic. 2018 – abr. 2019", "tech": [
+          ".NET Framework",
+          "SQL",
+          "Ext JS"
+        ], "points": ["Desarrollé módulos para procesar y ocultar información en documentos jurídicos.", "Trabajé con .NET Framework, SQL y Ext JS en un equipo ágil."],
+        "location": "Presencial · Gandhinagar" }] },
+  "skills": { "kicker": "Kit técnico", "title": "Habilidades", "groups": [{ "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"],
+        "practice": "Los componentes reutilizables dan coherencia a formularios y tablas." }, { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"],
+        "practice": "Los permisos y la validación se aplican en la API." }, { "title": "Base de datos", "items": ["SQL Server", "MongoDB", "MySQL"],
+        "practice": "El modelo de datos refleja las relaciones entre clientes, facturas y transacciones." }, { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"],
+        "practice": "Las API documentadas y las compilaciones reproducibles facilitan la entrega." }, { "title": "AI & Automatización", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"],
+        "practice": "He usado OpenAI y LangChain para automatizar tareas manuales en sanidad." }] },
   "mindset": { "kicker": "Mentalidad Engineering", "title": "Construido para equipos de producto", "intro": "Me enfoco en sistemas mantenibles, workflows seguros e interfaces que los equipos pueden extender después del lanzamiento.", "principles": ["APIs escalables", "Clean Architecture", "JWT Security", "RBAC", "Performance Optimization", "AI Integrations", "Reusable Components", "Full-Stack SaaS Development"] },
-  "education": { "kicker": "Formación académica", "title": "Educación", "cgpa": "CGPA", "items": [{ "degree": "Bachelor in Computer Applications", "institution": "Sardar Patel University", "period": "2013-2016", "cgpa": "8.06", "description": "Base sólida en programación, diseño de bases de datos y fundamentos web." }, { "degree": "Masters in Computer Applications", "institution": "Sardar Patel University", "period": "2017-2019", "cgpa": "7.5", "description": "Estudios avanzados de software engineering enfocados en arquitectura y full-stack development." }] },
-  "achievements": { "kicker": "Logros & prueba", "title": "Logros", "items": [{ "title": "Winner - Agent Hackathon 2025", "description": "Agente de workflow IA con LangChain y OpenAI para automatización de conocimiento en tiempo real." }, { "title": "Winner - LLM Bot Battle 2024", "description": "Asistente LLM para soporte de workflows rápido y preciso." }, { "title": "Full Stack SaaS Portfolio Project - AI TaskFlow", "description": "Plataforma SaaS full-stack con auth, roles, dashboards y arquitectura estilo producción." }] },
+  "education": { "kicker": "Formación académica", "title": "Educación", "cgpa": "CGPA", "items": [{
+        "degree": "Bachelor in Computer Applications",
+        "institution": "Sardar Patel University",
+        "period": "2013-2016",
+        "cgpa": "8.06"
+      }, {
+        "degree": "Masters in Computer Applications",
+        "institution": "Sardar Patel University",
+        "period": "2017-2019",
+        "cgpa": "8.14 / 10"
+      }] },
+  "achievements": { "kicker": "Reconocimientos", "title": "Logros", "items": [
+      {
+        "title": "Winner - Agent Hackathon 2025",
+        "description": "Sikka.ai"
+      },
+      {
+        "title": "Winner - LLM Bot Battle 2024",
+        "description": "Sikka.ai"
+      }
+    ] },
   "github": {
     "loading": "Cargando repositorios recientes…",
     "fallback": "La actividad en directo no está disponible. Se muestran repositorios seleccionados.",
@@ -216,11 +275,64 @@
     "taskflowDescription": "Plataforma de automatización de tareas con IA, React, TypeScript y .NET Core.",
     "portfolioDescription": "Portfolio con siete idiomas, temas y una suite de Vitest.",
     "stars": "Estrellas",
-    "forks": "Forks", "kicker": "Actividad GitHub", "title": "Prueba de construcción", "cards": [{ "title": "Contributions", "value": "Constante", "detail": "Proyectos activos, experimentos SaaS y trabajo de portfolio estilo producción." }, { "title": "Streak", "value": "Shipping", "detail": "Iteración frecuente en React, .NET, APIs y automatización IA." }, { "title": "Top Languages", "value": "TS / C# / SQL", "detail": "Sistemas frontend, APIs backend, workflows de datos y tooling de automatización." }] },
+    "forks": "Forks",
+    "kicker": "Actividad GitHub",
+    "title": "Prueba de construcción"
+  },
   "contact": {
     "sending": "Enviando…",
-    "fallbackNotice": "Tu aplicación de correo contiene tu mensaje. Envíalo desde allí.",
-    "introLink": "Solicitar una charla de 15 minutos en LinkedIn", "kicker": "Disponible remoto", "title": "Construyamos productos escalables juntos.", "subtitle": "Disponible para oportunidades remotas de full-stack engineering.", "directLinks": "Enlaces directos", "description": "Contáctame para roles senior full-stack, productos SaaS, plataformas API o automatización IA.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Tu nombre", "emailPlaceholder": "Tu email", "messagePlaceholder": "Tu mensaje", "requiredError": "Completa todos los campos.", "sent": "Mensaje enviado", "send": "Enviar mensaje" },
+    "fallbackNotice": "La entrega sigue sin confirmar. Puedes reintentar el envío o enviar tu borrador por correo.",
+    "introLink": "Solicitar una charla de 15 minutos en LinkedIn", "kicker": "Disponible remoto", "title": "¿Qué te gustaría desarrollar?", "subtitle": "Disponible para oportunidades remotas de full-stack engineering.", "directLinks": "Enlaces directos", "description": "Cuéntame sobre un producto, un proceso que quieras mejorar o un puesto que necesites cubrir.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Tu nombre", "emailPlaceholder": "Tu email", "messagePlaceholder": "Tu mensaje", "requiredError": "Completa todos los campos.", "sent": "Envío aceptado por el servicio", "send": "Enviar mensaje",
+    "brief": "¿Quién lo usará, qué debe cambiar y tienes una fecha prevista?",
+    "openDraft": "Abrir borrador de correo" },
   "resume": { "kicker": "Vista previa del CV", "title": "Bhavik Patel - Full-Stack Engineer", "download": "Descargar CV", "close": "Cerrar vista previa", "closeAria": "Cerrar vista previa del CV", "iframeTitle": "Vista previa del CV de Bhavik Patel" },
-  "footer": { "rights": "Bhavik Patel. Todos los derechos reservados.", "backToTop": "Volver arriba" }
+  "footer": { "rights": "Bhavik Patel. Todos los derechos reservados.", "backToTop": "Volver arriba" },
+  "services": {
+    "title": "Qué puedo desarrollar",
+    "intro": "¿Qué proceso quieres mejorar? Cada servicio parte de las personas que van a utilizar el producto.",
+    "items": [
+      {
+        "title": "Aplicaciones de gestión",
+        "body": "Facturación, informes y cuentas en un solo espacio. Conecto las pantallas de trabajo con los datos y las reglas del negocio."
+      },
+      {
+        "title": "Tiendas en línea",
+        "body": "Un catálogo con búsqueda, opciones de producto claras y un carrito adaptable acompañan al comprador desde la exploración hasta el pago."
+      },
+      {
+        "title": "Portales para socios y API",
+        "body": "Los puntos de acceso autenticados, los paneles de administración y la documentación facilitan la integración con tus servicios."
+      },
+      {
+        "title": "Webs para empresas",
+        "body": "Convierto un catálogo de servicios o un menú en un camino claro hacia la consulta o el pedido, también desde el móvil."
+      }
+    ]
+  },
+  "process": {
+    "kicker": "Cómo trabajo",
+    "title": "De la idea a la entrega",
+    "steps": [
+      {
+        "title": "Definir el problema",
+        "body": "Identificamos a los usuarios, los obstáculos actuales y el objetivo de la primera versión."
+      },
+      {
+        "title": "Trazar la arquitectura",
+        "body": "Acordamos pantallas, datos, permisos e integraciones antes de empezar a construir."
+      },
+      {
+        "title": "Desarrollar un recorrido",
+        "body": "Revisas un flujo funcional completo para que tus comentarios orienten la siguiente iteración."
+      },
+      {
+        "title": "Probar los límites",
+        "body": "Comprobamos validaciones, permisos, fallos, navegación con teclado y pantallas pequeñas."
+      },
+      {
+        "title": "Preparar la entrega",
+        "body": "Repasamos la versión, la configuración y los límites conocidos. Acordamos responsables y próximos pasos."
+      }
+    ]
+  }
 }

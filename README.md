@@ -112,7 +112,13 @@ Add authentic desktop and mobile project images under `public/images/projects/`.
 
 For local browser verification, build the portfolio and run `npm run preview -- --host 127.0.0.1 --port 4176`. With Node 22+ and Chromium installed, set `PORTFOLIO_QA_URL` to `http://127.0.0.1:4176/Portfolio/` and run `node scripts/browser-qa.mjs` from a second terminal. Set `CHROME_PATH` when Chrome is outside the standard Windows installation path. The script uses an isolated browser profile and saves its report and screenshots in [artifacts/cinematic](artifacts/cinematic/).
 
-Run `node scripts/browser-qa.mjs --sections` to capture all twelve sections at four viewport sizes and exercise the desktop wheel and mobile touch controls. Run `node scripts/browser-qa.mjs --links` to open each public destination in Chrome and record its response. [Screenshot index and browser results](artifacts/cinematic/viewports/README.md)
+Run `node scripts/browser-qa.mjs --sections` to capture all fourteen sections at four viewport sizes and exercise the desktop wheel, mobile touch controls, services and case-study enquiry links. Run `node scripts/browser-qa.mjs --links` to open each public destination in Chrome and record its response. [Screenshot index and browser results](artifacts/cinematic/viewports/README.md)
+
+### Contact delivery
+
+The form posts to FormSubmit using the public recipient address in `src/components/Contact.js`. The owner must confirm the recipient activation email for the deployment origin. If the recipient changes, update the form endpoint and direct email links together and confirm the new address. No private API key is required. [FormSubmit setup](https://formsubmit.co/)
+
+The form clears a draft only after an affirmative provider receipt. The status describes acceptance for delivery. Inbox receipt requires a separate mailbox check. A rejection, activation request, timeout, or unreadable response leaves the draft available to retry or open in an email app. The local test suites simulate provider responses and do not send visitor messages.
 
 The default build uses the GitHub Pages base `/Portfolio/`. With the `VERCEL` environment variable set, Vite builds for `/`.
 
@@ -122,5 +128,5 @@ The default build uses the GitHub Pages base `/Portfolio/`. With the `VERCEL` en
 
 - **Portfolio Repository**: [github.com/bhavik1094/Portfolio](https://github.com/bhavik1094/Portfolio)
 - **GitHub Profile**: [github.com/bhavik1094](https://github.com/bhavik1094)
-- **LinkedIn**: [linkedin.com/in/bhavik1094](https://linkedin.com/in/bhavik1094)
+- **LinkedIn**: [www.linkedin.com/in/bhavik-patel-6691a0158/](https://www.linkedin.com/in/bhavik-patel-6691a0158/)
 - **Email**: [bmpatel1994@gmail.com](mailto:bmpatel1994@gmail.com)

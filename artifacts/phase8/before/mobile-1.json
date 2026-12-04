@@ -1,0 +1,303 @@
+{
+  "form": "mobile",
+  "round": 1,
+  "score": 76,
+  "metrics": {
+    "first-contentful-paint": 1981.2201499999999,
+    "largest-contentful-paint": 3914.6948749999997,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 439,
+    "mainthread-work-breakdown": 2624.739999999993,
+    "bootup-time": 588.1080000000011,
+    "speed-index": 2174.6553575474313
+  },
+  "lighthouse": "13.7.0",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "screen": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "method": "simulate",
+  "breakdown": [
+    {
+      "group": "styleLayout",
+      "groupLabel": "Style & Layout",
+      "duration": 952.2879999999992
+    },
+    {
+      "group": "other",
+      "groupLabel": "Other",
+      "duration": 913.9280000000024
+    },
+    {
+      "group": "scriptEvaluation",
+      "groupLabel": "Script Evaluation",
+      "duration": 588.4079999999881
+    },
+    {
+      "group": "paintCompositeRender",
+      "groupLabel": "Rendering",
+      "duration": 131.34400000000315
+    },
+    {
+      "group": "garbageCollection",
+      "groupLabel": "Garbage Collection",
+      "duration": 25.240000000000002
+    },
+    {
+      "group": "parseHTML",
+      "groupLabel": "Parse HTML & CSS",
+      "duration": 9.115999999999998
+    },
+    {
+      "group": "scriptParseCompile",
+      "groupLabel": "Script Parsing & Compilation",
+      "duration": 4.416
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/",
+      "resourceType": "Document",
+      "networkRequestTime": 1.0699999928474426,
+      "networkEndTime": 5.57600000500679,
+      "transferSize": 1640,
+      "resourceSize": 3982,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      "resourceType": "Stylesheet",
+      "networkRequestTime": 51.90600001811981,
+      "networkEndTime": 233.21400001645088,
+      "transferSize": 1472,
+      "resourceSize": 20923,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-F_Y58Bhj.js",
+      "resourceType": "Script",
+      "networkRequestTime": 55.75500002503395,
+      "networkEndTime": 82.56099998950958,
+      "transferSize": 124928,
+      "resourceSize": 413402,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/i18n-DLwXlPSf.js",
+      "resourceType": "Script",
+      "networkRequestTime": 55.97300001978874,
+      "networkEndTime": 74.31700000166893,
+      "transferSize": 51522,
+      "resourceSize": 150161,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/vendor-DJD9LQrw.js",
+      "resourceType": "Script",
+      "networkRequestTime": 56.06999999284744,
+      "networkEndTime": 76.47200000286102,
+      "transferSize": 46524,
+      "resourceSize": 139161,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-B6UELNvu.css",
+      "resourceType": "Stylesheet",
+      "networkRequestTime": 56.1530000269413,
+      "networkEndTime": 71.51199999451637,
+      "transferSize": 19021,
+      "resourceSize": 89296,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/manifest.json",
+      "resourceType": "Manifest",
+      "networkRequestTime": 59.35299998521805,
+      "networkEndTime": 65.46099999547005,
+      "transferSize": 787,
+      "resourceSize": 517,
+      "statusCode": 200
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+      "resourceType": "Image",
+      "networkRequestTime": 244.15099999308586,
+      "networkEndTime": 244.21599999070168,
+      "transferSize": 0,
+      "resourceSize": 252,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 255.97500002384186,
+      "networkEndTime": 313.7490000128746,
+      "transferSize": 48983,
+      "resourceSize": 48432,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/bhavik-patel.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 290.31600001454353,
+      "networkEndTime": 294.7320000231266,
+      "transferSize": 55242,
+      "resourceSize": 54974,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-poster.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 290.50400000810623,
+      "networkEndTime": 296.0329999923706,
+      "transferSize": 5762,
+      "resourceSize": 5496,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 291.07199999690056,
+      "networkEndTime": 296.77099999785423,
+      "transferSize": 69732,
+      "resourceSize": 69464,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 423.29100000858307,
+      "networkEndTime": 460.3930000066757,
+      "transferSize": 24563,
+      "resourceSize": 24436,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui-mobile-dashboard.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 423.1539999842644,
+      "networkEndTime": 428.10100001096725,
+      "transferSize": 22034,
+      "resourceSize": 21766,
+      "statusCode": 200
+    },
+    {
+      "url": "https://api.github.com/users/bhavik1094/repos?sort=pushed&per_page=6",
+      "resourceType": "Fetch",
+      "networkRequestTime": 433.0560000240803,
+      "networkEndTime": 546.0040000081062,
+      "transferSize": 5083,
+      "resourceSize": 36745,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/favicon.ico",
+      "resourceType": "Other",
+      "networkRequestTime": 541.4710000157356,
+      "networkEndTime": 546.3389999866486,
+      "transferSize": 4138,
+      "resourceSize": 3870,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/logo192.png",
+      "resourceType": "Other",
+      "networkRequestTime": 541.697999984026,
+      "networkEndTime": 547.0010000169277,
+      "transferSize": 5612,
+      "resourceSize": 5347,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+      "resourceType": "Media",
+      "networkRequestTime": 669.6180000305176,
+      "networkEndTime": 675.6119999885559,
+      "transferSize": 46439,
+      "resourceSize": 46100,
+      "statusCode": 206
+    }
+  ],
+  "lcp": {
+    "type": "list",
+    "items": [
+      {
+        "type": "table",
+        "headings": [
+          {
+            "key": "label",
+            "valueType": "text",
+            "label": "Subpart"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 6.069
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 1530.498
+          }
+        ]
+      },
+      {
+        "type": "node",
+        "lhId": "page-0-SPAN",
+        "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,0,DIV,1,DIV,1,H1,0,SPAN",
+        "selector": "div.hero-identity > div.hero-name-stage > h1#hero-title > span.hero-name-word",
+        "boundingRect": {
+          "top": 273,
+          "bottom": 331,
+          "left": 23,
+          "right": 232,
+          "width": 210,
+          "height": 57
+        },
+        "snippet": "<span class=\"hero-name-word\" style=\"opacity: 1; transform: none;\">",
+        "nodeLabel": "BHAVIK"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "numRequests": 18,
+      "numScripts": 3,
+      "numStylesheets": 2,
+      "numFonts": 2,
+      "numTasks": 1474,
+      "numTasksOver10ms": 10,
+      "numTasksOver25ms": 6,
+      "numTasksOver50ms": 1,
+      "numTasksOver100ms": 1,
+      "numTasksOver500ms": 0,
+      "rtt": 0.0428,
+      "throughput": 68479630.38688143,
+      "maxRtt": 22.619000000000003,
+      "maxServerLatency": 71.009,
+      "totalByteWeight": 533482,
+      "totalTaskTime": 656.1849999999893,
+      "mainDocumentTransferSize": 1640
+    }
+  ],
+  "warnings": []
+}

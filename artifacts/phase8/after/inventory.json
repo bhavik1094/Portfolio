@@ -1,0 +1,266 @@
+[
+  {
+    "file": "assets/common-BoaJnNzJ.js",
+    "bytes": 28933,
+    "gzip": 7710,
+    "entry": false
+  },
+  {
+    "file": "assets/common-C2SKfuLL.js",
+    "bytes": 16591,
+    "gzip": 6404,
+    "entry": false
+  },
+  {
+    "file": "assets/common-Cqj2Xw9R.js",
+    "bytes": 28918,
+    "gzip": 7718,
+    "entry": false
+  },
+  {
+    "file": "assets/common-CxSLUMv_.js",
+    "bytes": 17212,
+    "gzip": 6534,
+    "entry": false
+  },
+  {
+    "file": "assets/common-DmDVOqWs.js",
+    "bytes": 16366,
+    "gzip": 6504,
+    "entry": false
+  },
+  {
+    "file": "assets/common-f8KtzRiD.js",
+    "bytes": 18984,
+    "gzip": 7382,
+    "entry": false
+  },
+  {
+    "file": "assets/HeroScene-smwq24Du.js",
+    "bytes": 573688,
+    "gzip": 148568,
+    "entry": false
+  },
+  {
+    "file": "assets/i18n-CDiuQlox.js",
+    "bytes": 58680,
+    "gzip": 19660,
+    "entry": true
+  },
+  {
+    "file": "assets/index-CWwnULAo.css",
+    "bytes": 89379,
+    "gzip": 18738,
+    "entry": true
+  },
+  {
+    "file": "assets/index-kzJPwtjv.js",
+    "bytes": 293214,
+    "gzip": 93949,
+    "entry": true
+  },
+  {
+    "file": "assets/inter-latin-Dx4kXJAl.woff2",
+    "bytes": 48256
+  },
+  {
+    "file": "assets/inter-latin-ext-DO1Apj_S.woff2",
+    "bytes": 85068
+  },
+  {
+    "file": "assets/invoiceflow-ui-400-ATQvHIcg.webp",
+    "bytes": 5946
+  },
+  {
+    "file": "assets/invoiceflow-ui-900-CGXjIhzi.webp",
+    "bytes": 20946
+  },
+  {
+    "file": "assets/invoiceflow-ui-customers-400-BYcSCnPj.webp",
+    "bytes": 3722
+  },
+  {
+    "file": "assets/invoiceflow-ui-customers-900-QoqFfL7Y.webp",
+    "bytes": 13020
+  },
+  {
+    "file": "assets/invoiceflow-ui-invoice-preview-400-D77xiZdh.webp",
+    "bytes": 7800
+  },
+  {
+    "file": "assets/invoiceflow-ui-new-invoice-400-BIGYiNxw.webp",
+    "bytes": 5114
+  },
+  {
+    "file": "assets/invoiceflow-ui-new-invoice-900-B38eHY3p.webp",
+    "bytes": 18448
+  },
+  {
+    "file": "assets/invoiceflow-ui-reports-400-09SLqE_B.webp",
+    "bytes": 4026
+  },
+  {
+    "file": "assets/invoiceflow-ui-reports-900-BeYRtOIV.webp",
+    "bytes": 13890
+  },
+  {
+    "file": "assets/LanguageSelector-D02V_1AY.js",
+    "bytes": 89494,
+    "gzip": 31735,
+    "entry": false
+  },
+  {
+    "file": "assets/luxora-ecommerce-400-DD-Vcp-B.webp",
+    "bytes": 9028
+  },
+  {
+    "file": "assets/luxora-ecommerce-900-ChivMiC9.webp",
+    "bytes": 28238
+  },
+  {
+    "file": "assets/luxora-ecommerce-checkout-400-CcuWIoVq.webp",
+    "bytes": 12908
+  },
+  {
+    "file": "assets/luxora-ecommerce-collection-400-UlhBwpzT.webp",
+    "bytes": 22898
+  },
+  {
+    "file": "assets/luxora-ecommerce-product-detail-400-DIRnwRA2.webp",
+    "bytes": 13432
+  },
+  {
+    "file": "assets/manrope-latin-B6Sd7_ZV.woff2",
+    "bytes": 24532
+  },
+  {
+    "file": "assets/manrope-latin-ext-C-cYlMBm.woff2",
+    "bytes": 15160
+  },
+  {
+    "file": "assets/studio-reflections-Vk5BMHSJ.png",
+    "bytes": 15141
+  },
+  {
+    "file": "assets/vendor-DfKt3CHb.js",
+    "bytes": 143034,
+    "gzip": 47429,
+    "entry": true
+  },
+  {
+    "file": "Bhavik Patel Photo.jpeg",
+    "bytes": 79067
+  },
+  {
+    "file": "favicon.ico",
+    "bytes": 3870
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-customers.webp",
+    "bytes": 46836
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-invoice-preview.webp",
+    "bytes": 27716
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-mobile-dashboard.webp",
+    "bytes": 21766
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-new-invoice.webp",
+    "bytes": 60754
+  },
+  {
+    "file": "images/projects/invoiceflow-ui-reports.webp",
+    "bytes": 55638
+  },
+  {
+    "file": "images/projects/invoiceflow-ui.webp",
+    "bytes": 69464
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-cart-drawer.webp",
+    "bytes": 7388
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-checkout.webp",
+    "bytes": 38360
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-collection.webp",
+    "bytes": 149166
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-mobile-home.webp",
+    "bytes": 125574
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-mobile-product.webp",
+    "bytes": 36314
+  },
+  {
+    "file": "images/projects/luxora-ecommerce-product-detail.webp",
+    "bytes": 80074
+  },
+  {
+    "file": "images/projects/luxora-ecommerce.webp",
+    "bytes": 120800
+  },
+  {
+    "file": "logo192.png",
+    "bytes": 5347
+  },
+  {
+    "file": "logo512.png",
+    "bytes": 9664
+  },
+  {
+    "file": "media/bhavik-patel-256.webp",
+    "bytes": 6510
+  },
+  {
+    "file": "media/bhavik-patel-480.webp",
+    "bytes": 15812
+  },
+  {
+    "file": "media/bhavik-patel-800.webp",
+    "bytes": 33342
+  },
+  {
+    "file": "media/bhavik-patel-96.webp",
+    "bytes": 1938
+  },
+  {
+    "file": "media/bhavik-patel.webp",
+    "bytes": 54974
+  },
+  {
+    "file": "media/covers/adhyashakti-solar.webp",
+    "bytes": 138916
+  },
+  {
+    "file": "media/covers/aurelia-admin.webp",
+    "bytes": 31652
+  },
+  {
+    "file": "media/covers/invoxa.webp",
+    "bytes": 86812
+  },
+  {
+    "file": "media/covers/shree-krishna-nasta-house.webp",
+    "bytes": 181616
+  },
+  {
+    "file": "media/hero-loop.webm",
+    "bytes": 46100
+  },
+  {
+    "file": "media/hero-poster.svg",
+    "bytes": 1153
+  },
+  {
+    "file": "media/hero-poster.webp",
+    "bytes": 5496
+  }
+]

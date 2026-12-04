@@ -147,22 +147,31 @@ test('contact submits the existing payload once and clears fields after success'
   expect(url).toBe('https://formsubmit.co/ajax/bmpatel1994@gmail.com');
   expect(request.method).toBe('POST');
   expect(JSON.parse(request.body)).toEqual({ name: 'Visitor & Team', email: 'visitor@example.com', message: 'Discuss React & .NET', _subject: 'Portfolio Contact from Visitor & Team' });
-  await act(async () => resolve({ ok: true }));
+  await act(async () => resolve({ ok: true, json: async () => ({ success: 'true' }) }));
   expect(screen.getByRole('button', { name: i18n.t('contact.sent') })).toBeEnabled();
   for (const field of screen.getAllByRole('textbox')) expect(field).toHaveValue('');
 });
 
-test.each(['network', 'http'])('contact keeps the draft and announces the email fallback after %s failure', async (failure) => {
+test.each(['network', 'http', 'rejected', 'activation', 'unreadable'])('contact keeps the draft and announces the email fallback after %s failure', async (failure) => {
   // JSDOM cannot launch a mail client. Verify feedback/draft and the encoded URL separately.
   const originalError = console.error;
   vi.spyOn(console, 'error').mockImplementation((...args) => { if (!String(args[0]).includes('Not implemented: navigation')) originalError(...args); });
-  fetch.mockImplementation(() => failure === 'network' ? Promise.reject(new Error('Offline')) : Promise.resolve({ ok: false }));
+  const receipts = { rejected: { success: 'false' }, activation: { success: true, message: 'Activate your form' } };
+  fetch.mockImplementation(async () => {
+    if (failure === 'network') throw new Error('Offline');
+    return { ok: failure !== 'http', json: async () => {
+      if (failure === 'unreadable') throw new SyntaxError('Invalid JSON');
+      return receipts[failure];
+    } };
+  });
   render(<Contact />);
   await fillContact();
   await act(async () => { await userEvent.click(screen.getByRole('button', { name: i18n.t('contact.send') })); });
   await waitFor(() => expect(screen.getByText(i18n.t('contact.fallbackNotice'))).toBeVisible());
   expect(screen.getByRole('textbox', { name: i18n.t('contact.messagePlaceholder') })).toHaveValue('Discuss React & .NET');
   const url = new URL(contactEmailUrl({ name: 'Visitor & Team', email: 'visitor@example.com', message: 'Discuss React & .NET' }));
+  expect(screen.getByRole('link', { name: i18n.t('contact.openDraft') })).toHaveAttribute('href', url.href);
+  expect(screen.queryByText(i18n.t('contact.sent'))).not.toBeInTheDocument();
   expect(url.pathname).toBe('bmpatel1994@gmail.com');
   expect(url.searchParams.get('subject')).toBe('Portfolio Contact from Visitor & Team');
   expect(url.searchParams.get('body')).toContain('Discuss React & .NET');

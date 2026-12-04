@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { startTransition, useEffect, useLayoutEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import useReducedMotion from './useReducedMotion';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import CurrentlyWorkingWith from './components/CurrentlyWorkingWith';
 import Projects from './components/Projects';
+import ClientWork from './components/ClientWork';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import EngineeringMindset from './components/EngineeringMindset';
@@ -17,6 +18,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import './assets/premium.css';
 import './assets/foundation.css';
+import './assets/ClientExperience.css';
 
 const getInitialTheme = () => {
   try {
@@ -28,8 +30,17 @@ const getInitialTheme = () => {
 
 function App() {
   const [darkMode, setDarkMode] = useState(getInitialTheme);
+  const [sectionsReady, setSectionsReady] = useState(false);
   const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
+
+  // Commit the opening first. React can yield while it constructs the longer editorial page.
+  useEffect(() => { startTransition(() => setSectionsReady(true)); }, []);
+  useLayoutEffect(() => {
+    if (sectionsReady && window.location.hash.length > 1) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [sectionsReady]);
 
   useEffect(() => {
     document.body.classList.toggle('dark', darkMode);
@@ -48,12 +59,13 @@ function App() {
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
       <a className="skip-link" href="#main-content">{t('nav.skipContent')}</a>
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} sectionsReady={sectionsReady} />
       <main id="main-content" tabIndex={-1}>
           <Hero />
-          <About />
+          {sectionsReady && <><About />
           <CurrentlyWorkingWith />
           <Projects />
+          <ClientWork />
           <Experience />
           <Skills />
           <EngineeringMindset />
@@ -61,7 +73,7 @@ function App() {
           <Achievements />
           <GitHubActivity />
           <Contact />
-          <Footer />
+          <Footer /></>}
       </main>
     </MotionConfig>
   );

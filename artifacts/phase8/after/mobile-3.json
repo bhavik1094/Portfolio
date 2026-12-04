@@ -1,0 +1,285 @@
+{
+  "form": "mobile",
+  "round": 3,
+  "score": 96,
+  "metrics": {
+    "first-contentful-paint": 913.6496999999999,
+    "largest-contentful-paint": 2720.47455,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 68,
+    "mainthread-work-breakdown": 1897.9560000000026,
+    "bootup-time": 486.04800000000046,
+    "speed-index": 1523.951626156667
+  },
+  "lighthouse": "13.7.0",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "screen": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "method": "simulate",
+  "breakdown": [
+    {
+      "group": "other",
+      "groupLabel": "Other",
+      "duration": 777.508
+    },
+    {
+      "group": "styleLayout",
+      "groupLabel": "Style & Layout",
+      "duration": 505.63199999999995
+    },
+    {
+      "group": "scriptEvaluation",
+      "groupLabel": "Script Evaluation",
+      "duration": 488.60000000000144
+    },
+    {
+      "group": "paintCompositeRender",
+      "groupLabel": "Rendering",
+      "duration": 101.15600000000123
+    },
+    {
+      "group": "garbageCollection",
+      "groupLabel": "Garbage Collection",
+      "duration": 14.231999999999994
+    },
+    {
+      "group": "parseHTML",
+      "groupLabel": "Parse HTML & CSS",
+      "duration": 6.912
+    },
+    {
+      "group": "scriptParseCompile",
+      "groupLabel": "Script Parsing & Compilation",
+      "duration": 3.916
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/",
+      "resourceType": "Document",
+      "networkRequestTime": 1.272000014781952,
+      "networkEndTime": 7.78099998831749,
+      "transferSize": 1688,
+      "resourceSize": 4097,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/manrope-latin-B6Sd7_ZV.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 43.493000000715256,
+      "networkEndTime": 62.919000029563904,
+      "transferSize": 24852,
+      "resourceSize": 24532,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/bhavik-patel-256.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 43.812000036239624,
+      "networkEndTime": 65.68200001120567,
+      "transferSize": 6776,
+      "resourceSize": 6510,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-kzJPwtjv.js",
+      "resourceType": "Script",
+      "networkRequestTime": 47.43500003218651,
+      "networkEndTime": 102.99300000071526,
+      "transferSize": 94380,
+      "resourceSize": 293214,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/i18n-CDiuQlox.js",
+      "resourceType": "Script",
+      "networkRequestTime": 47.650000005960464,
+      "networkEndTime": 77.33200001716614,
+      "transferSize": 20039,
+      "resourceSize": 58680,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/vendor-DfKt3CHb.js",
+      "resourceType": "Script",
+      "networkRequestTime": 49.875,
+      "networkEndTime": 97.68599998950958,
+      "transferSize": 47828,
+      "resourceSize": 143034,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-CWwnULAo.css",
+      "resourceType": "Stylesheet",
+      "networkRequestTime": 50.11899998784065,
+      "networkEndTime": 83.2450000345707,
+      "transferSize": 19110,
+      "resourceSize": 89379,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/manifest.json",
+      "resourceType": "Manifest",
+      "networkRequestTime": 63.17500001192093,
+      "networkEndTime": 78.72799998521805,
+      "transferSize": 787,
+      "resourceSize": 517,
+      "statusCode": 200
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+      "resourceType": "Image",
+      "networkRequestTime": 87.28999999165535,
+      "networkEndTime": 87.35400003194809,
+      "transferSize": 0,
+      "resourceSize": 252,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/inter-latin-Dx4kXJAl.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 99.983000010252,
+      "networkEndTime": 107.93900001049042,
+      "transferSize": 48576,
+      "resourceSize": 48256,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/bhavik-patel-96.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 140.5949999988079,
+      "networkEndTime": 145.99300003051758,
+      "transferSize": 2204,
+      "resourceSize": 1938,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-poster.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 140.75200000405312,
+      "networkEndTime": 146.5930000245571,
+      "transferSize": 5762,
+      "resourceSize": 5496,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/favicon.ico",
+      "resourceType": "Other",
+      "networkRequestTime": 165.77700001001358,
+      "networkEndTime": 171.60400000214577,
+      "transferSize": 4138,
+      "resourceSize": 3870,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/logo192.png",
+      "resourceType": "Other",
+      "networkRequestTime": 172.2190000116825,
+      "networkEndTime": 176.9000000357628,
+      "transferSize": 5612,
+      "resourceSize": 5347,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+      "resourceType": "Media",
+      "networkRequestTime": 304.10199999809265,
+      "networkEndTime": 309.69600000977516,
+      "transferSize": 46439,
+      "resourceSize": 46100,
+      "statusCode": 206
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/bhavik-patel-800.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 443.8050000369549,
+      "networkEndTime": 448.1590000092983,
+      "transferSize": 33610,
+      "resourceSize": 33342,
+      "statusCode": 200
+    }
+  ],
+  "lcp": {
+    "type": "list",
+    "items": [
+      {
+        "type": "table",
+        "headings": [
+          {
+            "key": "label",
+            "valueType": "text",
+            "label": "Subpart"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 8.312
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 426.833
+          }
+        ]
+      },
+      {
+        "type": "node",
+        "lhId": "page-0-SPAN",
+        "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,0,DIV,1,DIV,1,H1,0,SPAN",
+        "selector": "div.hero-identity > div.hero-name-stage > h1#hero-title > span.hero-name-word",
+        "boundingRect": {
+          "top": 273,
+          "bottom": 331,
+          "left": 23,
+          "right": 232,
+          "width": 210,
+          "height": 57
+        },
+        "snippet": "<span class=\"hero-name-word\">",
+        "nodeLabel": "BHAVIK"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "numRequests": 16,
+      "numScripts": 3,
+      "numStylesheets": 1,
+      "numFonts": 2,
+      "numTasks": 995,
+      "numTasksOver10ms": 8,
+      "numTasksOver25ms": 1,
+      "numTasksOver50ms": 1,
+      "numTasksOver100ms": 0,
+      "numTasksOver500ms": 0,
+      "rtt": 0.12614999999999998,
+      "throughput": 67550597.5338398,
+      "maxRtt": 0.12614999999999998,
+      "maxServerLatency": 6.82485,
+      "totalByteWeight": 361801,
+      "totalTaskTime": 474.48899999999844,
+      "mainDocumentTransferSize": 1688
+    }
+  ],
+  "warnings": []
+}

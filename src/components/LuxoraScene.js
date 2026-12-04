@@ -14,7 +14,9 @@ export default function LuxoraScene({ screens, fallback }) {
       const screen = screens[view];
       if (!screen || failed.includes(screen.src)) return null;
       return <span key={view} className={`luxora-frame luxora-${view}`}>
-        <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async"
+        <img src={screen.src} srcSet={screen.srcSet} width={screen.width} height={screen.height}
+          sizes={view === 'home' ? '(max-width: 900px) 65vw, 43vw' : '(max-width: 900px) 36vw, 22vw'}
+          alt={screen.alt} loading="lazy" decoding="async"
           onError={() => setFailed(previous => [...previous, screen.src])} />
       </span>;
     })}

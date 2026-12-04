@@ -12,6 +12,8 @@
     "1920x1080/project-04.webp",
     "1920x1080/project-05.webp",
     "1920x1080/project-06.webp",
+    "1920x1080/services.webp",
+    "1920x1080/process.webp",
     "1920x1080/experience.webp",
     "1920x1080/skills.webp",
     "1920x1080/engineering-mindset.webp",
@@ -31,6 +33,8 @@
     "1440x900/project-04.webp",
     "1440x900/project-05.webp",
     "1440x900/project-06.webp",
+    "1440x900/services.webp",
+    "1440x900/process.webp",
     "1440x900/experience.webp",
     "1440x900/skills.webp",
     "1440x900/engineering-mindset.webp",
@@ -45,6 +49,8 @@
     "768x1024/projects.webp",
     "768x1024/project-01.webp",
     "768x1024/project-02.webp",
+    "768x1024/services.webp",
+    "768x1024/process.webp",
     "768x1024/experience.webp",
     "768x1024/skills.webp",
     "768x1024/engineering-mindset.webp",
@@ -59,6 +65,8 @@
     "390x844/projects.webp",
     "390x844/project-01.webp",
     "390x844/project-02.webp",
+    "390x844/services.webp",
+    "390x844/process.webp",
     "390x844/experience.webp",
     "390x844/skills.webp",
     "390x844/engineering-mindset.webp",
@@ -75,12 +83,12 @@
     "390x844/contact-form-light.webp"
   ],
   "checks": [
-    "1920x1080: twelve section screenshots, valid local anchors, no document overflow",
-    "1440x900: twelve section screenshots, valid local anchors, no document overflow",
-    "768x1024: twelve section screenshots, valid local anchors, no document overflow",
-    "Mobile touch navigation to all six header destinations, back to top, hero project CTA, marquee pause/resume and all skill groups",
+    "1920x1080: fourteen section screenshots, valid local anchors, no document overflow",
+    "1440x900: fourteen section screenshots, valid local anchors, no document overflow",
+    "768x1024: fourteen section screenshots, valid local anchors, no document overflow",
+    "Mobile navigation, hero CTAs, service panels, process and case-study contact links, marquee and skill groups",
     "Copy-email controls supplied the correct address; form required-field validation and success UI exercised with isolated clipboard and simulated delivery",
-    "390x844: twelve section screenshots, valid local anchors, no document overflow"
+    "390x844: fourteen section screenshots, valid local anchors, no document overflow"
   ],
   "consoleErrors": [],
   "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
@@ -92,6 +100,8 @@
         "about",
         "working-with",
         "projects",
+        "services",
+        "process",
         "experience",
         "skills",
         "engineering-mindset",
@@ -105,31 +115,31 @@
         {
           "project": "InvoiceFlow UI",
           "counter": "01 / 06",
-          "progress": 0.166667,
+          "progress": 0.16701,
           "stageTop": 0
         },
         {
           "project": "Luxora E-commerce",
           "counter": "02 / 06",
-          "progress": 0.333689,
+          "progress": 0.333744,
           "stageTop": 0
         },
         {
           "project": "Invoxa",
           "counter": "03 / 06",
-          "progress": 0.500255,
+          "progress": 0.50031,
           "stageTop": 0
         },
         {
           "project": "Aurelia Admin",
           "counter": "04 / 06",
-          "progress": 0.666988,
+          "progress": 0.667044,
           "stageTop": 0
         },
         {
           "project": "Adhyashakti Solar",
           "counter": "05 / 06",
-          "progress": 0.833555,
+          "progress": 0.83361,
           "stageTop": 0
         },
         {
@@ -141,31 +151,31 @@
         {
           "project": "Adhyashakti Solar",
           "counter": "05 / 06",
-          "progress": 0.833555,
+          "progress": 0.83361,
           "stageTop": 0
         },
         {
           "project": "Aurelia Admin",
           "counter": "04 / 06",
-          "progress": 0.666988,
+          "progress": 0.667044,
           "stageTop": 0
         },
         {
           "project": "Invoxa",
           "counter": "03 / 06",
-          "progress": 0.500255,
+          "progress": 0.50031,
           "stageTop": 0
         },
         {
           "project": "Luxora E-commerce",
           "counter": "02 / 06",
-          "progress": 0.333689,
+          "progress": 0.333744,
           "stageTop": 0
         },
         {
           "project": "InvoiceFlow UI",
           "counter": "01 / 06",
-          "progress": 0.166955,
+          "progress": 0.16701,
           "stageTop": 0
         }
       ],
@@ -268,7 +278,7 @@
       ],
       "releasedAfterLast": true,
       "invoiceTransitionFrames": {
-        "intervals": 17,
+        "intervals": 19,
         "medianMs": 17,
         "p95Ms": 17
       }
@@ -280,6 +290,8 @@
         "about",
         "working-with",
         "projects",
+        "services",
+        "process",
         "experience",
         "skills",
         "engineering-mindset",
@@ -299,25 +311,25 @@
         {
           "project": "Luxora E-commerce",
           "counter": "02 / 06",
-          "progress": 0.333657,
+          "progress": 0.333761,
           "stageTop": 0
         },
         {
           "project": "Invoxa",
           "counter": "03 / 06",
-          "progress": 0.500324,
+          "progress": 0.500428,
           "stageTop": 0
         },
         {
           "project": "Aurelia Admin",
           "counter": "04 / 06",
-          "progress": 0.666991,
+          "progress": 0.667094,
           "stageTop": 0
         },
         {
           "project": "Adhyashakti Solar",
           "counter": "05 / 06",
-          "progress": 0.833657,
+          "progress": 0.833761,
           "stageTop": 0
         },
         {
@@ -329,31 +341,31 @@
         {
           "project": "Adhyashakti Solar",
           "counter": "05 / 06",
-          "progress": 0.833657,
+          "progress": 0.833761,
           "stageTop": 0
         },
         {
           "project": "Aurelia Admin",
           "counter": "04 / 06",
-          "progress": 0.666991,
+          "progress": 0.667094,
           "stageTop": 0
         },
         {
           "project": "Invoxa",
           "counter": "03 / 06",
-          "progress": 0.500324,
+          "progress": 0.500428,
           "stageTop": 0
         },
         {
           "project": "Luxora E-commerce",
           "counter": "02 / 06",
-          "progress": 0.333657,
+          "progress": 0.333761,
           "stageTop": 0
         },
         {
           "project": "InvoiceFlow UI",
           "counter": "01 / 06",
-          "progress": 0.166991,
+          "progress": 0.167094,
           "stageTop": 0
         }
       ],
@@ -456,7 +468,7 @@
       ],
       "releasedAfterLast": true,
       "invoiceTransitionFrames": {
-        "intervals": 19,
+        "intervals": 18,
         "medianMs": 17,
         "p95Ms": 17
       }
@@ -468,6 +480,8 @@
         "about",
         "working-with",
         "projects",
+        "services",
+        "process",
         "experience",
         "skills",
         "engineering-mindset",
@@ -532,9 +546,9 @@
         }
       ],
       "touchScroll": {
-        "start": 2965,
-        "down": 3206,
-        "back": 2965
+        "start": 2966,
+        "down": 3207,
+        "back": 2966
       },
       "luxoraScene": [
         {
@@ -588,6 +602,8 @@
         "about",
         "working-with",
         "projects",
+        "services",
+        "process",
         "experience",
         "skills",
         "engineering-mindset",
@@ -639,9 +655,9 @@
         }
       ],
       "touchScroll": {
-        "start": 3232,
-        "down": 3473,
-        "back": 3232
+        "start": 3278,
+        "down": 3519,
+        "back": 3278
       },
       "luxoraScene": [
         {

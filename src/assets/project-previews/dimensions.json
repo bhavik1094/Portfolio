@@ -1,0 +1,90 @@
+{
+  "invoiceflow-ui-customers.webp": {
+    "width": 1912,
+    "height": 880,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoiceflow-ui-invoice-preview.webp": {
+    "width": 837,
+    "height": 799,
+    "widths": [
+      400
+    ]
+  },
+  "invoiceflow-ui-mobile-dashboard.webp": {
+    "width": 296,
+    "height": 605,
+    "widths": []
+  },
+  "invoiceflow-ui-new-invoice.webp": {
+    "width": 1899,
+    "height": 900,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoiceflow-ui-reports.webp": {
+    "width": 1919,
+    "height": 913,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoiceflow-ui.webp": {
+    "width": 1903,
+    "height": 910,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "luxora-ecommerce-cart-drawer.webp": {
+    "width": 230,
+    "height": 910,
+    "widths": []
+  },
+  "luxora-ecommerce-checkout.webp": {
+    "width": 682,
+    "height": 916,
+    "widths": [
+      400
+    ]
+  },
+  "luxora-ecommerce-collection.webp": {
+    "width": 694,
+    "height": 908,
+    "widths": [
+      400
+    ]
+  },
+  "luxora-ecommerce-mobile-home.webp": {
+    "width": 283,
+    "height": 607,
+    "widths": []
+  },
+  "luxora-ecommerce-mobile-product.webp": {
+    "width": 278,
+    "height": 598,
+    "widths": []
+  },
+  "luxora-ecommerce-product-detail.webp": {
+    "width": 730,
+    "height": 916,
+    "widths": [
+      400
+    ]
+  },
+  "luxora-ecommerce.webp": {
+    "width": 1905,
+    "height": 908,
+    "widths": [
+      400,
+      900
+    ]
+  }
+}

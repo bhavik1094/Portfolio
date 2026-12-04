@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useAnimationFrame, useInView, useMotionValue } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useMotionValue } from 'framer-motion';
 import useReducedMotion from '../useReducedMotion';
 import { HiPause, HiPlay } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
@@ -18,11 +18,25 @@ const CurrentlyWorkingWith = () => {
   const { t } = useTranslation();
   const technologies = t('working.technologies', { returnObjects: true });
 
-  useAnimationFrame((_, delta) => {
-    if (reduceMotion || isPaused || isHovered || isFocused || !isVisible) return;
-    progress.current = (progress.current + delta * 50 / 26000) % 50;
-    x.set(`${-progress.current}%`);
-  });
+  useEffect(() => {
+    if (reduceMotion || isPaused || isHovered || isFocused || !isVisible) return undefined;
+    let frame;
+    let last;
+    const tick = (time) => {
+      progress.current = (progress.current + (time - (last ?? time)) * 50 / 26000) % 50;
+      last = time;
+      x.set(`${-progress.current}%`);
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      last = undefined;
+      if (!document.hidden) frame = requestAnimationFrame(tick);
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => { cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', sync); };
+  }, [reduceMotion, isPaused, isHovered, isFocused, isVisible, x]);
 
   return (
     <section className="p2-working" id="working-with" ref={sectionRef} aria-labelledby="working-title">

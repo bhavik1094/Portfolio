@@ -1,0 +1,37 @@
+[
+  {
+    "file": "HeroScene-roYqcNGm.js",
+    "raw": 630063,
+    "gzip": 167805,
+    "deltaRaw": 106,
+    "deltaGzip": 75
+  },
+  {
+    "file": "i18n-DLwXlPSf.js",
+    "raw": 150161,
+    "gzip": 51118,
+    "deltaRaw": 0,
+    "deltaGzip": 0
+  },
+  {
+    "file": "index-B6UELNvu.css",
+    "raw": 89296,
+    "gzip": 18649,
+    "deltaRaw": 1749,
+    "deltaGzip": 346
+  },
+  {
+    "file": "index-F_Y58Bhj.js",
+    "raw": 413402,
+    "gzip": 124467,
+    "deltaRaw": 506,
+    "deltaGzip": 266
+  },
+  {
+    "file": "vendor-DJD9LQrw.js",
+    "raw": 139161,
+    "gzip": 46132,
+    "deltaRaw": -216,
+    "deltaGzip": -61
+  }
+]

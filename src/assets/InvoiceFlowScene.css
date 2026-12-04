@@ -56,7 +56,7 @@
   border-radius: 8px;
   background: linear-gradient(116deg, #383d45 10%, #ccc7e0 45%, #22252e 64%, #656973);
   background-size: 145% 100%;
-  background-position: var(--glint, 50%) center;
+  background-position: calc(var(--glint, 50%) + var(--pointer-x, 0) * 5%) center;
   box-shadow: inset 0 1px 1px #fff8, 1px 3px 0 #3b4049, 0 14px 25px -12px #000b;
 }
 .invoice-dashboard img { border-radius: 3px; }
@@ -87,14 +87,11 @@
   perspective: 1050px;
 }
 .work-open > .invoice-studio { width: 90%; height: auto; aspect-ratio: 1.56; margin: auto; }
-.work-scene-silver .work-stage-halo {
-  background: radial-gradient(ellipse at 55% 52%, #45404f8c, transparent 70%);
-}
 html[data-theme="light"] .device-invoice .invoice-studio::before {
   inset: -4% -2% -6%;
   border-radius: 6px;
   transform: translateZ(-95px);
-  background: radial-gradient(ellipse at 53% 36%, #44414d, #212128 52%, #121318 90%);
+  background: radial-gradient(ellipse at 53% 54%, #44414d70, #403a4917 52%, transparent 72%);
 }
 .work-open .work-open-arrow { z-index: 2; }
 .work-gallery-frame:has(figcaption a) figcaption { align-items: baseline; font-size: .82rem; letter-spacing: normal; }

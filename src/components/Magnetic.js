@@ -22,11 +22,12 @@ const Magnetic = ({ children, className = '', strength = 0.12 }) => {
   const reset = () => { targetX.set(0); targetY.set(0); };
   return <motion.span className={`magnetic ${className}`} style={active ? { x, y } : undefined}
     onPointerMove={active ? (event) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType !== 'mouse') return;
       const rect = event.currentTarget.getBoundingClientRect();
-      targetX.set((event.clientX - rect.left - rect.width / 2) * strength);
-      targetY.set((event.clientY - rect.top - rect.height / 2) * strength);
-    } : undefined} onPointerLeave={reset} onBlur={reset}>{children}</motion.span>;
+      const offset = (distance) => Math.max(-4, Math.min(4, distance * strength));
+      targetX.set(offset(event.clientX - rect.left - rect.width / 2));
+      targetY.set(offset(event.clientY - rect.top - rect.height / 2));
+    } : undefined} onPointerLeave={reset} onFocus={reset} onBlur={reset}>{children}</motion.span>;
 };
 
 export default Magnetic;

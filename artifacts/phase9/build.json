@@ -1,0 +1,7 @@
+﻿{
+    "status":  "passed",
+    "command":  "npm run build",
+    "htmlPages":  49,
+    "homeMatchesLighthouseBuild":  true,
+    "deferredWebGLBytes":  573688
+}

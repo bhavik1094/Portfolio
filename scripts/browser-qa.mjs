@@ -14,6 +14,7 @@ const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applic
 assert.ok(existsSync(chrome), 'Set CHROME_PATH to a local Chromium executable.');
 const sectionAudit = process.argv.includes('--sections');
 const linkAudit = process.argv.includes('--links');
+const film = process.argv.includes('--film');
 const output = resolve(process.env.PORTFOLIO_QA_OUTPUT || (sectionAudit || linkAudit ? 'artifacts/cinematic/viewports' : 'artifacts/cinematic'));
 mkdirSync(output, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'portfolio-cinematic-qa-'));
@@ -114,13 +115,32 @@ try {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Network.enable');
-  if (linkAudit) {
+  if (film) {
+    const { recordScroll } = await import('./record-scroll.mjs');
+    report.recording = await recordScroll({ send, socket, evaluate, until, navigateHome, viewport, output, profile });
+  } else if (linkAudit) {
     await auditOutbound({ send, evaluate, until, navigateHome, viewport, report });
   } else if (sectionAudit) {
     await auditSections({ send, evaluate, until, viewport, navigateHome, press, report, output, baseUrl });
   } else {
   await viewport(1440, 1000);
+  const openingProbe = await send('Page.addScriptToEvaluateOnNewDocument', {source:`(() => {
+    const observer = new MutationObserver(() => {
+      if (document.getElementById('home')?.dataset.scene !== 'ready') return;
+      observer.disconnect();
+      const times = [];
+      function sample(t) {
+        times.push(t);
+        if (t-times[0]<1550) return requestAnimationFrame(sample);
+        const gaps = times.slice(1).map((v,i) => v-times[i]).sort((a,b)=>a-b);
+        window.qaOpeningFrames = {count:gaps.length,medianMs:Math.round(gaps[Math.floor(gaps.length*.5)]),p95Ms:Math.round(gaps[Math.floor(gaps.length*.95)])};
+      }
+      requestAnimationFrame(sample);
+    });
+    observer.observe(document,{subtree:true,attributes:true,attributeFilter:['data-scene']});
+  })()`});
   await navigateHome();
+  await send('Page.removeScriptToEvaluateOnNewDocument', {identifier:openingProbe.identifier});
   assert.equal(await evaluate("document.body.classList.contains('dark')"), true, 'New visitors should default to dark.');
   assert.equal(await evaluate("document.querySelector('h1').getAttribute('aria-label')"), 'Bhavik Patel');
   await until("document.querySelector('.cinematic-video')?.currentTime > 0", 'Studio loop did not play');
@@ -128,9 +148,15 @@ try {
   assert.ok(report.media.muted && report.media.loop);
   report.timing = await evaluate("(() => {const n=performance.getEntriesByType('navigation')[0]; return {domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),firstContentfulPaintMs:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0)};})()");
   if (await evaluate("document.querySelector('#home').dataset.scene === 'ready'")) {
+    await until('window.qaOpeningFrames', 'Title frame sampler did not complete');
+    report.timing.openingFrames = await evaluate('window.qaOpeningFrames');
     report.timing.heroFrames = await evaluate("new Promise(resolve => {const intervals=[]; let last; function sample(t){if(last) intervals.push(t-last);last=t;if(intervals.length < 36) requestAnimationFrame(sample);else {intervals.sort((a,b)=>a-b);resolve({sampleCount:intervals.length,medianMs:Math.round(intervals[17]),p95Ms:Math.round(intervals[34])})}} requestAnimationFrame(sample)})");
   }
   await screenshot('desktop-dark');
+  await evaluate("document.querySelector('.site-theme-toggle').click()");
+  await delay(300);
+  await screenshot('desktop-hero-light');
+  await evaluate("document.querySelector('.site-theme-toggle').click()");
   await checkOverflow('Desktop dark');
   report.checks.push('Default dark theme and semantic name');
   await visitSection('#about');
@@ -145,6 +171,12 @@ try {
     await evaluate("(() => {const rail=document.querySelector('.work-scroll-rail');window.scrollTo({top:scrollY+rail.getBoundingClientRect().top+3,behavior:'instant'});return true;})()");
     await delay(600);
     await screenshot('desktop-projects');
+    const pointerPoint = await evaluate("(() => {const r=document.querySelector('.work-scene-visual').getBoundingClientRect();return {x:r.left+r.width*.79,y:r.top+r.height*.48}})()");
+    await send('Input.dispatchMouseEvent', {type:'mouseMoved', ...pointerPoint});
+    await until("parseFloat(document.querySelector('.work-stage').style.getPropertyValue('--pointer-x'))>.4", 'Mouse did not move the studio lighting');
+    await send('Input.dispatchMouseEvent', {type:'mouseMoved', x:3, y:90});
+    await until("document.querySelector('.work-stage').style.getPropertyValue('--pointer-x')==='0'", 'Studio tilt failed to settle after mouse exit');
+    report.checks.push('Mouse movement steers the device and its reflection and resets on exit');
     for (const theme of ['light', 'dark']) {
       await evaluate("document.querySelector('.site-menu-toggle[aria-expanded=false]')?.click()");
       await until("document.querySelector('.site-theme-toggle')", 'Theme control unavailable');
@@ -163,6 +195,7 @@ try {
     const visibleDevices = "[...document.querySelectorAll('.work-device-plane')].filter(el=>getComputedStyle(el).visibility==='visible')";
     assert.equal(await evaluate(visibleDevices + '.length'), 1);
     await scrub(.45);
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.work-scene-copy')).opacity"), '1', 'Project body text and links faded at the handoff');
     const poses = await evaluate(visibleDevices + '.map(el=>el.style.transform)');
     assert.equal(poses.length, 2);
     await screenshot('desktop-transition');
@@ -244,6 +277,8 @@ try {
   await delay(350);
   await screenshot('mobile-light');
   await checkOverflow('Mobile light');
+  await visitSection('#services');
+  await screenshot('mobile-services-light');
   report.checks.push('Mobile menu and light-theme switching');
   await visitSection('#projects .work-editorial-row');
   await screenshot('mobile-project');
@@ -273,7 +308,7 @@ try {
   const pdfOkay = await evaluate("(async()=>{const a=document.querySelector('a[download]');const r=await fetch(a.href);return r.ok && (await r.text()).startsWith('%PDF-')})()");
   assert.ok(pdfOkay, 'Download should serve the actual PDF');
   const contacts = await evaluate("[...document.querySelectorAll('#contact a')].map(a=>a.href)");
-  for (const href of ['mailto:bmpatel1994@gmail.com','https://linkedin.com/in/bhavik1094','https://github.com/bhavik1094']) assert.ok(contacts.includes(href));
+  for (const href of ['mailto:bmpatel1994@gmail.com','https://www.linkedin.com/in/bhavik-patel-6691a0158/','https://github.com/bhavik1094']) assert.ok(contacts.includes(href));
   report.checks.push('Download serves a PDF and original contact destinations are present');
   await evaluate("document.querySelector('.luxora-collection img').dispatchEvent(new Event('error'))");
   assert.ok(await evaluate("!!document.querySelector('.luxora-home img') && !document.querySelector('.luxora-collection')"));
@@ -289,7 +324,18 @@ try {
     await until("document.querySelectorAll('[role=option]').length === 7", 'Language choices unavailable');
     await evaluate(`document.querySelectorAll('[role=option]')[${index}].click()`);
     await until(`document.documentElement.lang === '${code}'`, 'Language did not change to ' + code);
+    const route = code === 'en' ? '' : code + '/';
+    assert.equal(await evaluate('location.pathname'), new URL(route, baseUrl).pathname);
+    assert.ok(await evaluate(`document.querySelector('link[rel="canonical"]').href === document.querySelector('link[hreflang="${code}"]').href
+      && document.title === document.querySelector('meta[property="og:title"]').content
+      && JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].some(node => node.inLanguage === '${code}')`));
     await checkOverflow('Mobile ' + code);
+    const outside = await evaluate(`[...document.querySelectorAll('#services :is(h2,button,p),#process :is(h2,h3,p),.hero-primary-actions a')].filter(e=>{
+      if (!e.getClientRects().length) return false;
+      const range=new Range();range.selectNodeContents(e);
+      return [...range.getClientRects()].some(r=>r.width>0 && (r.left < -1 || r.right>innerWidth+1));
+    }).map(e=>e.textContent.trim())`);
+    assert.deepEqual(outside, [], 'Translated client-facing copy exceeded the viewport in ' + code);
   }
   if (await evaluate("document.querySelector('.site-menu-toggle').getAttribute('aria-expanded') === 'true'")) await evaluate("document.querySelector('.site-menu-toggle').click()");
   await viewport(844, 390, true);
@@ -306,7 +352,7 @@ try {
   console.error(JSON.stringify(report, null, 2));
   process.exitCode = 1;
 } finally {
-  writeFileSync(join(output, linkAudit ? 'external-links.json' : 'browser-report.json'), JSON.stringify(report, null, 2));
+  writeFileSync(join(output, film ? 'recording.json' : linkAudit ? 'external-links.json' : 'browser-report.json'), JSON.stringify(report, null, 2));
   for (const pending of requests.values()) { clearTimeout(pending.timeout); pending.reject(new Error('QA session closed')); }
   socket?.close();
   if (browser.exitCode === null && browser.signalCode === null) {

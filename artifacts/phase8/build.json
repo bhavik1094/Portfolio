@@ -1,0 +1,9 @@
+{
+  "command": "npm run build",
+  "base": "/Portfolio/",
+  "status": "passed",
+  "auditedAssetsMatched": 60,
+  "deferredChunkWarnings": [
+    "assets/HeroScene-smwq24Du.js"
+  ]
+}

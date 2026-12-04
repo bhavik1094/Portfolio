@@ -1,0 +1,46 @@
+{
+  "slowMobile": {
+    "overflow": 0,
+    "portrait": "bhavik-patel-256.webp",
+    "fcpMs": 1188,
+    "touchProjects": true,
+    "noOpeningProjectOrWebGLRequests": true
+  },
+  "directGujaratiContact": {
+    "label": "તમારું નામ",
+    "offscreenWebGLRequests": 0
+  },
+  "saveData": {
+    "poster": true,
+    "decorativeMediaRequests": 0
+  },
+  "2g": {
+    "poster": true,
+    "decorativeMediaRequests": 0
+  },
+  "failedMedia": {
+    "rejected": [
+      "bhavik-patel-480.webp",
+      "bhavik-patel-96.webp",
+      "bhavik-patel-800.webp",
+      "hero-loop.webm"
+    ],
+    "poster": true,
+    "jpegPortrait": true
+  },
+  "restrictedPlayback": {
+    "poster": true
+  },
+  "inactiveTab": {
+    "hiddenPaused": true,
+    "hiddenDraws": 0,
+    "returnedPlaying": true
+  },
+  "balancedAndDisposal": {
+    "backingPixels": 225700,
+    "releasedContexts": [
+      true,
+      true
+    ]
+  }
+}

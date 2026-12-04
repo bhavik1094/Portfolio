@@ -1,15 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaCode, FaDatabase, FaGraduationCap, FaLayerGroup, FaServer } from 'react-icons/fa';
-import { HiSparkles } from 'react-icons/hi';
+import { FaGraduationCap } from 'react-icons/fa';
 import { Reveal, SectionHeading } from './Editorial';
 import '../assets/Education.css';
-
-const icons = {
-  'Distributed Systems': FaServer, 'C# / .NET': FaCode, 'Database Architecture': FaDatabase,
-  'Web Security': HiSparkles, 'Data Structures': FaLayerGroup, 'C++ & Java': FaCode,
-  'SQL Database Design': FaDatabase, 'Web Development': FaCode,
-};
 
 const Education = () => {
   const { t } = useTranslation();
@@ -27,12 +20,6 @@ const Education = () => {
           <div className="academic-content">
             <h3>{item.degree}</h3>
             <p className="academic-institution">{item.institution}</p>
-            <p className="academic-description">{item.description}</p>
-            {item.tech?.length > 0 && <ul className="academic-technologies">{item.tech.map((tech) => {
-              const Icon = icons[tech] || HiSparkles;
-              return <li key={tech}><Icon aria-hidden="true" />{tech}</li>;
-            })}</ul>}
-            {item.points?.length > 0 && <ul className="academic-details">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
           </div>
         </Reveal>)}
       </div>

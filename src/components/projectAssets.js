@@ -1,3 +1,6 @@
+import dimensions from '../assets/project-previews/dimensions.json';
+
+const previews = import.meta.glob('../assets/project-previews/*.webp', { eager: true, query: '?url', import: 'default' });
 const formats = ['avif', 'webp', 'png', 'jpg', 'jpeg', 'svg'];
 const discoveredPaths = Object.keys(import.meta.glob('/public/images/projects/*.{avif,webp,png,jpg,jpeg,svg}', { eager: true }));
 // Each project's filename stems also define its case-study reading order.
@@ -22,9 +25,16 @@ export const resolveProjectAssets = (projectId, paths = discoveredPaths, baseUrl
     const stem = filename.slice(0, -(extension.length + 1));
     if (!formats.includes(extension) || (stem !== projectId && !stem.startsWith(`${projectId}-`))) return [];
     const suffix = stem.slice(projectId.length).replace(/^-/, '');
+    const src = `${baseUrl.replace(/\/?$/, '/')}images/projects/${filename}`;
+    const size = dimensions[filename];
+    const sources = size?.widths.map(width => {
+      const preview = previews[`../assets/project-previews/${stem}-${width}.webp`];
+      return `${preview} ${width}w`;
+    });
     return [{
       filename, stem, extension, suffix,
-      src: `${baseUrl.replace(/\/?$/, '/')}images/projects/${filename}`,
+      src, width: size?.width, height: size?.height,
+      srcSet: sources?.length ? [...sources, `${src} ${size.width}w`].join(', ') : undefined,
       mobile: /(?:^|-)(?:mobile|phone)(?:-|$)/.test(suffix),
       decorative: extension === 'svg',
       view: extension !== 'svg' ? views?.get(suffix) : undefined,

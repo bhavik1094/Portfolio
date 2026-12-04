@@ -1,3 +1,5 @@
 .magnetic { display: inline-flex; position: relative; max-width: 100%; vertical-align: middle; }
-@media (hover: hover) and (pointer: fine) { .magnetic { will-change: transform; } }
+@media (prefers-reduced-motion: no-preference) {
+  .magnetic > :is(a,button):active { translate: 0 1px; }
+}
 @media (prefers-reduced-motion: reduce) { .magnetic { transform: none !important; will-change: auto; } }

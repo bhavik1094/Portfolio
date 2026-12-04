@@ -15,7 +15,7 @@ beforeEach(() => {
   document.body.classList.remove('dark');
   window.history.replaceState({}, '', '/Portfolio/');
   vi.stubGlobal('fetch', vi.fn((url) => url.includes('formsubmit.co')
-    ? Promise.resolve({ ok: true }) : new Promise(() => {})));
+    ? Promise.resolve({ ok: true, json: async () => ({ success: true }) }) : new Promise(() => {})));
 });
 
 afterEach(async () => {
@@ -38,13 +38,22 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(document.documentElement.style.colorScheme).toBe(theme);
   expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Bhavik Patel');
   expect(screen.getByRole('heading', { level: 2, name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}` })).toBeVisible();
-  for (const section of ['about', 'projects', 'experience', 'skills', 'education', 'achievements', 'contact']) {
-    expect(screen.getByRole('heading', { level: 2, name: i18n.t(`${section}.title`) })).toBeVisible();
+  for (const section of ['about', 'projects', 'services', 'process', 'experience', 'skills', 'education', 'achievements', 'contact']) {
+    const region = within(document.getElementById(section));
+    expect(region.getByRole('heading', { level: 2, name: i18n.t(`${section}.title`) })).toBeVisible();
   }
+  const services = within(document.getElementById('services'));
+  const service = i18n.t('services.items', { returnObjects: true })[2];
+  const serviceButton = services.getByRole('button', { name: service.title });
+  serviceButton.focus();
+  await userEvent.keyboard('{Enter}');
+  expect(serviceButton).toHaveAttribute('aria-expanded', 'true');
+  expect(services.getByText(service.body)).toBeVisible();
+  expect(document.querySelectorAll('#process li')).toHaveLength(5);
 
-  const menuToggle = screen.getByRole('button', { name: i18n.t('nav.toggleNavigation') });
-  await userEvent.click(menuToggle);
   const navigation = screen.getByRole('navigation', { name: i18n.t('nav.mainLabel') });
+  const menuToggle = within(navigation).getByRole('button', { name: i18n.t('nav.toggleNavigation') });
+  await userEvent.click(menuToggle);
   const themeToggle = within(navigation).getByRole('button', { name: i18n.t('nav.toggleTheme') });
   expect(themeToggle).toHaveAttribute('aria-pressed', String(theme === 'dark'));
   expect(within(navigation).getByRole('link', { name: i18n.t('nav.projects') })).toHaveAttribute('href', '#projects');
@@ -52,7 +61,7 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
   await waitFor(() => expect(document.getElementById('site-navigation-panel')).not.toBeInTheDocument());
 
-  const preview = screen.getByRole('button', { name: i18n.t('hero.previewResume') });
+  const preview = within(document.getElementById('home')).getByRole('button', { name: i18n.t('hero.previewResume') });
   await userEvent.click(preview);
   const resume = screen.getByRole('dialog', { name: i18n.t('resume.title') });
   expect(within(resume).getByTitle(i18n.t('resume.iframeTitle'))).toHaveAttribute('src', resumePath);
@@ -62,7 +71,8 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(preview).toHaveFocus();
 
   const project = i18n.t('projects.items', { returnObjects: true })[0];
-  const projectTrigger = screen.getByRole('button', { name: `${i18n.t('projects.viewDetails')}: ${project.title}` });
+  const projects = within(document.getElementById('projects'));
+  const projectTrigger = projects.getByRole('button', { name: `${i18n.t('projects.viewDetails')}: ${project.title}` });
   await userEvent.click(projectTrigger);
   const details = screen.getByRole('dialog', { name: project.title });
   expect(within(details).getByText(project.description)).toBeVisible();
@@ -70,11 +80,10 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(projectTrigger).toHaveFocus();
 
-  const websitesFilter = screen.getByRole('button', { name: i18n.t('projects.filterWebsites') });
+  const websitesFilter = projects.getByRole('button', { name: i18n.t('projects.filterWebsites') });
   await userEvent.click(websitesFilter);
   expect(websitesFilter).toHaveAttribute('aria-pressed', 'true');
-  const projects = document.getElementById('projects');
-  await waitFor(() => expect(within(projects).getAllByRole('heading', { level: 3 })).toHaveLength(3));
+  await waitFor(() => expect(projects.getAllByRole('heading', { level: 3 })).toHaveLength(3));
 
   for (const key of ['namePlaceholder', 'emailPlaceholder', 'messagePlaceholder']) {
     expect(screen.getByRole('textbox', { name: i18n.t(`contact.${key}`) })).toBeRequired();

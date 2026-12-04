@@ -1,0 +1,546 @@
+{
+  "pages": [
+    {
+      "path": "",
+      "lang": "en",
+      "title": "Bhavik Patel | Senior Software Engineer · React & ASP.NET Core",
+      "description": "React and ASP.NET Core developer in Anand, India. Explore SaaS billing dashboards, e-commerce storefronts and partner APIs, or discuss a remote project.",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "projects/invoiceflow-ui/",
+      "lang": "en",
+      "title": "InvoiceFlow UI · Frontend demo · sample data | Bhavik Patel",
+      "description": "For a billing team, invoices only tell part of the story. InvoiceFlow connects customers, quotes, receipts, and outstanding balances in one demo workspace.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "projects/luxora-ecommerce/",
+      "lang": "en",
+      "title": "Luxora E-commerce · Storefront demo · simulated checkout | Bhavik Patel",
+      "description": "Follow a shopper from a filtered collection to a dress, a shopping bag, and guest checkout. The demo shows the purchase journey without processing a payment.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "projects/invoxa/",
+      "lang": "en",
+      "title": "Invoxa · Billing dashboard demo | Bhavik Patel",
+      "description": "A billing operator can move from a client record to an invoice PDF and review financial summaries in the same React dashboard.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "projects/aurelia-admin/",
+      "lang": "en",
+      "title": "Aurelia Admin · Reusable admin template | Bhavik Patel",
+      "description": "For teams building an internal tool, Aurelia brings charts, filterable data tables, and theme controls together in a reusable React interface.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "projects/adhyashakti-solar/",
+      "lang": "en",
+      "title": "Adhyashakti Solar · Business website | Bhavik Patel",
+      "description": "People comparing solar services can review the offering and reach the enquiry form directly from their phone.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "projects/shree-krishna-nasta-house/",
+      "lang": "en",
+      "title": "Shree Krishna Nasta House · Business website · WhatsApp ordering | Bhavik Patel",
+      "description": "Paris customers can build a Gujarati food order from a categorized menu, then send their selection to the shop through WhatsApp.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/",
+      "lang": "hi",
+      "title": "Bhavik Patel | सीनियर सॉफ़्टवेयर इंजीनियर · React & ASP.NET Core",
+      "description": "आणंद, भारत के React और ASP.NET Core डेवलपर। बिलिंग डैशबोर्ड, ई-कॉमर्स स्टोर और पार्टनर API देखें या रिमोट प्रोजेक्ट पर चर्चा करें।",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "hi/projects/invoiceflow-ui/",
+      "lang": "hi",
+      "title": "InvoiceFlow UI · फ़्रंटएंड डेमो · नमूना डेटा | Bhavik Patel",
+      "description": "बिलिंग टीम को इनवॉइस के साथ बकाया भी देखना होता है। InvoiceFlow एक डेमो में ग्राहक, कोटेशन, भुगतान और शेष राशि जोड़ता है।",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/projects/luxora-ecommerce/",
+      "lang": "hi",
+      "title": "Luxora E-commerce · स्टोर डेमो · सिम्युलेटेड चेकआउट | Bhavik Patel",
+      "description": "फ़िल्टर किए गए कलेक्शन से ड्रेस, बैग और अतिथि चेकआउट तक का सफ़र देखें। डेमो में वास्तविक भुगतान नहीं लिया जाता।",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/projects/invoxa/",
+      "lang": "hi",
+      "title": "Invoxa · बिलिंग डैशबोर्ड डेमो | Bhavik Patel",
+      "description": "एक React डैशबोर्ड में ग्राहक के रिकॉर्ड से PDF इनवॉइस बनाएँ और वित्तीय सारांश देखें।",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/projects/aurelia-admin/",
+      "lang": "hi",
+      "title": "Aurelia Admin · दोबारा उपयोग योग्य एडमिन टेम्पलेट | Bhavik Patel",
+      "description": "आंतरिक टूल बनाने वाली टीमों के लिए Aurelia चार्ट, फ़िल्टर योग्य तालिकाएँ और थीम नियंत्रण एक React इंटरफ़ेस में देता है।",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/projects/adhyashakti-solar/",
+      "lang": "hi",
+      "title": "Adhyashakti Solar · व्यावसायिक वेबसाइट | Bhavik Patel",
+      "description": "सौर ऊर्जा सेवाओं की तुलना करने वाले लोग अपने फ़ोन से विकल्प देखकर सीधे पूछताछ फ़ॉर्म तक पहुँच सकते हैं।",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "hi/projects/shree-krishna-nasta-house/",
+      "lang": "hi",
+      "title": "Shree Krishna Nasta House · व्यावसायिक वेबसाइट · WhatsApp ऑर्डर | Bhavik Patel",
+      "description": "पेरिस में ग्राहक श्रेणियों में बँटे मेन्यू से गुजराती व्यंजन चुनकर अपना ऑर्डर WhatsApp पर दुकान को भेजते हैं।",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/",
+      "lang": "gu",
+      "title": "Bhavik Patel | સિનિયર સોફ્ટવેર એન્જિનિયર · React & ASP.NET Core",
+      "description": "આણંદ, ભારતના React અને ASP.NET Core ડેવલપર. બિલિંગ ડેશબોર્ડ, ઈ-કોમર્સ સ્ટોર અને પાર્ટનર API જુઓ અથવા રિમોટ પ્રોજેક્ટ વિશે વાત કરો.",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "gu/projects/invoiceflow-ui/",
+      "lang": "gu",
+      "title": "InvoiceFlow UI · ફ્રન્ટએન્ડ ડેમો · નમૂનારૂપ ડેટા | Bhavik Patel",
+      "description": "બિલિંગ ટીમને ઇન્વૉઇસ સાથે બાકી રકમ પણ જોવી પડે છે. InvoiceFlow ગ્રાહકો, ભાવપત્રકો, ચુકવણી અને સિલક એક ડેમોમાં જોડે છે.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/projects/luxora-ecommerce/",
+      "lang": "gu",
+      "title": "Luxora E-commerce · સ્ટોર ડેમો · અનુકરિત ચેકઆઉટ | Bhavik Patel",
+      "description": "કલેક્શનમાં શોધથી ડ્રેસ, બૅગ અને મહેમાન ચેકઆઉટ સુધીનો ક્રમ જુઓ. ડેમોમાં વાસ્તવિક ચુકવણી લેવાતી નથી.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/projects/invoxa/",
+      "lang": "gu",
+      "title": "Invoxa · બિલિંગ ડૅશબોર્ડ ડેમો | Bhavik Patel",
+      "description": "એક જ React ડૅશબોર્ડમાં ગ્રાહકના રેકૉર્ડ પરથી PDF ઇન્વૉઇસ બનાવો અને નાણાકીય સારાંશ જુઓ.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/projects/aurelia-admin/",
+      "lang": "gu",
+      "title": "Aurelia Admin · ફરી વાપરી શકાય તેવું ઍડમિન ટેમ્પલેટ | Bhavik Patel",
+      "description": "આંતરિક સાધનો બનાવતી ટીમ માટે Aurelia ચાર્ટ, ફિલ્ટરવાળાં કોષ્ટકો અને થીમની પસંદગી એક React ઇન્ટરફેસમાં આપે છે.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/projects/adhyashakti-solar/",
+      "lang": "gu",
+      "title": "Adhyashakti Solar · વ્યવસાયની વેબસાઇટ | Bhavik Patel",
+      "description": "સૌર ઊર્જાની સેવાઓ સરખાવતા લોકો ફોન પરથી વિગતો જોઈને સીધા પૂછપરછ ફૉર્મ પર જઈ શકે છે.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "gu/projects/shree-krishna-nasta-house/",
+      "lang": "gu",
+      "title": "Shree Krishna Nasta House · વ્યવસાયની વેબસાઇટ · WhatsApp ઑર્ડર | Bhavik Patel",
+      "description": "પૅરિસમાં ગ્રાહકો વર્ગીકૃત મેનુમાંથી ગુજરાતી વાનગીઓ પસંદ કરીને દુકાનને WhatsApp પર ઑર્ડર મોકલે છે.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/",
+      "lang": "de",
+      "title": "Bhavik Patel | Senior Softwareentwickler · React & ASP.NET Core",
+      "description": "React- und ASP.NET-Core-Entwickler aus Anand, Indien. Entdecken Sie SaaS-Abrechnung, Onlineshops und Partner-APIs oder besprechen Sie ein Remote-Projekt.",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "de/projects/invoiceflow-ui/",
+      "lang": "de",
+      "title": "InvoiceFlow UI · Frontend-Demo · Beispieldaten | Bhavik Patel",
+      "description": "Ein Abrechnungsteam braucht mehr als Rechnungen. InvoiceFlow verbindet Kunden, Angebote, Zahlungen und offene Beträge in einer Demo.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/projects/luxora-ecommerce/",
+      "lang": "de",
+      "title": "Luxora E-commerce · Shop-Demo · simulierter Kauf | Bhavik Patel",
+      "description": "Von der gefilterten Kollektion über ein Kleid und den Warenkorb zur Gastbestellung. Die Demo zeigt den Kaufablauf ohne Zahlungsabwicklung.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/projects/invoxa/",
+      "lang": "de",
+      "title": "Invoxa · Abrechnungsdemo | Bhavik Patel",
+      "description": "Von der Kundenakte zur PDF-Rechnung und zur Finanzübersicht in einem React-Dashboard.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/projects/aurelia-admin/",
+      "lang": "de",
+      "title": "Aurelia Admin · Admin-Vorlage | Bhavik Patel",
+      "description": "Aurelia kombiniert Diagramme, filterbare Tabellen und Designoptionen als Grundlage für interne React-Anwendungen.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/projects/adhyashakti-solar/",
+      "lang": "de",
+      "title": "Adhyashakti Solar · Unternehmenswebsite | Bhavik Patel",
+      "description": "Interessierte können Solarleistungen auf dem Smartphone vergleichen und direkt zum Anfrageformular wechseln.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "de/projects/shree-krishna-nasta-house/",
+      "lang": "de",
+      "title": "Shree Krishna Nasta House · Unternehmenswebsite · WhatsApp-Bestellung | Bhavik Patel",
+      "description": "Kunden in Paris stellen über eine gegliederte Speisekarte eine Gujarati-Bestellung zusammen und senden sie per WhatsApp an den Laden.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/",
+      "lang": "fr",
+      "title": "Bhavik Patel | Ingénieur logiciel senior · React & ASP.NET Core",
+      "description": "Développeur React et ASP.NET Core à Anand, en Inde. Découvrez mes tableaux de bord de facturation, boutiques en ligne et API partenaires pour vos projets à distance.",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "fr/projects/invoiceflow-ui/",
+      "lang": "fr",
+      "title": "InvoiceFlow UI · Démo frontend · données fictives | Bhavik Patel",
+      "description": "Une équipe de facturation suit aussi les devis et les impayés. InvoiceFlow réunit clients, devis, encaissements et soldes dans une même démo.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/projects/luxora-ecommerce/",
+      "lang": "fr",
+      "title": "Luxora E-commerce · Démo de boutique · paiement simulé | Bhavik Patel",
+      "description": "De la collection filtrée à la commande sans compte, en passant par la robe et le panier. La démo présente le parcours sans encaisser de paiement.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/projects/invoxa/",
+      "lang": "fr",
+      "title": "Invoxa · Démo de facturation | Bhavik Patel",
+      "description": "Passer d’une fiche client à une facture PDF et consulter les synthèses financières dans le même tableau de bord React.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/projects/aurelia-admin/",
+      "lang": "fr",
+      "title": "Aurelia Admin · Modèle d’administration | Bhavik Patel",
+      "description": "Aurelia rassemble graphiques, tableaux filtrables et thèmes pour les équipes qui développent des outils internes avec React.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/projects/adhyashakti-solar/",
+      "lang": "fr",
+      "title": "Adhyashakti Solar · Site professionnel | Bhavik Patel",
+      "description": "Les visiteurs comparent les services solaires et accèdent au formulaire de demande depuis leur téléphone.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "fr/projects/shree-krishna-nasta-house/",
+      "lang": "fr",
+      "title": "Shree Krishna Nasta House · Site professionnel · commande WhatsApp | Bhavik Patel",
+      "description": "À Paris, les clients composent une commande de cuisine gujaratie à partir du menu puis l’envoient à la boutique par WhatsApp.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/",
+      "lang": "es",
+      "title": "Bhavik Patel | Ingeniero de software sénior · React & ASP.NET Core",
+      "description": "Desarrollador de React y ASP.NET Core en Anand, India. Explora paneles de facturación, tiendas en línea y API para socios o hablemos de un proyecto remoto.",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "es/projects/invoiceflow-ui/",
+      "lang": "es",
+      "title": "InvoiceFlow UI · Demo de interfaz · datos ficticios | Bhavik Patel",
+      "description": "Un equipo de facturación también necesita ver cobros y saldos. InvoiceFlow reúne clientes, presupuestos, pagos y deudas en una demo.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/projects/luxora-ecommerce/",
+      "lang": "es",
+      "title": "Luxora E-commerce · Demo de tienda · pago simulado | Bhavik Patel",
+      "description": "De una colección filtrada a un vestido, al carrito y a la compra como invitado. La demo muestra el recorrido sin procesar pagos.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/projects/invoxa/",
+      "lang": "es",
+      "title": "Invoxa · Demo de facturación | Bhavik Patel",
+      "description": "Desde el registro de un cliente se puede generar una factura PDF y consultar los resúmenes financieros en un único panel React.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/projects/aurelia-admin/",
+      "lang": "es",
+      "title": "Aurelia Admin · Plantilla de administración | Bhavik Patel",
+      "description": "Aurelia combina gráficos, tablas filtrables y temas para los equipos que desarrollan herramientas internas con React.",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/projects/adhyashakti-solar/",
+      "lang": "es",
+      "title": "Adhyashakti Solar · Web de empresa | Bhavik Patel",
+      "description": "Quienes comparan servicios de energía solar pueden consultar la oferta y abrir el formulario de contacto desde el móvil.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "es/projects/shree-krishna-nasta-house/",
+      "lang": "es",
+      "title": "Shree Krishna Nasta House · Web de empresa · pedidos por WhatsApp | Bhavik Patel",
+      "description": "En París, los clientes eligen platos de un menú de cocina guyaratí y envían su pedido al establecimiento por WhatsApp.",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/",
+      "lang": "ja",
+      "title": "Bhavik Patel | シニアソフトウェアエンジニア · React & ASP.NET Core",
+      "description": "インドのアナンドを拠点に React と ASP.NET Core で開発しています。請求管理、EC ストア、パートナー API の制作事例やリモート案件の相談窓口をご覧ください。",
+      "types": [
+        "WebSite",
+        "Person",
+        "ProfilePage"
+      ]
+    },
+    {
+      "path": "ja/projects/invoiceflow-ui/",
+      "lang": "ja",
+      "title": "InvoiceFlow UI · フロントエンドデモ · サンプルデータ | Bhavik Patel",
+      "description": "請求担当者には入金や未収金の把握も必要です。InvoiceFlow は顧客、見積、入金、残高を一つのデモでつなぎます。",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/projects/luxora-ecommerce/",
+      "lang": "ja",
+      "title": "Luxora E-commerce · ストアデモ · 模擬購入 | Bhavik Patel",
+      "description": "コレクションの絞り込みからドレスの選択、バッグ、ゲスト購入までを体験できます。実際の決済は行いません。",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/projects/invoxa/",
+      "lang": "ja",
+      "title": "Invoxa · 請求ダッシュボードのデモ | Bhavik Patel",
+      "description": "顧客情報から PDF 請求書を作成し、財務の概要まで同じ React ダッシュボードで確認できます。",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/projects/aurelia-admin/",
+      "lang": "ja",
+      "title": "Aurelia Admin · 管理画面テンプレート | Bhavik Patel",
+      "description": "社内ツールを開発するチームに向け、Aurelia はグラフ、絞り込み可能な表、テーマ設定を再利用可能な画面にまとめています。",
+      "types": [
+        "WebPage",
+        "WebApplication",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/projects/adhyashakti-solar/",
+      "lang": "ja",
+      "title": "Adhyashakti Solar · 事業者向けサイト | Bhavik Patel",
+      "description": "太陽光サービスを比較する人が、スマートフォンで内容を確認し、そのまま問い合わせフォームへ進めます。",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "path": "ja/projects/shree-krishna-nasta-house/",
+      "lang": "ja",
+      "title": "Shree Krishna Nasta House · 事業者向けサイト · WhatsApp 注文 | Bhavik Patel",
+      "description": "パリの利用者が分類されたメニューからグジャラート料理を選び、WhatsApp で店舗に注文内容を送れます。",
+      "types": [
+        "WebPage",
+        "CreativeWork",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "internalTargets": 113,
+  "assets": 23,
+  "unknownStatus": 404
+}

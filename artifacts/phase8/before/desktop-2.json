@@ -1,0 +1,421 @@
+{
+  "form": "desktop",
+  "round": 2,
+  "score": 92,
+  "metrics": {
+    "first-contentful-paint": 499.92900000000003,
+    "largest-contentful-paint": 1264.3294999999998,
+    "cumulative-layout-shift": 0.0002380762411347518,
+    "total-blocking-time": 166.5000000000001,
+    "mainthread-work-breakdown": 1278.6419999999769,
+    "bootup-time": 806.5679999999803,
+    "speed-index": 1202.8761642647721
+  },
+  "lighthouse": "13.7.0",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "throttling": {
+    "rttMs": 40,
+    "throughputKbps": 10240,
+    "requestLatencyMs": 0,
+    "downloadThroughputKbps": 0,
+    "uploadThroughputKbps": 0,
+    "cpuSlowdownMultiplier": 1
+  },
+  "screen": {
+    "mobile": false,
+    "width": 1350,
+    "height": 940,
+    "deviceScaleFactor": 1,
+    "disabled": false
+  },
+  "method": "simulate",
+  "breakdown": [
+    {
+      "group": "scriptEvaluation",
+      "groupLabel": "Script Evaluation",
+      "duration": 805.9179999999761
+    },
+    {
+      "group": "styleLayout",
+      "groupLabel": "Style & Layout",
+      "duration": 232.15700000000007
+    },
+    {
+      "group": "other",
+      "groupLabel": "Other",
+      "duration": 205.96199999999982
+    },
+    {
+      "group": "paintCompositeRender",
+      "groupLabel": "Rendering",
+      "duration": 23.37800000000073
+    },
+    {
+      "group": "garbageCollection",
+      "groupLabel": "Garbage Collection",
+      "duration": 6.585999999999992
+    },
+    {
+      "group": "parseHTML",
+      "groupLabel": "Parse HTML & CSS",
+      "duration": 2.8
+    },
+    {
+      "group": "scriptParseCompile",
+      "groupLabel": "Script Parsing & Compilation",
+      "duration": 1.8409999999999997
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/",
+      "resourceType": "Document",
+      "networkRequestTime": 0.9429999887943268,
+      "networkEndTime": 5.765999972820282,
+      "transferSize": 1640,
+      "resourceSize": 3982,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      "resourceType": "Stylesheet",
+      "networkRequestTime": 39.14099997282028,
+      "networkEndTime": 209.34799998998642,
+      "transferSize": 1472,
+      "resourceSize": 20923,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-F_Y58Bhj.js",
+      "resourceType": "Script",
+      "networkRequestTime": 42.28099998831749,
+      "networkEndTime": 71.97599998116493,
+      "transferSize": 124928,
+      "resourceSize": 413402,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/i18n-DLwXlPSf.js",
+      "resourceType": "Script",
+      "networkRequestTime": 43.430999994277954,
+      "networkEndTime": 61.314999997615814,
+      "transferSize": 51522,
+      "resourceSize": 150161,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/vendor-DJD9LQrw.js",
+      "resourceType": "Script",
+      "networkRequestTime": 43.54099997878075,
+      "networkEndTime": 61.71899998188019,
+      "transferSize": 46524,
+      "resourceSize": 139161,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/index-B6UELNvu.css",
+      "resourceType": "Stylesheet",
+      "networkRequestTime": 43.60999998450279,
+      "networkEndTime": 59.25199997425079,
+      "transferSize": 19021,
+      "resourceSize": 89296,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/manifest.json",
+      "resourceType": "Manifest",
+      "networkRequestTime": 47.45799997448921,
+      "networkEndTime": 56.9549999833107,
+      "transferSize": 787,
+      "resourceSize": 517,
+      "statusCode": 200
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+      "resourceType": "Image",
+      "networkRequestTime": 220.4689999818802,
+      "networkEndTime": 220.5319999754429,
+      "transferSize": 0,
+      "resourceSize": 252,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 233.0769999921322,
+      "networkEndTime": 290.3280000090599,
+      "transferSize": 48983,
+      "resourceSize": 48432,
+      "statusCode": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2",
+      "resourceType": "Font",
+      "networkRequestTime": 442.0459999740124,
+      "networkEndTime": 473.7479999959469,
+      "transferSize": 24563,
+      "resourceSize": 24436,
+      "statusCode": 200
+    },
+    {
+      "url": "https://api.github.com/users/bhavik1094/repos?sort=pushed&per_page=6",
+      "resourceType": "Fetch",
+      "networkRequestTime": 412.45899999141693,
+      "networkEndTime": 589.2489999830723,
+      "transferSize": 5081,
+      "resourceSize": 36745,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/assets/HeroScene-roYqcNGm.js",
+      "resourceType": "Script",
+      "networkRequestTime": 416.5179999768734,
+      "networkEndTime": 446.63599997758865,
+      "transferSize": 168303,
+      "resourceSize": 630063,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/bhavik-patel.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 436.7800000011921,
+      "networkEndTime": 444.7029999792576,
+      "transferSize": 55242,
+      "resourceSize": 54974,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-poster.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 437.00899997353554,
+      "networkEndTime": 446.81999999284744,
+      "transferSize": 5762,
+      "resourceSize": 5496,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 437.17800000309944,
+      "networkEndTime": 448.52300000190735,
+      "transferSize": 69732,
+      "resourceSize": 69464,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui-customers.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 463.5139999985695,
+      "networkEndTime": 473.93499997258186,
+      "transferSize": 47104,
+      "resourceSize": 46836,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui-reports.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 463.6769999861717,
+      "networkEndTime": 477.7170000076294,
+      "transferSize": 55906,
+      "resourceSize": 55638,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/invoiceflow-ui-new-invoice.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 464.4189999997616,
+      "networkEndTime": 477.472000002861,
+      "transferSize": 61022,
+      "resourceSize": 60754,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/luxora-ecommerce-checkout.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 464.544999986887,
+      "networkEndTime": 477.9249999821186,
+      "transferSize": 38628,
+      "resourceSize": 38360,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/luxora-ecommerce-collection.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 464.63899996876717,
+      "networkEndTime": 485.22800001502037,
+      "transferSize": 149436,
+      "resourceSize": 149166,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/luxora-ecommerce-cart-drawer.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 464.7109999656677,
+      "networkEndTime": 484.89699998497963,
+      "transferSize": 7654,
+      "resourceSize": 7388,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/luxora-ecommerce.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 474.05399999022484,
+      "networkEndTime": 491.8409999907017,
+      "transferSize": 121070,
+      "resourceSize": 120800,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/images/projects/luxora-ecommerce-product-detail.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 478.125,
+      "networkEndTime": 493.1909999847412,
+      "transferSize": 80342,
+      "resourceSize": 80074,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/covers/invoxa.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 478.2479999959469,
+      "networkEndTime": 494.27199998497963,
+      "transferSize": 87080,
+      "resourceSize": 86812,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/covers/aurelia-admin.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 478.4970000088215,
+      "networkEndTime": 494.6119999885559,
+      "transferSize": 31920,
+      "resourceSize": 31652,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/covers/adhyashakti-solar.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 485.43099996447563,
+      "networkEndTime": 497.5979999899864,
+      "transferSize": 139186,
+      "resourceSize": 138916,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/covers/shree-krishna-nasta-house.webp",
+      "resourceType": "Image",
+      "networkRequestTime": 485.56700000166893,
+      "networkEndTime": 499.6220000088215,
+      "transferSize": 181886,
+      "resourceSize": 181616,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/media/hero-loop.webm",
+      "resourceType": "Media",
+      "networkRequestTime": 612.4299999773502,
+      "networkEndTime": 617.3489999771118,
+      "transferSize": 46439,
+      "resourceSize": 46100,
+      "statusCode": 206
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/favicon.ico",
+      "resourceType": "Other",
+      "networkRequestTime": 623.6099999845028,
+      "networkEndTime": 628.2739999890327,
+      "transferSize": 4138,
+      "resourceSize": 3870,
+      "statusCode": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/Portfolio/logo192.png",
+      "resourceType": "Other",
+      "networkRequestTime": 625.125,
+      "networkEndTime": 629.3269999921322,
+      "transferSize": 5612,
+      "resourceSize": 5347,
+      "statusCode": 200
+    }
+  ],
+  "lcp": {
+    "type": "list",
+    "items": [
+      {
+        "type": "table",
+        "headings": [
+          {
+            "key": "label",
+            "valueType": "text",
+            "label": "Subpart"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 5.974
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 431.316
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 8.408
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 1160.562
+          }
+        ]
+      },
+      {
+        "type": "node",
+        "lhId": "page-0-IMG",
+        "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+        "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+        "boundingRect": {
+          "top": 251,
+          "bottom": 699,
+          "left": 884,
+          "right": 1242,
+          "width": 358,
+          "height": 448
+        },
+        "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4176/Portfolio/media/bhavik-patel.webp\">",
+        "nodeLabel": "Bhavik Patel"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "numRequests": 30,
+      "numScripts": 4,
+      "numStylesheets": 2,
+      "numFonts": 2,
+      "numTasks": 1392,
+      "numTasksOver10ms": 11,
+      "numTasksOver25ms": 5,
+      "numTasksOver50ms": 3,
+      "numTasksOver100ms": 2,
+      "numTasksOver500ms": 1,
+      "rtt": 0.053200000000000004,
+      "throughput": 119845503.91210467,
+      "maxRtt": 26.88000000000001,
+      "maxServerLatency": 64.547,
+      "totalByteWeight": 1680983,
+      "totalTaskTime": 1278.6419999999794,
+      "mainDocumentTransferSize": 1640
+    }
+  ],
+  "warnings": []
+}

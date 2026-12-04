@@ -1,0 +1,28 @@
+{
+  "opening": {
+    "count": 96,
+    "median": 16.699999999999818,
+    "p95": 16.800000000000182,
+    "draws": 4185,
+    "triangles": 1260522
+  },
+  "rest": {
+    "count": 97,
+    "median": 16.699999999999818,
+    "p95": 16.800000000000182,
+    "draws": 0,
+    "triangles": 0
+  },
+  "project": {
+    "count": 81,
+    "median": 16.699999999999818,
+    "p95": 33.30000000000018,
+    "draws": 0,
+    "triangles": 0
+  },
+  "media": {
+    "firstPlayingMs": 2148,
+    "paused": true,
+    "mode": "ready"
+  }
+}

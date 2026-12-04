@@ -20,7 +20,9 @@ test('uses the browser language when saved preferences cannot be read', async ()
     throw new DOMException('Storage is blocked', 'SecurityError');
   });
 
-  language = (await import('./i18n')).default;
+  const module = await import('./i18n');
+  await module.languageReady;
+  language = module.default;
 
   expect(language.language).toBe('fr');
   expect(document.documentElement).toHaveAttribute('lang', 'fr');
@@ -28,7 +30,9 @@ test('uses the browser language when saved preferences cannot be read', async ()
 });
 
 test('switches content and document language when preferences cannot be saved', async () => {
-  language = (await import('./i18n')).default;
+  const module = await import('./i18n');
+  await module.languageReady;
+  language = module.default;
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new DOMException('Storage is blocked', 'SecurityError');
   });

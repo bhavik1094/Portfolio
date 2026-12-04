@@ -8,6 +8,8 @@ These are viewport captures from the local production build in Chrome. The two s
 | About | [1920 × 1080](1920x1080/about.webp) | [1440 × 900](1440x900/about.webp) | [768 × 1024](768x1024/about.webp) | [390 × 844](390x844/about.webp) |
 | Current stack | [1920 × 1080](1920x1080/working-with.webp) | [1440 × 900](1440x900/working-with.webp) | [768 × 1024](768x1024/working-with.webp) | [390 × 844](390x844/working-with.webp) |
 | Projects introduction | [1920 × 1080](1920x1080/projects.webp) | [1440 × 900](1440x900/projects.webp) | [768 × 1024](768x1024/projects.webp) | [390 × 844](390x844/projects.webp) |
+| Services | [1920 × 1080](1920x1080/services.webp) | [1440 × 900](1440x900/services.webp) | [768 × 1024](768x1024/services.webp) | [390 × 844](390x844/services.webp) |
+| Working process | [1920 × 1080](1920x1080/process.webp) | [1440 × 900](1440x900/process.webp) | [768 × 1024](768x1024/process.webp) | [390 × 844](390x844/process.webp) |
 | Experience | [1920 × 1080](1920x1080/experience.webp) | [1440 × 900](1440x900/experience.webp) | [768 × 1024](768x1024/experience.webp) | [390 × 844](390x844/experience.webp) |
 | Skills | [1920 × 1080](1920x1080/skills.webp) | [1440 × 900](1440x900/skills.webp) | [768 × 1024](768x1024/skills.webp) | [390 × 844](390x844/skills.webp) |
 | Engineering approach | [1920 × 1080](1920x1080/engineering-mindset.webp) | [1440 × 900](1440x900/engineering-mindset.webp) | [768 × 1024](768x1024/engineering-mindset.webp) | [390 × 844](390x844/engineering-mindset.webp) |

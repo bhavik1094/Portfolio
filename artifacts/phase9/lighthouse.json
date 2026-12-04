@@ -1,0 +1,138 @@
+[
+  {
+    "path": "",
+    "form": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 100,
+    "lcpMs": 494.16125,
+    "cls": 0,
+    "tbtMs": 74.83549999999997
+  },
+  {
+    "path": "",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 91,
+    "lcpMs": 2977.088125,
+    "cls": 0,
+    "tbtMs": 212.5
+  },
+  {
+    "path": "",
+    "form": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 100,
+    "lcpMs": 461.4178,
+    "cls": 0,
+    "tbtMs": 27
+  },
+  {
+    "path": "",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 98,
+    "lcpMs": 1592.7196,
+    "cls": 0,
+    "tbtMs": 96.5
+  },
+  {
+    "path": "",
+    "form": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 100,
+    "lcpMs": 498.46325,
+    "cls": 0,
+    "tbtMs": 46
+  },
+  {
+    "path": "",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": [],
+    "performance": 99,
+    "lcpMs": 917.4760000000001,
+    "cls": 0,
+    "tbtMs": 116.5
+  },
+  {
+    "path": "projects/invoiceflow-ui/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "projects/luxora-ecommerce/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "projects/invoxa/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "projects/aurelia-admin/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "projects/adhyashakti-solar/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "projects/shree-krishna-nasta-house/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "gu/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  },
+  {
+    "path": "fr/projects/luxora-ecommerce/",
+    "form": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "seo": 100,
+    "failures": []
+  }
+]

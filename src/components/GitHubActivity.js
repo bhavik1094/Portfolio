@@ -3,6 +3,7 @@ import { FaCodeBranch, FaGithub, FaStar } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
 import { Reveal, SectionHeading } from './Editorial';
+import useNearViewport from '../useNearViewport';
 import '../assets/GitHubActivity.css';
 
 const fallbackRepos = [
@@ -15,9 +16,10 @@ const GitHubActivity = () => {
   const [reposList, setReposList] = useState(fallbackRepos);
   const [status, setStatus] = useState('loading');
   const { t } = useTranslation();
-  const cards = t('github.cards', { returnObjects: true });
+  const [sectionRef, near] = useNearViewport();
 
   useEffect(() => {
+    if (!near) return undefined;
     const controller = new AbortController();
     let mounted = true;
     fetch('https://api.github.com/users/bhavik1094/repos?sort=pushed&per_page=6', { signal: controller.signal })
@@ -36,17 +38,14 @@ const GitHubActivity = () => {
       })
       .catch(() => { if (mounted) setStatus('fallback'); });
     return () => { mounted = false; controller.abort(); };
-  }, []);
+  }, [near]);
 
-  return <section className="editorial-section p2-github" id="github-activity" aria-labelledby="github-title">
+  return <section ref={sectionRef} className="editorial-section p2-github" id="github-activity" aria-labelledby="github-title">
     <div className="portfolio-container">
       <SectionHeading kicker={t('github.kicker')} title={t('github.title')} id="github-title" />
       <div className="github-editorial-grid">
         <Reveal className="github-overview">
           <a className="github-profile editorial-text-link" href="https://github.com/bhavik1094" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />@bhavik1094<HiArrowUpRight aria-hidden="true" /></a>
-          <div className="github-practice-list">{cards.map((card) => <div className="github-practice" key={card.title}>
-            <span>{card.title}</span><h3>{card.value}</h3><p>{card.detail}</p>
-          </div>)}</div>
         </Reveal>
         <div className="github-repositories">
           <p className="github-fetch-status" role="status">{status === 'loading' ? t('github.loading') : status === 'fallback' ? t('github.fallback') : t('github.latest')}</p>

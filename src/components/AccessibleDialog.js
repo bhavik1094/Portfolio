@@ -7,7 +7,7 @@ import '../assets/Dialog.css';
 const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
 /** A viewport-level dialog shared by overlays without inheriting page transforms. */
-const AccessibleDialog = ({ isOpen, onClose, titleId, children }) => {
+const AccessibleDialog = ({ isOpen, onClose, titleId, children, returnFocusRef }) => {
   const overlayRef = useRef(null);
   const panelRef = useRef(null);
   const onCloseRef = useRef(onClose);
@@ -68,10 +68,17 @@ const AccessibleDialog = ({ isOpen, onClose, titleId, children }) => {
       siblings.forEach(({ element, inert }) => {
         if (!inert) element.removeAttribute('inert');
       });
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+      const handoff = returnFocusRef?.current;
+      const destination = handoff || previousFocus;
+      if (returnFocusRef) returnFocusRef.current = null;
+      if (destination instanceof HTMLElement && destination.isConnected) {
+        destination.focus({ preventScroll: true });
+        if (handoff) destination.closest('section')?.scrollIntoView({ block: 'start' });
+      }
     };
-  }, [isOpen]);
+  }, [isOpen, returnFocusRef]);
 
+  if (typeof document === 'undefined') return null;
   return createPortal(
     <AnimatePresence>
       {isOpen && (

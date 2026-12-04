@@ -1,4 +1,10 @@
 {
+  "seo": {
+    "projectIndex": "All project pages",
+    "openPage": "Open project page",
+    "role": "Senior Software Engineer",
+    "description": "React and ASP.NET Core developer in Anand, India. Explore SaaS billing dashboards, e-commerce storefronts and partner APIs, or discuss a remote project."
+  },
   "language": {
     "label": "Language",
     "placeholder": "Select language",
@@ -17,7 +23,8 @@
     "contact": "Contact",
     "resume": "Resume",
     "toggleTheme": "Toggle theme",
-    "toggleNavigation": "Toggle navigation"
+    "toggleNavigation": "Toggle navigation",
+    "services": "Services"
   },
   "hero": {
     "displayFirst": "Full-stack",
@@ -27,10 +34,10 @@
     "emailCopied": "Email copied",
     "scrollLabel": "Explore my work",
     "badge": "Available for Remote Full-Stack Opportunities",
-    "headline": "Building scalable SaaS products with React, .NET & AI",
-    "subtext": "I'm Bhavik Patel, a Full-Stack Engineer building secure APIs, modern dashboards, and AI-powered workflow automation.",
+    "headline": "I build React and .NET applications that help teams bill customers, manage partner access, and sell online.",
+    "subtext": "Explore a billing workspace for finance teams and a fashion storefront that takes shoppers from catalogue to checkout.",
     "tech": ["React", "TypeScript", ".NET Core", "SQL Server", "MongoDB", "OpenAI"],
-    "viewProjects": "View Projects",
+    "viewProjects": "View My Work",
     "previewResume": "Preview Resume",
     "downloadResume": "Download Resume",
     "contactMe": "Contact Me",
@@ -40,15 +47,14 @@
     "avatarPills": ["API Architecture", "Dashboards", "Automation"]
   },
   "about": {
-    "title": "About Me",
+    "title": "Behind the interface",
     "badge": "Open to Work",
     "paragraphs": [
-      "I'm a full-stack developer with 5+ years of experience shipping secure SaaS platforms, internal dashboards, and integration-heavy products for healthcare and business teams.",
-      "My work spans React, ASP.NET Core, SQL Server, MongoDB, and modern API architecture, with recent AI automation using OpenAI, LangChain, and Ollama.",
-      "I bring a product-minded engineering style to remote teams: clean interfaces, traceable backend systems, practical automation, and code that is easy to grow."
+      "I develop custom web applications in Anand, Gujarat, and work with remote teams. At Sikka.ai I built dashboards that healthcare partners used to monitor their API usage. The work included access control, reporting, and the underlying APIs.",
+      "That experience shapes how I build today. I start with the decision someone needs to make, then trace it through the interface, the data, and the service that owns it."
     ],
-    "stats": ["5+ Years Experience", "500+ Partners Served", "SaaS + AI Experience"],
-    "hireMe": "Hire Me"
+    "stats": ["5+ years in software engineering", "20+ REST APIs delivered", "500+ healthcare partners supported by the APIs"],
+    "hireMe": "Let's Discuss Your Project"
   },
   "working": {
     "pause": "Pause animation",
@@ -75,7 +81,7 @@
       "reports": "Monthly reports comparing revenue, expenses and net income",
       "mobile": "Mobile dashboard with quick actions, filters and revenue"
     },
-    "viewDetails": "View project",
+    "viewDetails": "Explore case study",
     "artworkLabel": "Project study",
     "kicker": "Featured Work",
     "title": "Projects",
@@ -125,7 +131,9 @@
           "Structured forms validated with React Hook Form + Zod",
           "Recharts analytics and AG Grid data tables",
           "Reusable Tailwind CSS components and Vitest test coverage"
-        ]
+        ],
+        "scope": "Frontend demo · sample data",
+        "story": "For a billing team, invoices only tell part of the story. InvoiceFlow connects customers, quotes, receipts, and outstanding balances in one demo workspace."
       },
       {
         "id": "luxora-ecommerce",
@@ -158,7 +166,9 @@
           "Light & Dark Mode",
           "Reusable Components",
           "Demo Data"
-        ]
+        ],
+        "scope": "Storefront demo · simulated checkout",
+        "story": "Follow a shopper from a filtered collection to a dress, a shopping bag, and guest checkout. The demo shows the purchase journey without processing a payment."
       },
       {
         "id": "invoxa",
@@ -172,7 +182,9 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Invoxa dashboard homepage"
+        "screenshotAlt": "Invoxa dashboard homepage",
+        "scope": "Billing dashboard demo",
+        "story": "A billing operator can move from a client record to an invoice PDF and review financial summaries in the same React dashboard."
       },
       {
         "id": "aurelia-admin",
@@ -198,7 +210,9 @@
         "features": [
           "Advanced data tables",
           "Customizable themes"
-        ]
+        ],
+        "scope": "Reusable admin template",
+        "story": "For teams building an internal tool, Aurelia brings charts, filterable data tables, and theme controls together in a reusable React interface."
       },
       {
         "id": "adhyashakti-solar",
@@ -211,7 +225,9 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Adhyashakti Solar homepage"
+        "screenshotAlt": "Adhyashakti Solar homepage",
+        "scope": "Business website",
+        "story": "People comparing solar services can review the offering and reach the enquiry form directly from their phone."
       },
       {
         "id": "shree-krishna-nasta-house",
@@ -224,7 +240,9 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Shree Krishna Nasta House homepage"
+        "screenshotAlt": "Shree Krishna Nasta House homepage",
+        "scope": "Business website · WhatsApp ordering",
+        "story": "Paris customers can build a Gujarati food order from a categorized menu, then send their selection to the shop through WhatsApp."
       }
     ],
     "filterDashboards": "Dashboards",
@@ -256,13 +274,12 @@
         "company": "Valcz India Pvt Ltd",
         "role": "Software Engineer",
         "type": "Full-Time",
-        "location": "Remote",
+        "location": "On-site · Vadodara",
         "period": "July 2025 – Present",
         "tech": ["ASP.NET Core", "React", "MongoDB", "Docker", "Azure DevOps"],
         "points": [
-          "Developed high-throughput REST APIs handling 50k+ daily transactions using Controller-Service-Repository architecture.",
-          "Engineered responsive React + TypeScript admin dashboards with modular design tokens, boosting user productivity by 35%.",
-          "Implemented robust JWT authentication & MongoDB persistence pipelines integrated with Azure DevOps CI/CD."
+          "Built authenticated partner APIs and MongoDB-backed services for healthcare integrations.",
+          "Developed reusable React and TypeScript interfaces and packaged applications with Docker."
         ]
       },
       {
@@ -270,13 +287,12 @@
         "company": "Sikka.ai",
         "role": "Software Engineer",
         "type": "Full-Time",
-        "location": "Remote / On-Site",
+        "location": "Hybrid · Vadodara",
         "period": "Apr 2021 – Jun 2025",
         "tech": ["React", "ASP.NET Core", "SQL Server", "OpenAI", "LangChain"],
         "points": [
-          "Architected Enterprise API & Finance Portals deployed across 500+ healthcare business partners.",
-          "Engineered secure REST APIs, automated financial reconciliation workflows, and custom analytics reporting.",
-          "Designed autonomous AI automation pipelines utilizing OpenAI, LangChain, and Ollama to accelerate data extraction by 60%."
+          "Built API management and analytics dashboards for healthcare partners.",
+          "Worked on transaction workflows in SQL Server and automated manual steps with OpenAI and LangChain."
         ]
       },
       {
@@ -284,12 +300,16 @@
         "company": "Knovos",
         "role": "Software Engineering Intern",
         "type": "Internship",
-        "location": "On-Site",
-        "period": "Dec 2018 – May 2019",
-        "tech": ["ASP.NET", "C#", "SQL Server", "Web Forms"],
+        "location": "On-site · Gandhinagar",
+        "period": "Dec 2018 – Apr 2019",
+        "tech": [
+          ".NET Framework",
+          "SQL",
+          "Ext JS"
+        ],
         "points": [
-          "Maintained enterprise legal tech web applications using ASP.NET Core, C#, and SQL Server.",
-          "Collaborated with senior software architects to optimize SQL query execution and deliver robust web features."
+          "Developed document processing and redaction modules for legal software.",
+          "Worked with .NET Framework, SQL, and Ext JS in an agile team."
         ]
       }
     ]
@@ -298,11 +318,16 @@
     "kicker": "Technical Toolkit",
     "title": "Skills",
     "groups": [
-      { "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"] },
-      { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"] },
-      { "title": "Database", "items": ["SQL Server", "MongoDB", "MySQL"] },
-      { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"] },
-      { "title": "AI & Automation", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"] }
+      { "title": "Frontend", "items": ["React", "TypeScript", "JavaScript", "Tailwind", "HTML", "CSS"],
+        "practice": "Reusable screens keep forms and tables consistent across a product." },
+      { "title": "Backend", "items": ["ASP.NET Core", "C#", "REST APIs", "Entity Framework", "JWT"],
+        "practice": "Access rules and validation belong at the API boundary." },
+      { "title": "Database", "items": ["SQL Server", "MongoDB", "MySQL"],
+        "practice": "Data models should reflect how customers, invoices, and transactions are related." },
+      { "title": "DevOps & Tools", "items": ["Git", "Docker", "Azure DevOps", "Postman", "Swagger"],
+        "practice": "Documented endpoints and repeatable builds make it easier to hand over a release." },
+      { "title": "AI & Automation", "items": ["OpenAI", "LangChain", "Ollama", "Prompt Engineering"],
+        "practice": "In healthcare workflows I used OpenAI and LangChain to automate manual steps." }
     ]
   },
   "mindset": {
@@ -317,42 +342,31 @@
     "cgpa": "CGPA",
     "items": [
       {
-        "nodeDate": "2017–2019",
         "degree": "Master in Computer Applications (MCA)",
         "institution": "Sardar Patel University",
         "period": "2017 – 2019",
-        "cgpa": "7.5 / 10",
-        "description": "Advanced software engineering master's program focusing on distributed application architecture, object-oriented design, web application development, and database management.",
-        "tech": ["Distributed Systems", "C# / .NET", "Database Architecture", "Web Security"],
-        "points": [
-          "Specialized in Enterprise Software Architecture & Relational Database Management Systems.",
-          "Engineered full-stack capstone project using ASP.NET, C#, and SQL Server with 95%+ grade score.",
-          "Awarded Master's Degree with First Class honors from Sardar Patel University."
-        ]
+        "cgpa": "7.5 / 10"
       },
       {
-        "nodeDate": "2013–2016",
         "degree": "Bachelor in Computer Applications (BCA)",
         "institution": "Sardar Patel University",
         "period": "2013 – 2016",
-        "cgpa": "8.06 / 10",
-        "description": "Core computer science degree covering data structures, algorithm design, relational databases, web development fundamentals, and software testing methodologies.",
-        "tech": ["Data Structures", "C++ & Java", "SQL Database Design", "Web Development"],
-        "points": [
-          "Graduated with Distinction (8.06 / 10 CGPA) ranking top of computer applications cohort.",
-          "Mastered Object-Oriented Programming (OOP), Data Structures, Algorithms, and SQL queries.",
-          "Built responsive web portals and automated database migration scripts as core projects."
-        ]
+        "cgpa": "8.14 / 10"
       }
     ]
   },
   "achievements": {
-    "kicker": "Wins & Proof",
+    "kicker": "Recognition",
     "title": "Achievements",
     "items": [
-      { "title": "Winner - Agent Hackathon 2025", "description": "Built a practical AI workflow agent using LangChain and OpenAI for real-time knowledge automation." },
-      { "title": "Winner - LLM Bot Battle 2024", "description": "Designed and shipped an LLM-powered assistant experience for fast, accurate workflow support." },
-      { "title": "Full Stack SaaS Portfolio Project - AI TaskFlow", "description": "Created a full-stack SaaS task platform with auth, roles, dashboard views, and production-style architecture." }
+      {
+        "title": "Winner - Agent Hackathon 2025",
+        "description": "Sikka.ai"
+      },
+      {
+        "title": "Winner - LLM Bot Battle 2024",
+        "description": "Sikka.ai"
+      }
     ]
   },
   "github": {
@@ -365,22 +379,17 @@
     "stars": "Stars",
     "forks": "Forks",
     "kicker": "GitHub Activity",
-    "title": "Proof of building",
-    "cards": [
-      { "title": "Contributions", "value": "Consistent", "detail": "Active project building, SaaS experiments, and production-style portfolio work." },
-      { "title": "Streak", "value": "Shipping", "detail": "Focused on frequent iteration across React, .NET, API, and AI automation work." },
-      { "title": "Top Languages", "value": "TS / C# / SQL", "detail": "Frontend systems, backend APIs, database workflows, and automation tooling." }
-    ]
+    "title": "Proof of building"
   },
   "contact": {
     "sending": "Sending…",
-    "fallbackNotice": "Your email app has opened with your message. Please send it there.",
+    "fallbackNotice": "Delivery is unconfirmed. Your draft is here so you can retry or send it by email.",
     "introLink": "Request a 15-minute intro on LinkedIn",
     "kicker": "Available Remotely",
-    "title": "Let's build scalable products together.",
+    "title": "What would you like to build?",
     "subtitle": "Available for remote full-stack engineering opportunities.",
     "directLinks": "Direct links",
-    "description": "Reach out for senior full-stack roles, SaaS product work, API platforms, or AI workflow automation.",
+    "description": "Tell me about a product, a workflow your team wants to improve, or a role you are hiring for.",
     "email": "Email",
     "linkedIn": "LinkedIn",
     "github": "GitHub",
@@ -388,8 +397,10 @@
     "emailPlaceholder": "Your Email",
     "messagePlaceholder": "Your Message",
     "requiredError": "Please fill in all fields.",
-    "sent": "Message Sent",
-    "send": "Send Message"
+    "sent": "Accepted for delivery",
+    "send": "Send Message",
+    "brief": "Who will use it, what should change, and is there a target date?",
+    "openDraft": "Open email draft"
   },
   "resume": {
     "kicker": "Resume Preview",
@@ -402,5 +413,53 @@
   "footer": {
     "rights": "Bhavik Patel. All rights reserved.",
     "backToTop": "Back to top"
+  },
+  "services": {
+    "title": "What I can build for you",
+    "intro": "Choose the workflow you want to improve. Each service starts with the people who will use it.",
+    "items": [
+      {
+        "title": "Operations software",
+        "body": "Bring billing, reporting, and account management into one workspace. I connect the screens staff use to the records and rules behind them."
+      },
+      {
+        "title": "E-commerce storefronts",
+        "body": "Help shoppers move from discovery to a purchase decision with a searchable catalogue, clear product options, and a responsive bag and checkout flow."
+      },
+      {
+        "title": "Partner portals and APIs",
+        "body": "Give partners controlled access to your services. I build authenticated endpoints, API management screens, and documentation that makes integration easier."
+      },
+      {
+        "title": "Business websites",
+        "body": "Turn a service catalogue or menu into a clear next step. Visitors can find what they need on a phone and send an enquiry or an order."
+      }
+    ]
+  },
+  "process": {
+    "kicker": "Working process",
+    "title": "From brief to handover",
+    "steps": [
+      {
+        "title": "Define the problem",
+        "body": "Identify who uses the product, where work slows down, and what the first release needs to accomplish."
+      },
+      {
+        "title": "Map the system",
+        "body": "Agree on the main screens, data, permissions, and integrations before committing to a build."
+      },
+      {
+        "title": "Build a working flow",
+        "body": "Review an end-to-end journey with real interface states, so feedback can shape the next iteration."
+      },
+      {
+        "title": "Test the edges",
+        "body": "Check validation, access rules, failure paths, keyboard use, and small screens against the agreed scope."
+      },
+      {
+        "title": "Prepare the handover",
+        "body": "Walk through the release, configuration, and known limits. Agree on ownership and any follow-up work."
+      }
+    ]
   }
 }

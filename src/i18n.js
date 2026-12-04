@@ -1,12 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en/common.json';
-import hi from './locales/hi/common.json';
-import gu from './locales/gu/common.json';
-import de from './locales/de/common.json';
-import fr from './locales/fr/common.json';
-import es from './locales/es/common.json';
-import ja from './locales/ja/common.json';
+import { pathLanguage } from './seo/homeLanguage';
+const dictionaries = import.meta.glob(['./locales/*/common.json', '!./locales/en/common.json'], { import: 'default' });
 
 export const supportedLanguages = [
   { value: 'en', label: 'English', nativeLabel: 'English', flag: '🇺🇸', dir: 'ltr' },
@@ -18,19 +14,11 @@ export const supportedLanguages = [
   { value: 'ja', label: 'Japanese', nativeLabel: '日本語', flag: '🇯🇵', dir: 'ltr' },
 ];
 
-const resources = {
-  en: { common: en },
-  hi: { common: hi },
-  gu: { common: gu },
-  de: { common: de },
-  fr: { common: fr },
-  es: { common: es },
-  ja: { common: ja },
-};
-
 const supportedCodes = supportedLanguages.map((language) => language.value);
 
 const getInitialLanguage = () => {
+  const explicit = pathLanguage();
+  if (explicit) return explicit;
   let savedLanguage;
   try {
     savedLanguage = localStorage.getItem('portfolioLanguage');
@@ -50,10 +38,21 @@ const applyDocumentLanguage = (languageCode) => {
   document.documentElement.dir = language.dir;
 };
 
-i18n
+export const languageReady = i18n
+  .use({
+    type: 'backend',
+    read(code, namespace, done) {
+      const load = dictionaries[`./locales/${code}/common.json`];
+      if (!load) return done(new Error('Missing dictionary: ' + code), false);
+      load().then(data => done(null, data), error => done(error, false));
+    },
+  })
   .use(initReactI18next)
   .init({
-    resources,
+    resources: { en: { common: en } },
+    partialBundledLanguages: true,
+    initImmediate: false,
+    load: 'languageOnly',
     lng: getInitialLanguage(),
     fallbackLng: 'en',
     supportedLngs: supportedCodes,
@@ -68,9 +67,10 @@ i18n
 applyDocumentLanguage(i18n.language);
 
 i18n.on('languageChanged', (languageCode) => {
-  applyDocumentLanguage(languageCode);
+  const resolved = i18n.resolvedLanguage || languageCode;
+  applyDocumentLanguage(resolved);
   try {
-    localStorage.setItem('portfolioLanguage', languageCode);
+    localStorage.setItem('portfolioLanguage', resolved);
   } catch { /* Language switching still works without persistence. */ }
 });
 
