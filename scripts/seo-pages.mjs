@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { projectMetadata } from '../src/seo/projects.mjs';
+import { aureliaViews, invoxaViews, nastaViews, projectMetadata, solarViews } from '../src/seo/projects.mjs';
 import { homeGraph, homeTitle, identity, languages, locales, route } from '../src/seo/routes.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
@@ -11,7 +11,8 @@ const json = data => JSON.stringify(data).replace(/</g, '\\u003c');
 export const copies = Object.fromEntries(Object.keys(languages).map(lang => [lang, JSON.parse(readFileSync(new URL('../src/locales/'+lang+'/common.json', import.meta.url), 'utf8'))]));
 export const pages = Object.keys(languages).flatMap(lang => [undefined, ...Object.keys(projectMetadata)].map(id => ({lang, id, path: route(lang, id)})));
 
-const photo = id => ['invoiceflow-ui', 'luxora-ecommerce'].includes(id) ? 'images/projects/'+id+'.webp' : 'media/covers/'+id+'.webp';
+const dimensions = JSON.parse(readFileSync(new URL('../src/assets/project-previews/dimensions.json', import.meta.url), 'utf8'));
+export const photo = id => 'images/projects/' + (id === 'invoxa' ? 'invoxa-dashboard' : id) + '.webp';
 export const brandLinks = base => `<link rel="icon" href="${base}favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="${base}brand.svg"><link rel="apple-touch-icon" sizes="180x180" href="${base}apple-touch-icon.png"><link rel="manifest" href="${base}manifest.json">`;
 export const initialTheme = `<meta name="theme-color" content="#090a0b"><script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolioTheme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>`;
 
@@ -69,17 +70,36 @@ export function projectPage(settings, lang, id, assets) {
   const links = [link(m.liveUrl,d.projects.liveDemo,'data-event="live_demo"'), ...(m.githubUrl?[link(m.githubUrl,'GitHub')]:[])];
   const heading = escape(p.title).replace(/\S+-\S+/g, word => '<span class="reader-word">'+word+'</span>');
   const group = (heading, body) => `<section><h2>${escape(heading)}</h2>${body}</section>`;
+  const galleryViews = { invoxa: invoxaViews, 'aurelia-admin': aureliaViews, 'adhyashakti-solar': solarViews, 'shree-krishna-nasta-house': nastaViews }[id];
+  function galleryImage(suffix, view, lead = false) {
+    const stem = suffix ? id + '-' + suffix : id;
+    const src = base + 'images/projects/' + stem + '.webp';
+    const { width, height, widths } = dimensions[stem + '.webp'];
+    const alt = view === m.lead ? p.screenshotAlt : d.projects[m.device+'Views'][view];
+    const sources = widths.flatMap(w => {
+      const name = stem + '-' + w + '.webp';
+      const path = settings.previewPaths ? settings.previewPaths.get(name) : 'src/assets/project-previews/' + name;
+      return path ? [base + path + ' ' + w + 'w'] : [];
+    });
+    const sizes = lead ? '(max-width: 720px) 90vw, 550px' : '(max-width: 720px) 90vw, 510px';
+    const image = `<img src="${src}"${sources.length ? ' srcset="' + sources.join(', ') + '" sizes="' + sizes + '"' : ''} width="${width}" height="${height}" alt="${attr(alt)}" decoding="async"${lead ? '' : ' loading="lazy"'}>`;
+    return lead ? image : `<figure>${image}<figcaption>${link(src, alt, 'aria-label="'+attr(d.projects.openScreenshot.replace('{{name}}',alt))+'"')}</figcaption></figure>`;
+  }
+  const gallery = galleryViews ? `<section class="reader-gallery"><h2>${escape(d.projects.galleryLabel)}</h2><div>${galleryViews.map(([suffix,view])=>galleryImage(suffix,view)).join('')}</div></section>` : '';
+  const leadSize = dimensions[photo(id).split('/').pop()] || {width:1200,height:800};
+  const leadImage = galleryViews ? galleryImage(...galleryViews[0],true)
+    : `<img src="${base+photo(id)}" alt="${actual?attr(p.screenshotAlt):''}" width="${leadSize.width}" height="${leadSize.height}">`;
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${initialTheme}${brandLinks(base)}${seoHead(settings,lang,id)}${assets}</head>
   <body class="reader" data-project="${id}"><a class="reader-skip" href="#case">${escape(d.nav.skipContent)}</a>
   <header class="reader-nav">${link(home,identity.name)}<div>${langLinks(base,id,lang,d)}<button hidden data-theme-toggle aria-label="${attr(d.nav.toggleTheme)}" title="${attr(d.nav.toggleTheme)}">◐</button></div></header>
   <main id="case"><div class="reader-lead"><div><p class="reader-kicker">${link(home+'#projects',d.projects.title)} / ${escape(p.scope)}</p><h1>${heading}</h1><p class="reader-story">${escape(p.story)}</p><div class="reader-actions">${links.join(' ')}</div></div>
-  <figure class="reader-image"><img src="${base+photo(id)}" alt="${actual?attr(p.screenshotAlt):''}" width="${actual ? (id==='invoiceflow-ui'?1903:1905):1200}" height="${actual ? (id==='invoiceflow-ui'?910:908):800}"></figure></div>
+  <figure class="reader-image">${leadImage}</figure></div>
   <div class="reader-details">${group(d.projects.overviewLabel,paragraphs([p.overview || p.description]))}
   ${p.problemSolved?group(d.projects.problemLabel,paragraphs([p.problemSolved])):''}
   ${p.features?.length?group(d.projects.featuresLabel,list(p.features)):''}
   ${p.implementation?.length || p.architecture?.length?group(d.projects.implementationLabel,list(p.implementation || p.architecture)):''}
   ${group(d.projects.technologiesLabel,list(p.technologies))}
-  </div></main><footer>${link(home+'#projects',d.hero.viewProjects)} ${link(home+'#contact',d.about.hireMe)}</footer></body></html>`;
+  </div>${gallery}</main><footer>${link(home+'#projects',d.hero.viewProjects)} ${link(home+'#contact',d.about.hireMe)}</footer></body></html>`;
 }
 
 export const sitemap = origin => '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(({path}) => '  <url><loc>'+escape(origin+path)+'</loc></url>').join('\n')+'\n</urlset>\n';

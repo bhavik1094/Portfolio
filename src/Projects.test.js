@@ -105,7 +105,8 @@ test('only existing screenshot assets are requested, with editorial artwork for 
   for (const { id, title } of expectedProjects) {
     const article = screen.getByRole('heading', { level: 3, name: title }).closest('article');
     const artwork = article.querySelector('.work-art');
-    const imageFile = [`${id}.webp`, `${id}.svg`].find((filename) => existsSync(join(process.cwd(), 'public', 'images', 'projects', filename)));
+    const stem = id === 'invoxa' ? 'invoxa-dashboard' : id;
+    const imageFile = [`${stem}.webp`, `${stem}.svg`].find((filename) => existsSync(join(process.cwd(), 'public', 'images', 'projects', filename)));
     if (imageFile) {
       const screenshot = within(article).getByRole('img', { name: items.find((item) => item.id === id).screenshotAlt });
       expect(screenshot).toHaveAttribute('src', `${import.meta.env.BASE_URL}images/projects/${imageFile}`);
@@ -214,6 +215,88 @@ test('Luxora presents the supplied storefront features, technologies and demo sc
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
+});
+
+test('Nasta uses the menu photography on compact screens and links its five full-size originals', async () => {
+  render(<Projects />);
+  const card = screen.getByRole('heading', { name: 'Shree Krishna Nasta House', level: 3 }).closest('article');
+  const detail = card.querySelector('.nasta-proof img');
+  expect(detail.src).toContain('nasta-menu-detail');
+  expect(card.querySelector('.nasta-folio')).toBeNull();
+  const trigger = within(card).getByRole('button');
+  await userEvent.click(trigger);
+  const gallery = screen.getByRole('dialog').querySelector('.work-case-gallery');
+  const views = within(gallery).getAllByRole('img');
+  expect(new Set(views.map(image => image.alt)).size).toBe(5);
+  expect(views.map(image => image.src.split('/').pop())).toEqual(
+    ['', '-menu', '-party-menu', '-story', '-packaging'].map(suffix => 'shree-krishna-nasta-house' + suffix + '.webp'));
+  expect(within(gallery).getAllByRole('link').map(link => link.href)).toEqual(views.map(image => image.src));
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(trigger).toHaveFocus());
+  fireEvent.error(detail);
+  expect(card.querySelector('.nasta-proof')).toBeNull();
+  fireEvent.error(card.querySelector('.nasta-home img'));
+  expect(card.querySelector('.work-art-name')).toHaveTextContent('Shree Krishna Nasta House');
+});
+
+test('Solar pairs the homepage with its handset viewport and offers all eight original captures', async () => {
+  render(<Projects />);
+  const card = screen.getByRole('heading', { name: 'Adhyashakti Solar', level: 3 }).closest('article');
+  expect(card.querySelectorAll('.solar-device')).toHaveLength(2);
+  const phone = card.querySelector('.solar-mobile img');
+  expect(phone.src).toContain('solar-handset');
+  expect(phone).toHaveAttribute('width', '273');
+  await userEvent.click(within(card).getByRole('button'));
+  const gallery = screen.getByRole('dialog').querySelector('.work-case-gallery');
+  const links = within(gallery).getAllByRole('link').map(link => link.href.split('/').pop());
+  expect(links).toEqual(['','-systems','-comparison','-about','-site-assessment','-rooftop-guide','-quote-checklist','-mobile-home']
+    .map(suffix => 'adhyashakti-solar' + suffix + '.webp'));
+  const images = within(gallery).getAllByRole('img');
+  expect(new Set(images.map(img => img.alt)).size).toBe(8);
+  expect(images[7]).toHaveAttribute('width', '487');
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  fireEvent.error(phone);
+  expect(card.querySelectorAll('.solar-device')).toHaveLength(1);
+  fireEvent.error(card.querySelector('.solar-home img'));
+  expect(card.querySelector('.work-art-name')).toHaveTextContent('Adhyashakti Solar');
+});
+
+test('Aurelia shows a compact dashboard and links all three case-study screens in order', async () => {
+  render(<Projects />);
+  const card = screen.getByRole('heading', { name: 'Aurelia Admin', level: 3 }).closest('article');
+  expect(card.querySelectorAll('.aurelia-monitor')).toHaveLength(1);
+  const trigger = within(card).getByRole('button');
+  await userEvent.click(trigger);
+  const gallery = screen.getByRole('dialog').querySelector('.work-case-gallery');
+  expect(within(gallery).getAllByRole('link').map(link => link.href.split('/').pop())).toEqual([
+    'aurelia-admin.webp', 'aurelia-admin-users.webp', 'aurelia-admin-orders.webp',
+  ]);
+  const descriptions = within(gallery).getAllByRole('img').map(image => image.alt);
+  expect(new Set(descriptions).size).toBe(3);
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  fireEvent.error(card.querySelector('.aurelia-dashboard img'));
+  expect(card.querySelector('.work-art-name')).toHaveTextContent('Aurelia Admin');
+});
+
+test('Invoxa serves a compact monitor and phone, five accessible originals, and a local failure fallback', async () => {
+  render(<Projects />);
+  const card = screen.getByRole('heading', { name: 'Invoxa', level: 3 }).closest('article');
+  expect(card.querySelectorAll('.invoxa-layer')).toHaveLength(2);
+  await userEvent.click(within(card).getByRole('button'));
+  const gallery = screen.getByRole('dialog').querySelector('.work-case-gallery');
+  const views = within(gallery).getAllByRole('img');
+  expect(views.map(image => image.src.split('/').pop())).toEqual(
+    ['dashboard', 'products-services', 'clients', 'settings', 'mobile-dashboard'].map(view => 'invoxa-' + view + '.webp'));
+  expect(new Set(views.map(image => image.alt)).size).toBe(5);
+  expect(within(gallery).getAllByRole('link').map(link => link.href)).toEqual(views.map(image => image.src));
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  fireEvent.error(card.querySelector('.invoxa-mobile img'));
+  expect(card.querySelectorAll('.invoxa-layer')).toHaveLength(1);
+  fireEvent.error(card.querySelector('.invoxa-dashboard img'));
+  expect(card.querySelector('.work-art')).toHaveTextContent('Invoxa');
 });
 
 test('the primary scene loads the dashboard first and tolerates missing support and hero images', () => {

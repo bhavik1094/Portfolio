@@ -11,6 +11,7 @@
     "ariaLabel": "Select portfolio language"
   },
   "nav": {
+    "back": "Back",
     "about": "About",
     "mainLabel": "Main navigation",
     "skipContent": "Skip to content",
@@ -66,6 +67,32 @@
   },
   "projects": {
     "openScreenshot": "Open full-size image: {{name}}",
+    "nastaViews": {
+      "menu": "Daily menu with photographs, portions and prices for four steamed Gujarati snacks",
+      "party": "Party menu with per-person prices for batata poha, pav bhaji, sev tameta and lasaniya bataka",
+      "story": "The family’s story of cooking Gujarati food in Paris and delivering it personally",
+      "packaging": "Packaging features for spill protection, insulation and materials, followed by the ordering link",
+      "detail": "Menu photographs of khaman, dhokla, tam tam khaman and idada"
+    },
+    "solarViews": {
+      "systems": "Two residential solar systems with diagrams of two and four panels",
+      "comparison": "Specifications comparing the 1.09 kW and 2.18 kW rooftop systems",
+      "about": "Company introduction with an illustrative rooftop photograph",
+      "assessment": "Roof condition, electricity use and household needs for a site assessment",
+      "guide": "Homeowner guide to roof space, sunlight and system planning",
+      "quote": "Quote checklist for locality, system preference and electricity use",
+      "mobile": "Mobile homepage with quote and solar options buttons above the rooftop photograph"
+    },
+    "aureliaViews": {
+      "users": "Team members with roles, invitation status and date added",
+      "orders": "Order history with customers, amounts, fulfillment status and filters"
+    },
+    "invoxaViews": {
+      "products": "Product and service catalog with unit prices, default tax rates and active status",
+      "clients": "Client directory with company contacts, invoice counts and status filters",
+      "settings": "Business profile settings with a logo, contact details and invoice preferences",
+      "mobile": "Mobile Invoxa overview with billing totals above the revenue graph"
+    },
     "luxoraViews": {
       "collection": "New Arrivals collection with filters and a four-column product grid",
       "product": "Satin Column Dress with price, colour, size and purchase options",
@@ -182,7 +209,8 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Invoxa dashboard homepage",
+        "overview": "The overview compares billed, paid, outstanding and overdue amounts using demo records. A billing operator can check a client’s invoices, look up an item’s price and tax rate, and manage the business details used on invoices.",
+        "screenshotAlt": "Invoxa overview with billed, paid, outstanding and overdue totals, a revenue graph and an invoice status chart",
         "scope": "Billing dashboard demo",
         "story": "A billing operator can move from a client record to an invoice PDF and review financial summaries in the same React dashboard."
       },
@@ -199,7 +227,7 @@
           "Recharts",
           "AG Grid"
         ],
-        "screenshotAlt": "Aurelia Admin dashboard homepage",
+        "screenshotAlt": "Aurelia Admin dashboard with period KPIs, a revenue comparison and sales by category",
         "overview": "A premium React admin dashboard template featuring interactive analytics, reusable UI components, advanced data tables, customizable themes, and responsive layouts.",
         "architecture": [
           "React + Vite dashboard",
@@ -225,7 +253,7 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Adhyashakti Solar homepage",
+        "screenshotAlt": "Adhyashakti Solar homepage with an illustrative aerial rooftop photograph and a residential quote link",
         "scope": "Business website",
         "story": "People comparing solar services can review the offering and reach the enquiry form directly from their phone."
       },
@@ -240,7 +268,7 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Shree Krishna Nasta House homepage",
+        "screenshotAlt": "Shree Krishna Nasta House homepage with Krishna playing the flute beside the Gujarati snack ordering link",
         "scope": "Business website · WhatsApp ordering",
         "story": "Paris customers can build a Gujarati food order from a categorized menu, then send their selection to the shop through WhatsApp."
       }

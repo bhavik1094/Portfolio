@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HiArrowDown, HiArrowUpRight, HiMinus, HiPlus } from 'react-icons/hi2';
+import { HiArrowDown } from 'react-icons/hi2';
 import { SectionHeading } from './Editorial';
+import WorkingProcess from './WorkingProcess';
 
 const tools = [
   ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server'],
@@ -24,27 +25,24 @@ export default function ClientWork() {
         <div className="service-index">{t('services.items', { returnObjects: true }).map((item, i) => {
           const open = active === i;
           return <article key={i} className={open ? 'service-open' : ''}>
-            <h3><button type="button" aria-expanded={open} aria-controls={`service-panel-${i}`} onClick={() => setActive(open ? -1 : i)}>
-              {item.title}{open ? <HiMinus aria-hidden="true" /> : <HiPlus aria-hidden="true" />}
+            <h3><button type="button" id={`service-heading-${i}`} aria-expanded={open} aria-controls={`service-panel-${i}`}
+              onClick={() => setActive(current => current === i ? -1 : i)}>
+              {item.title}<span className="service-toggle-mark" aria-hidden="true" />
             </button></h3>
-            <div id={`service-panel-${i}`} hidden={!open}>
-              <p>{item.body}</p><ul>{tools[i].map(tech => <li key={tech}>{tech}</li>)}</ul>
+            <div id={`service-panel-${i}`} className="service-panel" role="region"
+              aria-labelledby={`service-heading-${i}`} aria-hidden={!open} inert={!open}>
+              <div className="service-panel-clip">
+                <div className="service-details">
+                  <div className="service-description"><p>{item.body}</p></div>
+                  <ul>{tools[i].map((tech, index) =>
+                    <li key={tech} style={{ '--tag-index': index }}>{tech}</li>)}</ul>
+                </div>
+              </div>
             </div>
           </article>;
         })}</div>
       </div>
     </section>
-    <section className="editorial-section client-process" id="process" aria-labelledby="process-title">
-      <div className="portfolio-container client-spread">
-        <div className="client-intro">
-          <SectionHeading id="process-title" kicker={t('process.kicker')} title={t('process.title')} />
-          <a className="editorial-text-link" href="#contact">{t('about.hireMe')}<HiArrowUpRight aria-hidden="true" /></a>
-        </div>
-        <ol className="process-list">{t('process.steps', { returnObjects: true }).map((step, i) =>
-          <li key={i}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div><h3>{step.title}</h3><p>{step.body}</p></div>
-          </li>)}</ol>
-      </div>
-    </section>
+    <WorkingProcess />
   </>;
 }

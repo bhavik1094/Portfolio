@@ -7,6 +7,7 @@
   },
   "language": { "label": "Idioma", "placeholder": "Seleccionar idioma", "ariaLabel": "Seleccionar idioma del portafolio" },
   "nav": {
+    "back": "Volver",
     "about": "Sobre mí",
     "mainLabel": "Navegación principal",
     "skipContent": "Saltar al contenido", "brand": "Bhavik", "availability": "Full-Stack remoto", "projects": "Proyectos", "skills": "Habilidades", "experience": "Experiencia", "education": "Educación", "contact": "Contacto", "resume": "CV", "toggleTheme": "Cambiar tema", "toggleNavigation": "Alternar navegación",
@@ -27,6 +28,32 @@
     "resume": "Reanudar animación", "kicker": "Trabajando actualmente con", "title": "Stack de producto moderno", "ariaLabel": "Tecnologías actuales", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Abrir imagen a tamaño completo: {{name}}",
+    "nastaViews": {
+      "menu": "Menú diario con fotos, porciones y precios de cuatro aperitivos de Gujarat al vapor",
+      "party": "Menú para grupos con precios por persona de batata poha, pav bhaji, sev tameta y lasaniya bataka",
+      "story": "Historia de la familia que cocina platos de Gujarat en París y los entrega en persona",
+      "packaging": "Protección contra derrames, aislamiento y materiales del envase, con el enlace para pedir",
+      "detail": "Fotos de khaman, dhokla, tam tam khaman e idada en el menú"
+    },
+    "solarViews": {
+      "systems": "Dos sistemas solares residenciales con esquemas de dos y cuatro paneles",
+      "comparison": "Comparación técnica de los sistemas de 1,09 kW y 2,18 kW",
+      "about": "Presentación de la empresa con una fotografía ilustrativa de un tejado",
+      "assessment": "Estado del tejado, consumo eléctrico y necesidades del hogar para evaluar la instalación",
+      "guide": "Guía sobre superficie disponible, luz solar y planificación del sistema",
+      "quote": "Lista para preparar el presupuesto con zona, sistema preferido y consumo eléctrico",
+      "mobile": "Inicio móvil con botones de presupuesto y opciones solares sobre la foto del tejado"
+    },
+    "aureliaViews": {
+      "users": "Miembros del equipo con roles, estado de las invitaciones y fecha de incorporación",
+      "orders": "Historial de pedidos con clientes, importes, estado de tramitación y filtros"
+    },
+    "invoxaViews": {
+      "products": "Catálogo de productos y servicios con precios unitarios, tipos impositivos y estado",
+      "clients": "Directorio de clientes con datos de contacto, número de facturas y filtro por estado",
+      "settings": "Perfil de empresa con logotipo, datos de contacto y preferencias de facturación",
+      "mobile": "Resumen móvil de Invoxa con totales de facturación sobre el gráfico de ingresos"
+    },
     "luxoraViews": {
       "collection": "Novedades con filtros y catálogo de productos en cuatro columnas",
       "product": "Vestido de satén con precio, colores, tallas y opciones de compra",
@@ -143,7 +170,8 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Página de inicio del panel Invoxa",
+        "overview": "El resumen compara importes facturados, pagados, pendientes y vencidos con datos de demostración. Quien gestiona la facturación puede consultar las facturas de un cliente, comprobar el precio y el impuesto de un artículo y actualizar los datos de empresa que aparecen en las facturas.",
+        "screenshotAlt": "Resumen de Invoxa con importes facturados, pagados, pendientes y vencidos, gráfico de ingresos y desglose de facturas",
         "scope": "Demo de facturación",
         "story": "Desde el registro de un cliente se puede generar una factura PDF y consultar los resúmenes financieros en un único panel React."
       },
@@ -160,7 +188,7 @@
           "Recharts",
           "AG Grid"
         ],
-        "screenshotAlt": "Página de inicio del panel Aurelia Admin",
+        "screenshotAlt": "Panel de Aurelia Admin con indicadores del período, comparación de ingresos y ventas por categoría",
         "overview": "Una plantilla premium de panel de administración React con análisis interactivos, componentes de interfaz reutilizables, tablas de datos avanzadas, temas personalizables y diseños adaptables.",
         "architecture": [
           "Panel React + Vite",
@@ -186,7 +214,7 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Página de inicio de Adhyashakti Solar",
+        "screenshotAlt": "Página de inicio de Adhyashakti Solar con una foto aérea ilustrativa y un enlace para solicitar presupuesto",
         "scope": "Web de empresa",
         "story": "Quienes comparan servicios de energía solar pueden consultar la oferta y abrir el formulario de contacto desde el móvil."
       },
@@ -201,7 +229,7 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Página de inicio de Shree Krishna Nasta House",
+        "screenshotAlt": "Inicio de Shree Krishna Nasta House con Krishna tocando la flauta y un enlace para pedir aperitivos de Gujarat",
         "scope": "Web de empresa · pedidos por WhatsApp",
         "story": "En París, los clientes eligen platos de un menú de cocina guyaratí y envían su pedido al establecimiento por WhatsApp."
       }

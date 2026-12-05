@@ -8,6 +8,10 @@ import AccessibleDialog from './AccessibleDialog';
 import ProjectShowcase from './ProjectShowcase';
 import InvoiceFlowScene from './InvoiceFlowScene';
 import LuxoraScene from './LuxoraScene';
+import InvoxaScene from './InvoxaScene';
+import AureliaScene from './AureliaScene';
+import SolarScene from './SolarScene';
+import NastaScene from './NastaScene';
 import resolveProjectAssets from './projectAssets';
 import '../assets/Projects.css';
 
@@ -53,11 +57,12 @@ const ProjectTitle = ({ project }) => project.id === 'luxora-ecommerce'
 const ProjectGallery = ({ project, number, t }) => {
   const [failed, setFailed] = useState([]);
   const assets = project.assets || [];
-  return <div className="work-case-gallery">
+  return <div className="work-case-gallery" data-project={project.id}>
     {assets.length ? assets.map((asset, index) => <figure className={`work-gallery-frame${asset.mobile ? ' work-gallery-mobile' : ''}`} key={asset.src}>
       {failed.includes(asset.src)
         ? <ProjectArtwork project={{ ...project, imageUrl: undefined }} number={number} />
-        : <img src={asset.src} srcSet={asset.srcSet} sizes="(max-width: 900px) 90vw, 900px" width={asset.width} height={asset.height}
+        : <img src={asset.src} srcSet={asset.srcSet}
+          sizes={['invoxa', 'aurelia-admin', 'adhyashakti-solar', 'shree-krishna-nasta-house'].includes(project.id) && index > 0 ? '(max-width: 700px) 90vw, 440px' : '(max-width: 900px) 90vw, 900px'} width={asset.width} height={asset.height}
           alt={asset.alt || (index === 0 ? project.screenshotAlt : `${project.screenshotAlt} — ${index + 1}`)} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, asset.src])} />}
       <figcaption><span>{String(index + 1).padStart(2, '0')}</span>
         {asset.view && !failed.includes(asset.src) ? <a href={asset.src} target="_blank" rel="noopener noreferrer"
@@ -118,6 +123,10 @@ const Projects = () => {
     if (!loadArtwork) return null;
     if (!project.sceneDevice) return <ProjectArtwork project={project} featured={featured} />;
     const fallback = <ProjectArtwork project={{ ...project, imageUrl: undefined }} />;
+    if (project.sceneDevice === 'nasta') return <NastaScene screens={project.screens} expanded={immersive} fallback={fallback} />;
+    if (project.sceneDevice === 'solar') return <SolarScene screens={project.screens} expanded={immersive} fallback={fallback} />;
+    if (project.sceneDevice === 'aurelia') return <AureliaScene screens={project.screens} expanded={immersive} fallback={fallback} />;
+    if (project.sceneDevice === 'invoxa') return <InvoxaScene screens={project.screens} showPanels={immersive} fallback={fallback} />;
     if (project.sceneDevice === 'luxora') return <LuxoraScene screens={project.screens} fallback={fallback} />;
     return <InvoiceFlowScene screens={project.screens} dashboardAlt={project.screenshotAlt} fallback={fallback} />;
   };
@@ -150,7 +159,7 @@ const Projects = () => {
   </>;
 
   return <section ref={sectionRef} className={`projects-section work-section${immersive ? ' work-immersive' : ' work-static'}`} id="projects" aria-labelledby="work-title">
-    <div className="work-heading portfolio-container"><span className="work-kicker">{t('projects.kicker')}</span><h2 id="work-title">{t('projects.title')}</h2><p>{t('projects.intro')}</p></div>
+    <div className="work-heading portfolio-container"><span className="work-kicker">{t('projects.kicker')}</span><h2 id="work-title">{t('projects.title')}</h2></div>
     {immersive ? <ProjectShowcase projects={filteredProjects} activeId={activeId} onActiveIdChange={setActiveId} onOpen={openCase} t={t} filters={filters} renderCopy={renderCopy} renderArtwork={renderArtwork} endRef={endRef} />
       : <div className="portfolio-container">{filters}<div className="work-list">
         {filteredProjects.map((project, index) => {

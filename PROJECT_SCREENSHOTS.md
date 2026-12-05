@@ -46,6 +46,79 @@ The seven WebP files total 557,676 bytes. The desktop campaign uses quality 94 p
 
 Replace a view with an authentic capture at its current dimensions or higher using the same filename stem. Keep the tall cart drawer and mobile screens in their natural proportions. The Luxora map in `src/components/projectAssets.js` defines gallery order and stage roles. The homepage uses the project’s `screenshotAlt`; other captions come from `projects.luxoraViews` in each locale. An additional unrecognized suffix adds a gallery image after these seven. A failed supporting image drops out on its own, while a failed campaign image displays the project title and technologies.
 
+## Invoxa, project 03 of 06
+
+The source PNGs for the five December 5 captures were matched by screen contents and capture time. Each full-size WebP decodes to the same RGB pixels as its PNG. The demo billing figures belong to the product interface. The table follows the gallery order in both the dialog and the standalone case study.
+
+| Filename in `public/images/projects/` | Source PNG time (IST) | Pixels | PNG bytes | Lossless WebP bytes | 400w / 900w preview bytes | Scene placement |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `invoxa-dashboard.webp` | 13:55:13 | 1917 × 908 | 178,246 | 72,724 | 8,384 / 25,168 | Overview in the central widescreen monitor |
+| `invoxa-products-services.webp` | 13:55:48 | 1915 × 896 | 133,696 | 52,238 | 5,284 / 18,234 | Product and service catalog on the left |
+| `invoxa-clients.webp` | 13:56:57 | 1913 × 901 | 136,884 | 49,810 | 5,210 / 18,194 | Client directory on the right |
+| `invoxa-settings.webp` | 13:55:33 | 1911 × 908 | 143,916 | 56,578 | 4,800 / 18,678 | Business profile behind the monitor |
+| `invoxa-mobile-dashboard.webp` | 13:57:42 | 270 × 596 | 44,390 | 23,292 | Native size | Overview in the foreground handset |
+
+The five PNGs total 637,132 bytes. The lossless WebPs total 254,642 bytes, a 60% size reduction. The four desktop captures also have smaller display copies in `src/assets/project-previews/`. Gallery captions open the full-resolution originals. Narrow, touch and reduced-motion layouts mount only the monitor and phone. If the monitor image fails, the scene displays the project title and technologies. Each supporting device can drop out independently.
+
+The local production captures show the composition at desktop and phone sizes and the complete five-image gallery. [Desktop](artifacts/phase10.1/desktop-1440x900.webp) · [Phone](artifacts/phase10.1/touch-390x844.webp) · [Gallery](artifacts/phase10.1/case-study-gallery.webp)
+
+## Aurelia Admin, project 04 of 06
+
+The main display uses the original November 4 desktop screenshot. The two lower monitors use new Chrome captures of the **Users** and **Orders** routes in Aurelia Admin’s local production build, with the app’s dark theme. Together they show the path from a business overview to the people and orders that an administrator manages. The figures are demo records.
+
+| Gallery order and file | Native pixels | PNG bytes | Lossless WebP bytes | 400w / 900w preview bytes | Scene placement |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1. `aurelia-admin.webp` | 1903 × 912 | 189,102 | 125,214 | 9,144 / 31,492 | Main widescreen, period KPIs and sales charts |
+| 2. `aurelia-admin-users.webp` | 1320 × 920 | 129,869 | 60,592 | 12,326 / 43,934 | Lower left, team roles and invitations |
+| 3. `aurelia-admin-orders.webp` | 1320 × 920 | 140,434 | 64,474 | 13,192 / 49,888 | Lower right, order history and fulfillment |
+
+All three full-resolution WebPs preserve the original pixels. Together they occupy 250,280 bytes, down from 459,405 bytes for the PNGs. The side monitors turn around their inner edges as the visitor scrolls into or out of project 04. On touch devices and in reduced-motion mode, the card shows the single overview monitor. All three screens remain accessible in the case study. A mobile Aurelia source image was unavailable. [Desktop scene](artifacts/phase10.2/scene-1440x900.webp) · [Phone scene](artifacts/phase10.2/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.2/gallery.webp)
+
+## Adhyashakti Solar · Project 05 of 06
+
+The homepage anchors the floating desktop display. The company introduction and system-selection page sit on a sunlit stone ledge below it. A handset shows how the same quote journey starts on mobile. Native scroll progress drives the camera, depth offsets and reflections in both directions. Touch and reduced-motion layouts use just the desktop and phone.
+
+The gallery follows the homeowner's path from the homepage to system selection, specifications, company information and quote preparation. The rooftop images are the website's credited illustrative stock photos. All eight gallery files retain the dimensions and framing of the supplied captures.
+
+| Gallery file in `public/images/projects/` | Pixels | Source PNG bytes | WebP bytes | 400 / 900 px preview bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 1. `adhyashakti-solar.webp` | 1905 × 902 | 773,424 | 165,604 | 10,192 / 38,816 |
+| 2. `adhyashakti-solar-systems.webp` | 1902 × 889 | 98,305 | 40,692 | 6,396 / 19,790 |
+| 3. `adhyashakti-solar-comparison.webp` | 1897 × 906 | 96,405 | 39,024 | 4,202 / 15,142 |
+| 4. `adhyashakti-solar-about.webp` | 1903 × 897 | 630,982 | 153,950 | 9,576 / 34,652 |
+| 5. `adhyashakti-solar-site-assessment.webp` | 1903 × 907 | 143,700 | 49,648 | 6,706 / 25,562 |
+| 6. `adhyashakti-solar-rooftop-guide.webp` | 1895 × 877 | 792,050 | 174,968 | 9,226 / 36,782 |
+| 7. `adhyashakti-solar-quote-checklist.webp` | 1910 × 910 | 395,702 | 127,078 | 7,540 / 27,552 |
+| 8. `adhyashakti-solar-mobile-home.webp` | 487 × 627 | 149,606 | 98,344 | Native size |
+
+The full gallery totals 849,308 bytes, compared with 3,080,174 bytes for the PNGs. Text-only views and the full mobile capture use lossless WebP. The photographic views use quality 94. In `src/assets/project-previews/`, the responsive files use the gallery filename stem followed by `-400` or `-900`. The handset uses `solar-handset.webp` (273 × 593, 41,468 bytes), taken from the mobile capture at x=22, y=1 to omit the surrounding emulator canvas. The gallery retains that canvas.
+
+Local Chrome at 1× pixel density requested zero Solar images at the hero. Before opening the gallery, Solar image payloads totaled 96,256 bytes on both desktops, 80,284 bytes at tablet size and 51,660 bytes at phone size. During four forward and reverse wheel transitions, the sampled desktop frame intervals were 16.7 ms at the median and 16.9 ms at the 95th percentile. These are local browser measurements with emulated touch viewports.
+
+[Desktop scene](artifacts/phase10.3/scene-1440x900.webp) · [Mobile scene](artifacts/phase10.3/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.3/gallery.webp) · [Browser measurements](artifacts/phase10.3/verification.json)
+
+## Shree Krishna Nasta House · Project 06 of 06
+
+Five supplied desktop captures show the Paris business. The illuminated display carries the illustrated homepage. Beneath it, the daily and party menus form the two leaves of an open menu. Scrolling past the end of the sticky rail draws the display back and folds the leaves slightly. Scrolling up restores the open spread. The family story and packaging details complete the case study.
+
+| Gallery file in `public/images/projects/` | Pixels | Original PNG bytes | WebP bytes | 400 / 900 px preview bytes | Assignment |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `shree-krishna-nasta-house.webp` | 1904 × 911 | 2,242,399 | 190,102 | 19,280 / 64,680 | Main display and gallery opening |
+| `shree-krishna-nasta-house-menu.webp` | 1897 × 905 | 649,005 | 141,220 | 10,284 / 36,424 | Left leaf, steamed snacks and portions |
+| `shree-krishna-nasta-house-party-menu.webp` | 1898 × 910 | 677,286 | 159,236 | 10,686 / 40,800 | Right leaf, per-person party dishes |
+| `shree-krishna-nasta-house-story.webp` | 1903 × 903 | 391,717 | 170,088 | 6,464 / 22,956 | Gallery, the family behind the kitchen |
+| `shree-krishna-nasta-house-packaging.webp` | 1901 × 894 | 336,521 | 116,970 | 6,196 / 21,652 | Gallery, packaging and ordering |
+
+The five full-size WebPs total 777,616 bytes and preserve the original screenshot dimensions. The homepage and photographic menus use quality 91. The story and packaging use lossless compression. The wider open spread also uses `shree-krishna-nasta-house-menu-560.webp` (17,080 bytes) and `shree-krishna-nasta-house-party-menu-560.webp` (17,882 bytes) from `src/assets/project-previews/`. Each gallery caption opens the full-resolution file.
+
+The compact card pairs the homepage with the four dish photographs from the supplied daily menu. The source rectangle begins at x=403, y=461 and measures 1100 × 181 pixels. Its responsive prints are `src/assets/project-previews/nasta-menu-detail-400.webp` (400 × 66, 12,188 bytes) and `nasta-menu-detail-900.webp` (900 × 148, 46,340 bytes). The complete menu remains in the gallery. All supplied views were desktop-sized.
+
+At 1× pixel density the scene transferred 99,642 bytes at 1920 px, 85,650 at 1440 px, 111,020 at 768 px and 31,468 at 390 px. The tablet uses larger versions of both compact images. The initial hero requested zero Nasta images at all four widths.
+
+Across three cold runs per build at 1440 × 900 in local Chrome, switching between Solar and Nasta had a 16.7 ms median frame interval before and after integration. The 95th percentile ranged from 16.9 to 17.0 ms in both builds. The longest single interval increased from 83–84 ms to 117–133 ms during the first reveal. The previous cover alone transferred 181,616 bytes.
+
+[Desktop scene](artifacts/phase10.4/scene-1440x900.webp) · [Mobile scene](artifacts/phase10.4/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.4/gallery.webp) · [Verification and measurements](artifacts/phase10.4/verification.json)
+
 ## Formats and filenames
 
 Supported screenshot formats, in preference order: **AVIF, WebP, PNG, JPG, JPEG**. Use lowercase filenames and extensions. SVG is also supported for clearly labeled decorative artwork; SVG files are never identified as authentic screenshots.
@@ -53,15 +126,15 @@ Supported screenshot formats, in preference order: **AVIF, WebP, PNG, JPG, JPEG*
 For example, a project using the default ordering can have:
 
 ```text
-public/images/projects/invoxa.webp
-public/images/projects/invoxa-desktop.webp
-public/images/projects/invoxa-02.avif
-public/images/projects/invoxa-03.png
-public/images/projects/invoxa-mobile.webp
-public/images/projects/invoxa-mobile-02.webp
+public/images/projects/example-project.webp
+public/images/projects/example-project-desktop.webp
+public/images/projects/example-project-02.avif
+public/images/projects/example-project-03.png
+public/images/projects/example-project-mobile.webp
+public/images/projects/example-project-mobile-02.webp
 ```
 
-The exact project filename is the preferred preview. The default gallery order places a `-desktop` image next, followed by numbered or named images and then `-mobile` or `-phone` images. InvoiceFlow and Luxora use the order in their respective tables. The stage prefers a desktop image when available. A suffix must follow the complete project ID with a hyphen.
+The exact project filename is the preferred preview. The default gallery order places a `-desktop` image next, followed by numbered or named images and then `-mobile` or `-phone` images. All six projects use the order in their respective tables. The stage prefers a desktop image when available. A suffix must follow the complete project ID with a hyphen.
 
 When multiple encodings of the same filename exist, only the preferred format is displayed. For example, `invoiceflow-ui.avif` takes priority over `invoiceflow-ui.webp`. Authentic bitmap images take precedence over decorative SVG artwork.
 
@@ -76,7 +149,7 @@ Images retain their proportions with `object-fit: contain`. Portrait screenshots
 
 ## Missing and failed assets
 
-Four projects use editorial covers in `public/media/covers/`. Each carries the localized **Decorative project artwork** label. Authentic captures in `public/images/projects/` take priority over these covers. If a capture fails, the preview falls back to the available editorial cover, then to typeset project information. Descriptions, links and case studies remain available throughout.
+All six projects use their own screenshots. If a lead image fails, the showcase falls back to typeset project information. Descriptions, links and case studies remain available.
 
 The main preview and gallery use localized alternative text. Review the relevant project’s `screenshotAlt` under `src/locales/*/common.json` when replacing decorative artwork with an authentic capture.
 

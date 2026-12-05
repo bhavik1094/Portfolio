@@ -1,0 +1,358 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "deviceScaleFactor": 1,
+  "environment": "Local production preview in headless Chrome. Touch viewports emulated. rAF sampled during wheel transitions.",
+  "sizes": [
+    {
+      "size": "1920x1080",
+      "initialSolarImageRequests": 0,
+      "route": [
+        "Adhyashakti Solar",
+        "Aurelia Admin",
+        "Adhyashakti Solar",
+        "Shree Krishna Nasta House",
+        "Adhyashakti Solar"
+      ],
+      "progress": 0.833442,
+      "railReleased": true,
+      "frameIntervalsMs": {
+        "samples": 140,
+        "median": 16.7,
+        "p95": 16.9,
+        "max": 17.6
+      },
+      "reversiblePose": true,
+      "sceneRequests": [
+        {
+          "file": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "bytes": 38816,
+          "ms": 47.5
+        },
+        {
+          "file": "adhyashakti-solar-systems-400-C4tHhQ_o.webp",
+          "bytes": 6396,
+          "ms": 45.5
+        },
+        {
+          "file": "adhyashakti-solar-about-400-ji9OC-MC.webp",
+          "bytes": 9576,
+          "ms": 53.7
+        },
+        {
+          "file": "solar-handset-C7ksKcg5.webp",
+          "bytes": 41468,
+          "ms": 55.9
+        }
+      ],
+      "imageBytes": 96256,
+      "scene": [
+        {
+          "src": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "x": 829,
+          "y": 321,
+          "w": 736,
+          "h": 349,
+          "ratioError": 0.22414698162731383
+        },
+        {
+          "src": "adhyashakti-solar-about-400-ji9OC-MC.webp",
+          "x": 834,
+          "y": 701,
+          "w": 334,
+          "h": 153,
+          "ratioError": 0.4640042038886065
+        },
+        {
+          "src": "adhyashakti-solar-systems-400-C4tHhQ_o.webp",
+          "x": 1190,
+          "y": 706,
+          "w": 320,
+          "h": 151,
+          "ratioError": 0.2970557308096602
+        },
+        {
+          "src": "solar-handset-C7ksKcg5.webp",
+          "x": 1622,
+          "y": 472,
+          "w": 169,
+          "h": 346,
+          "ratioError": 1.0366300366300152
+        }
+      ],
+      "gallery": [
+        "adhyashakti-solar.webp",
+        "adhyashakti-solar-systems.webp",
+        "adhyashakti-solar-comparison.webp",
+        "adhyashakti-solar-about.webp",
+        "adhyashakti-solar-site-assessment.webp",
+        "adhyashakti-solar-rooftop-guide.webp",
+        "adhyashakti-solar-quote-checklist.webp",
+        "adhyashakti-solar-mobile-home.webp"
+      ]
+    },
+    {
+      "size": "1440x900",
+      "initialSolarImageRequests": 0,
+      "route": [
+        "Adhyashakti Solar",
+        "Aurelia Admin",
+        "Adhyashakti Solar",
+        "Shree Krishna Nasta House",
+        "Adhyashakti Solar"
+      ],
+      "progress": 0.833358,
+      "railReleased": true,
+      "frameIntervalsMs": {
+        "samples": 139,
+        "median": 16.7,
+        "p95": 16.9,
+        "max": 17.5
+      },
+      "reversiblePose": true,
+      "sceneRequests": [
+        {
+          "file": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "bytes": 38816,
+          "ms": 36.2
+        },
+        {
+          "file": "adhyashakti-solar-systems-400-C4tHhQ_o.webp",
+          "bytes": 6396,
+          "ms": 35
+        },
+        {
+          "file": "adhyashakti-solar-about-400-ji9OC-MC.webp",
+          "bytes": 9576,
+          "ms": 46
+        },
+        {
+          "file": "solar-handset-C7ksKcg5.webp",
+          "bytes": 41468,
+          "ms": 27.9
+        }
+      ],
+      "imageBytes": 96256,
+      "scene": [
+        {
+          "src": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "x": 622,
+          "y": 295,
+          "w": 551,
+          "h": 261,
+          "ratioError": 0.20787401574801834
+        },
+        {
+          "src": "adhyashakti-solar-about-400-ji9OC-MC.webp",
+          "x": 626,
+          "y": 582,
+          "w": 246,
+          "h": 113,
+          "ratioError": 0.1728849185496557
+        },
+        {
+          "src": "adhyashakti-solar-systems-400-C4tHhQ_o.webp",
+          "x": 892,
+          "y": 586,
+          "w": 237,
+          "h": 110,
+          "ratioError": 0.09516298633018039
+        },
+        {
+          "src": "solar-handset-C7ksKcg5.webp",
+          "x": 1216,
+          "y": 411,
+          "w": 121,
+          "h": 253,
+          "ratioError": 0.5934065934065984
+        }
+      ],
+      "gallery": [
+        "adhyashakti-solar.webp",
+        "adhyashakti-solar-systems.webp",
+        "adhyashakti-solar-comparison.webp",
+        "adhyashakti-solar-about.webp",
+        "adhyashakti-solar-site-assessment.webp",
+        "adhyashakti-solar-rooftop-guide.webp",
+        "adhyashakti-solar-quote-checklist.webp",
+        "adhyashakti-solar-mobile-home.webp"
+      ]
+    },
+    {
+      "size": "768x1024",
+      "initialSolarImageRequests": 0,
+      "touchDown": 7299,
+      "touchBack": 7189,
+      "sceneRequests": [
+        {
+          "file": "solar-handset-C7ksKcg5.webp",
+          "bytes": 41468,
+          "ms": 26
+        },
+        {
+          "file": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "bytes": 38816,
+          "ms": 26.5
+        }
+      ],
+      "imageBytes": 80284,
+      "scene": [
+        {
+          "src": "adhyashakti-solar-900-Dkglgtdj.webp",
+          "x": 66,
+          "y": 235,
+          "w": 479,
+          "h": 228,
+          "ratioError": 0.2509186351705921
+        },
+        {
+          "src": "solar-handset-C7ksKcg5.webp",
+          "x": 568,
+          "y": 243,
+          "w": 138,
+          "h": 297,
+          "ratioError": 0.10256410256408799
+        }
+      ],
+      "gallery": [
+        "adhyashakti-solar.webp",
+        "adhyashakti-solar-systems.webp",
+        "adhyashakti-solar-comparison.webp",
+        "adhyashakti-solar-about.webp",
+        "adhyashakti-solar-site-assessment.webp",
+        "adhyashakti-solar-rooftop-guide.webp",
+        "adhyashakti-solar-quote-checklist.webp",
+        "adhyashakti-solar-mobile-home.webp"
+      ]
+    },
+    {
+      "size": "390x844",
+      "initialSolarImageRequests": 0,
+      "touchDown": 7408,
+      "touchBack": 7298,
+      "sceneRequests": [
+        {
+          "file": "adhyashakti-solar-400-C3ndKiA5.webp",
+          "bytes": 10192,
+          "ms": 15.2
+        },
+        {
+          "file": "solar-handset-C7ksKcg5.webp",
+          "bytes": 41468,
+          "ms": 37.9
+        }
+      ],
+      "imageBytes": 51660,
+      "scene": [
+        {
+          "src": "adhyashakti-solar-400-C3ndKiA5.webp",
+          "x": 36,
+          "y": 190,
+          "w": 239,
+          "h": 114,
+          "ratioError": 0.11128608923884542
+        },
+        {
+          "src": "solar-handset-C7ksKcg5.webp",
+          "x": 290,
+          "y": 199,
+          "w": 65,
+          "h": 141,
+          "ratioError": 1.1538461538461604
+        }
+      ],
+      "gallery": [
+        "adhyashakti-solar.webp",
+        "adhyashakti-solar-systems.webp",
+        "adhyashakti-solar-comparison.webp",
+        "adhyashakti-solar-about.webp",
+        "adhyashakti-solar-site-assessment.webp",
+        "adhyashakti-solar-rooftop-guide.webp",
+        "adhyashakti-solar-quote-checklist.webp",
+        "adhyashakti-solar-mobile-home.webp"
+      ]
+    }
+  ],
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "gu",
+    "hi",
+    "ja"
+  ],
+  "errors": [],
+  "reducedMotion": true,
+  "portfolioRegression": {
+    "status": "passed",
+    "browserErrors": [],
+    "viewports": [
+      {
+        "size": "1920x1080",
+        "sections": 14,
+        "projectSequence": [
+          "InvoiceFlow UI",
+          "Luxora E-commerce",
+          "Invoxa",
+          "Aurelia Admin",
+          "Adhyashakti Solar",
+          "Shree Krishna Nasta House",
+          "Adhyashakti Solar",
+          "Aurelia Admin",
+          "Invoxa",
+          "Luxora E-commerce",
+          "InvoiceFlow UI"
+        ],
+        "releaseAfterLast": true,
+        "caseStudies": []
+      },
+      {
+        "size": "1440x900",
+        "sections": 14,
+        "projectSequence": [
+          "InvoiceFlow UI",
+          "Luxora E-commerce",
+          "Invoxa",
+          "Aurelia Admin",
+          "Adhyashakti Solar",
+          "Shree Krishna Nasta House",
+          "Adhyashakti Solar",
+          "Aurelia Admin",
+          "Invoxa",
+          "Luxora E-commerce",
+          "InvoiceFlow UI"
+        ],
+        "releaseAfterLast": true,
+        "caseStudies": []
+      },
+      {
+        "size": "768x1024",
+        "sections": 14,
+        "projectSequence": [],
+        "caseStudies": []
+      },
+      {
+        "size": "390x844",
+        "sections": 14,
+        "projectSequence": [],
+        "caseStudies": [
+          "InvoiceFlow UI",
+          "Luxora E-commerce",
+          "Invoxa",
+          "Aurelia Admin",
+          "Adhyashakti Solar",
+          "Shree Krishna Nasta House"
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "files": 10,
+    "passed": 82,
+    "failed": 0
+  },
+  "build": {
+    "status": "passed",
+    "warning": "The existing HeroScene chunk exceeds the 500 kB Vite advisory threshold."
+  }
+}

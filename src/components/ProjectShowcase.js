@@ -11,10 +11,10 @@ const easeBetween = (start, end, value) => {
 const shotSettings = {
   silver: { device: 'notebook', yaw: -6, pitch: 2, light: [156, 148, 198] },
   copper: { device: 'display', yaw: -7, pitch: 1, light: [183, 135, 95] },
-  sage:   { device: 'notebook', yaw: -11, pitch: -2, light: [125, 163, 143] },
-  violet: { device: 'display', yaw: 12, pitch: 2, light: [150, 144, 174] },
-  solar:  { device: 'notebook', yaw: 7, pitch: -2, light: [182, 177, 115] },
-  sand:   { device: 'tablet', yaw: -9, pitch: 5, light: [177, 145, 111] },
+  sage:   { device: 'display', yaw: -3, pitch: 1, light: [152, 144, 172] },
+  violet: { device: 'display', yaw: -2, pitch: 1, light: [110, 112, 177] },
+  solar:  { device: 'display', yaw: -4, pitch: 1, light: [209, 164, 103] },
+  sand:   { device: 'display', yaw: 3, pitch: -1, light: [206, 143, 81] },
 };
 
 /** A native sticky rail: scroll keeps its normal direction and is never intercepted. */
@@ -97,6 +97,11 @@ const ProjectShowcase = ({ projects, activeId, onActiveIdChange, onOpen, t, filt
         plane.style.setProperty('--glint', `${43 + distance * 72}%`);
         plane.style.setProperty('--floor-scale', String(1 - travel * .30));
         const device = projects[planeIndex].sceneDevice;
+        if (device === 'nasta' && planeIndex === projects.length - 1) {
+          // The final pullback starts only once the sticky stage is leaving the viewport.
+          const release = easeBetween(0, .85, 1 - rect.bottom / window.innerHeight);
+          plane.style.setProperty('--nasta-release', String(release));
+        }
         if (device) {
           const entry = clamp(rect.top / window.innerHeight, 0, 1);
           plane.style.setProperty(`--${device}-travel`, String(Math.max(travel, entry)));

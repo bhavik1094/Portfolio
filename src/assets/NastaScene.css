@@ -1,0 +1,80 @@
+.work-device-plane.device-nasta {
+  width: 96%;
+  max-width: min(1020px, calc((100svh - 285px) * 1.42));
+  aspect-ratio: 1.51;
+}
+.nasta-studio {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  --approach: var(--nasta-travel, 0);
+  --release: var(--nasta-release, 0);
+  transform: translate3d(0,calc(var(--release) * 25px),calc(var(--release) * -160px)) rotateX(calc(var(--release) * 5deg));
+}
+.nasta-table-shadow {
+  position: absolute;
+  inset: 77% 2% -7%;
+  background: radial-gradient(ellipse at 50% 51%, #1d0e0994, transparent 67%);
+  transform: translateZ(-110px);
+}
+.device-nasta .nasta-studio { top: -8%; }
+.work-scene-sand .work-scene-open { bottom: 1%; }
+.nasta-frame, .nasta-proof { position: absolute; display: block; box-sizing: border-box; }
+.nasta-studio img { display: block; width: 100%; height: auto; }
+.nasta-home {
+  width: 84%; left: 8%; top: 2%;
+  padding: clamp(3px,.32vw,6px);
+  border: 1px solid #bda98e;
+  border-radius: 8px;
+  background: linear-gradient(115deg,#6a5140 2%,#eed5ab 22%,#3d302d 36%,#282629 66%,#987b5f 91%,#dbb991);
+  background-size: 180% 100%;
+  background-position: var(--glint,43%) center;
+  box-shadow: inset 0 1px #fff0dc88, 0 2px #5a483e, 2px 3px #382d29, 0 16px 24px -14px #1f0d0782;
+  transform: translate3d(0,calc(var(--approach) * -9px),calc(var(--approach) * -104px)) rotateY(-2deg);
+}
+.nasta-home img { border-radius: 4px; }
+.nasta-home::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(112deg,transparent 29%,#ffe3ad35 48%,transparent 62%);
+  background-size: 225% 100%;
+  background-position: var(--glint,43%) center;
+  opacity: max(var(--approach), var(--release));
+}
+.nasta-folio {
+  position: absolute;
+  left: 5.5%; width: 89%; top: 68%; height: 29%;
+  transform-style: preserve-3d;
+  transform: translate3d(0,calc(var(--approach) * 16px),calc(30px - var(--release) * 88px)) rotateX(8deg);
+}
+.nasta-folio .nasta-frame {
+  width: 50%;
+  padding: 1.1% 1.1% 1.4%;
+  border: 1px solid #97765b;
+  border-bottom: 3px solid #593829;
+  border-radius: 2px 3px 4px 2px;
+  background: linear-gradient(103deg,#f1debb,#fff0d4 78%,#d1bc99);
+  box-shadow: inset 0 0 0 1px #fff4dc, 0 1px #c0a186, 0 9px 15px -8px #22130dc7;
+  transform: rotateY(calc(var(--angle) + var(--approach) * var(--fold) + var(--release) * var(--fold)));
+}
+.nasta-menu { right: 50%; transform-origin: right center; --angle: 8deg; --fold: 16deg; opacity: clamp(0,calc((.74 - var(--approach)) * 4),1); }
+.nasta-party { left: 50%; transform-origin: left center; --angle: -8deg; --fold: -23deg; opacity: clamp(0,calc((.53 - var(--approach)) * 4),1); }
+.nasta-folio .nasta-party { background: linear-gradient(100deg,#c5af8b,#efdbb8 6%,#fff0d4 92%,#d5bc96); }
+.work-open:has(.nasta-studio) { background: radial-gradient(ellipse at 65% 30%, #624530, #342820 66%, #261f1c); }
+html[data-theme="light"] .work-open:has(.nasta-studio) { background: radial-gradient(ellipse at 65% 30%, #f6e6cf, #e4d6c4 70%, #cfc1ae); }
+.work-open > .nasta-studio { width: 94%; height: auto; aspect-ratio: 1.56; margin: auto; }
+.nasta-compact .nasta-home { left: 2%; width: 96%; top: 3%; transform: none; }
+.nasta-proof {
+  width: 74%; left: 14%; bottom: 0;
+  padding: 1.1%; border-radius: 2px;
+  background: #f3e5cb;
+  box-shadow: 0 2px #a08464, 1px 6px 9px #26180e52;
+  transform: rotate(-1.5deg);
+}
+.work-open:has(.nasta-studio) .work-open-arrow { top: auto; bottom: .45rem; right: .45rem; }
+.work-case-gallery[data-project="shree-krishna-nasta-house"] .work-gallery-frame img { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .nasta-studio, .nasta-studio .nasta-frame, .nasta-proof, .nasta-table-shadow { transform: none; }
+}

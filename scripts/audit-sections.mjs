@@ -77,6 +77,18 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
           await evaluate("window.scrollTo({top:scrollY+document.querySelector('.work-open:has(.luxora-campaign)').getBoundingClientRect().top-85,behavior:'instant'})");
           result.luxoraScene = await checkSceneImages(evaluate, until, '.luxora-frame img', width <= 600 ? 2 : 6);
           await capture('project-02');
+          await evaluate("document.querySelector('.work-open:has(.invoxa-studio)').scrollIntoView({block:'center',behavior:'instant'})");
+          result.invoxaScene = await checkSceneImages(evaluate, until, '.invoxa-layer img', 2);
+          await capture('project-03');
+          await evaluate("document.querySelector('.work-open:has(.aurelia-rig)').scrollIntoView({block:'center',behavior:'instant'})");
+          result.aureliaScene = await checkSceneImages(evaluate, until, '.aurelia-monitor img', 1);
+          await capture('project-04');
+          await evaluate("document.querySelector('.work-open:has(.solar-studio)').scrollIntoView({block:'center',behavior:'instant'})");
+          result.solarScene = await checkSceneImages(evaluate, until, '.solar-device img', 2);
+          await capture('project-05');
+          await evaluate("document.querySelector('.work-open:has(.nasta-studio)').scrollIntoView({block:'center',behavior:'instant'})");
+          result.nastaScene = await checkSceneImages(evaluate, until, '.nasta-studio img', 2);
+          await capture('project-06');
         } else {
           await auditWheelGallery({ send, evaluate, until, capture, result, width, height });
         }
@@ -93,9 +105,16 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
         const links = await evaluate("[...document.querySelectorAll('[role=dialog] .work-links a')].map(a=>a.href)");
         assert.ok(links.length);
         result.links.push(...links);
-        if (i <= 1) {
-          const count = i === 0 ? 6 : 7;
-          const names = i === 0 ? ['invoice-gallery-dashboard', 'invoice-gallery-mobile'] : ['luxora-gallery-home', 'luxora-gallery-mobile-product'];
+        const gallery = [
+          [6, 'invoice-gallery-dashboard', 'invoice-gallery-mobile'],
+          [7, 'luxora-gallery-home', 'luxora-gallery-mobile-product'],
+          [5, 'invoxa-gallery-dashboard', 'invoxa-gallery-mobile'],
+          [3, 'aurelia-gallery-dashboard', 'aurelia-gallery-orders'],
+          [8, 'solar-gallery-home', 'solar-gallery-mobile'],
+          [5, 'nasta-gallery-home', 'nasta-gallery-packaging'],
+        ][i];
+        if (gallery) {
+          const [count, firstCapture, lastCapture] = gallery;
           await delay(350);
           if (i === 0) await capture('case-study');
           const figures = "[...document.querySelectorAll('[role=dialog] .work-gallery-frame')]";
@@ -105,7 +124,7 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
             await evaluate(figure + ".scrollIntoView({block:'center',behavior:'instant'})");
             await until(figure + ".querySelector('img')?.naturalWidth>0", title + ' gallery image did not load');
             assert.ok(await evaluate(figure + ".querySelector('img').src===" + figure + ".querySelector('a').href"));
-            if (shot === 0 || shot === count - 1) await capture(names[shot ? 1 : 0]);
+            if (shot === 0 || shot === count - 1) await capture(shot ? lastCapture : firstCapture);
           }
         }
         await press('Escape');
@@ -179,12 +198,23 @@ async function auditWheelGallery({ send, evaluate, until, capture, result, width
     result.wheel.push({ project: projects[index], counter, progress, stageTop: Math.round(stageTop) });
     if (i === 0) result.invoiceScene = await checkSceneImages(evaluate, until, '.invoice-layer img', 6);
     if (i === 1) result.luxoraScene = await checkSceneImages(evaluate, until, '.luxora-frame img', 6);
+    if (i === 2) result.invoxaScene = await checkSceneImages(evaluate, until, '.invoxa-layer img', 5);
+    if (i === 3) result.aureliaScene = await checkSceneImages(evaluate, until, '.aurelia-monitor img', 3);
+    if (i === 4) result.solarScene = await checkSceneImages(evaluate, until, '.solar-device img', 4);
+    if (i === 5) {
+      result.nastaScene = await checkSceneImages(evaluate, until, '.nasta-frame img', 3);
+      const clearance = await evaluate("document.querySelector('.work-scene-open').getBoundingClientRect().top - Math.max(...[...document.querySelectorAll('.nasta-folio .nasta-frame')].map(e=>e.getBoundingClientRect().bottom))");
+      assert.ok(clearance >= 8, 'The open menu overlaps the case-study control');
+    }
     if (i <= lastIndex) await capture('project-' + number);
     if (i === lastIndex) {
       await wheel(height*.58);
       await until(`${stage}.getBoundingClientRect().top < -innerHeight*.4`, 'Native scroll failed to exit after last project');
+      const release = "Number(getComputedStyle(document.querySelector('.device-nasta')).getPropertyValue('--nasta-release'))";
+      await until(release + ' > .25', 'The final camera did not pull back on release');
       await wheel(-height*.58);
       await until(`Math.abs(${stage}.getBoundingClientRect().top)<16`, 'Native scroll failed to re-enter gallery');
+      await until(release + ' < .01', 'The final camera did not return to its settled pose');
       result.releasedAfterLast = true;
     }
   }

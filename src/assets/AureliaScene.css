@@ -1,0 +1,60 @@
+.work-device-plane.device-aurelia {
+  width: 97%;
+  max-width: min(1020px, calc((100svh - 252px) * 1.42));
+  aspect-ratio: 1.42;
+}
+.aurelia-rig {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  --fold: var(--aurelia-travel, 0);
+}
+.device-aurelia .aurelia-rig { top: -4%; }
+.aurelia-base, .aurelia-mast, .aurelia-monitor { position: absolute; display: block; box-sizing: border-box; }
+.aurelia-base {
+  width: 31%; height: 2.4%; left: 34.5%; bottom: 3%;
+  transform: translateZ(-10px) rotateX(25deg);
+  border-radius: 12% / 50%;
+  background: linear-gradient(#a6afbd 0%, #707888 32%, #323948 65%, #1c202a);
+  box-shadow: 0 5px 8px #0a0b1254, 0 11px 19px #0a0b1230;
+}
+.aurelia-mast {
+  left: 46.6%; width: 6.8%; top: 37%; bottom: 5%;
+  background: linear-gradient(90deg, #373d4c, #9199a7 13%, #636d7f 23%, #424858 75%, #262b35 95%, #717983);
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  transform: translateZ(-13px);
+}
+.aurelia-monitor {
+  padding: clamp(2px,.25vw,5px);
+  border: 1px solid #8991a3;
+  border-bottom: 3px solid #414958;
+  border-radius: 5px;
+  background: linear-gradient(115deg,#353c48 8%,#a6b0c3 45%,#282d3b 51%,#7d83a5);
+  background-size: 180% 100%; background-position: var(--glint,43%) center;
+  box-shadow: inset 0 1px #fbfcff8f, 1px 2px 0 #262b38, 0 10px 18px -9px #090a107a;
+}
+.aurelia-monitor img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.aurelia-dashboard {
+  left: 13.5%; width: 73%; top: 3.5%;
+  transform: translate3d(0,calc(var(--fold) * -12px),calc(12px - var(--fold) * 85px));
+}
+.aurelia-users, .aurelia-orders {
+  width: 40%; top: 55%;
+  transform: translate3d(calc(var(--fold) * var(--slide)),calc(var(--fold) * 9px),
+    calc(22px - var(--fold) * var(--depth))) rotateY(calc(var(--angle) + var(--fold) * var(--hinge))) rotateX(-5deg);
+}
+.aurelia-users { right: 51.5%; transform-origin: right center; --angle: 12deg; --hinge: 33deg; --slide: 7px; --depth: 90px; }
+.aurelia-orders { left: 51.5%; transform-origin: left center; --angle: -12deg; --hinge: -38deg; --slide: -7px; --depth: 105px; }
+.work-open:has(.aurelia-rig) { background: radial-gradient(ellipse at 51% 66%,#323747,#1c202b 55%,#12141c); }
+html[data-theme="light"] .work-open:has(.aurelia-rig) { background: radial-gradient(ellipse at 51% 66%,#c8cbd9,#e2e5ed 56%,#eff0f5); }
+.work-open > .aurelia-rig { width: 93%; height: auto; aspect-ratio: 1.65; margin: auto; }
+.work-open:has(.aurelia-rig) .work-open-arrow { top: auto; bottom: .5rem; right: .5rem; }
+.aurelia-compact .aurelia-dashboard { width: 98%; left: 1%; top: 2%; }
+.aurelia-compact .aurelia-base { bottom: 3%; }
+.work-case-gallery[data-project="aurelia-admin"] .work-gallery-frame img { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .aurelia-monitor, .aurelia-base, .aurelia-mast { transform: none; }
+}

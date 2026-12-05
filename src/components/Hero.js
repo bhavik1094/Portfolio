@@ -162,7 +162,6 @@ const Hero = () => {
                 <Portrait alt="Bhavik Patel" width="1086" height="1448" fetchPriority="high" decoding="async" />
               </a>
             </motion.div>
-            <figcaption><span>Bhavik Patel</span><span>{t('hero.avatarRole')}</span></figcaption>
           </figure>
         </div>
         <motion.div className="hero-detail-row" {...reveal(0.45)}>

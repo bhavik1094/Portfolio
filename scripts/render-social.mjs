@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { copies } from './seo-pages.mjs';
+import { copies, photo } from './seo-pages.mjs';
 
 const requireTool = createRequire(join(resolve(process.env.PORTFOLIO_BENCH_MODULES), 'resolve.cjs'));
 const browser = await requireTool('puppeteer-core').launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless:true});
@@ -29,7 +29,8 @@ try {
   await page.setViewport({width:1200,height:630,deviceScaleFactor:1});
   for (const p of [null,...copies.en.projects.items]) {
     const id=p?.id || 'bhavik-patel';
-    const image=!p?'media/bhavik-patel-800.webp':['invoiceflow-ui','luxora-ecommerce'].includes(id)?'images/projects/'+id+'.webp':'media/covers/'+id+'.webp';
+    if (process.argv[2] && process.argv[2] !== id) continue;
+    const image=p?photo(id):'media/bhavik-patel-800.webp';
     const title=p?p.title.replace('E-commerce','<span style="white-space:nowrap">E-commerce</span>'):'BHAVIK<br>PATEL';
     const tech=p?p.technologies.slice(0,3).join(' · '):'React &amp; ASP.NET Core';
     await page.setContent(`<style>${cardCss}</style><body class="${p?'project':'home'}"><header><span><img src="${mark}">Bhavik Patel</span><span>${p?'Selected work':'Engineering portfolio'}</span></header>
@@ -38,6 +39,10 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
     await page.screenshot({path:'public/social/'+id+'.jpg',type:'jpeg',quality:88});
   }
+  if (!process.argv[2]) await renderIcons(page);
+} finally { await browser.close(); }
+
+async function renderIcons(page) {
   const icons = [];
   for (const size of [16,32,48,180,192,512]) {
     await page.setViewport({width:size,height:size,deviceScaleFactor:1});
@@ -58,4 +63,4 @@ try {
     offset+=png.length;
   });
   writeFileSync('public/favicon.ico',Buffer.concat([header,...icons.map(icon=>icon.png)]));
-} finally { await browser.close(); }
+}

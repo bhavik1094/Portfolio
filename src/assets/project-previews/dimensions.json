@@ -86,5 +86,169 @@
       400,
       900
     ]
+  },
+  "invoxa-dashboard.webp": {
+    "width": 1917,
+    "height": 908,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoxa-products-services.webp": {
+    "width": 1915,
+    "height": 896,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoxa-clients.webp": {
+    "width": 1913,
+    "height": 901,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoxa-settings.webp": {
+    "width": 1911,
+    "height": 908,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "invoxa-mobile-dashboard.webp": {
+    "width": 270,
+    "height": 596,
+    "widths": []
+  },
+  "aurelia-admin.webp": {
+    "width": 1903,
+    "height": 912,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "aurelia-admin-users.webp": {
+    "width": 1320,
+    "height": 920,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "aurelia-admin-orders.webp": {
+    "width": 1320,
+    "height": 920,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar.webp": {
+    "width": 1905,
+    "height": 902,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-systems.webp": {
+    "width": 1902,
+    "height": 889,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-comparison.webp": {
+    "width": 1897,
+    "height": 906,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-about.webp": {
+    "width": 1903,
+    "height": 897,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-site-assessment.webp": {
+    "width": 1903,
+    "height": 907,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-rooftop-guide.webp": {
+    "width": 1895,
+    "height": 877,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-quote-checklist.webp": {
+    "width": 1910,
+    "height": 910,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "adhyashakti-solar-mobile-home.webp": {
+    "width": 487,
+    "height": 627,
+    "widths": []
+  },
+  "shree-krishna-nasta-house.webp": {
+    "width": 1904,
+    "height": 911,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "shree-krishna-nasta-house-menu.webp": {
+    "width": 1897,
+    "height": 905,
+    "widths": [
+      400,
+      560,
+      900
+    ]
+  },
+  "shree-krishna-nasta-house-party-menu.webp": {
+    "width": 1898,
+    "height": 910,
+    "widths": [
+      400,
+      560,
+      900
+    ]
+  },
+  "shree-krishna-nasta-house-story.webp": {
+    "width": 1903,
+    "height": 903,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "shree-krishna-nasta-house-packaging.webp": {
+    "width": 1901,
+    "height": 894,
+    "widths": [
+      400,
+      900
+    ]
   }
 }

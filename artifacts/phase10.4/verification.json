@@ -1,0 +1,772 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "deviceScaleFactor": 1,
+  "sizes": [
+    {
+      "size": "1920x1080",
+      "initialImageRequests": 0,
+      "release": 0.7142975246684073,
+      "images": [
+        {
+          "file": "shree-krishna-nasta-house-menu-560-_qVOr5JZ.webp",
+          "bytes": 17080
+        },
+        {
+          "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bytes": 64680
+        },
+        {
+          "file": "shree-krishna-nasta-house-party-menu-560-ChKs9UG0.webp",
+          "bytes": 17882
+        }
+      ],
+      "payload": 99642,
+      "frames": [
+        {
+          "src": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bounds": [
+            886,
+            211,
+            1713,
+            609
+          ],
+          "ratioError": 0.22216386554623568
+        },
+        {
+          "src": "shree-krishna-nasta-house-menu-560-_qVOr5JZ.webp",
+          "bounds": [
+            795,
+            657,
+            1288,
+            902
+          ],
+          "ratioError": 0.32314180284660665
+        },
+        {
+          "src": "shree-krishna-nasta-house-party-menu-560-ChKs9UG0.webp",
+          "bounds": [
+            1309,
+            657,
+            1793,
+            891
+          ],
+          "ratioError": 0.3287671232876619
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "initialImageRequests": 0,
+      "release": 0.7144514317558301,
+      "images": [
+        {
+          "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bytes": 64680
+        },
+        {
+          "file": "shree-krishna-nasta-house-menu-400-B1dfFIq2.webp",
+          "bytes": 10284
+        },
+        {
+          "file": "shree-krishna-nasta-house-party-menu-400-CD10aDj1.webp",
+          "bytes": 10686
+        }
+      ],
+      "payload": 85650,
+      "frames": [
+        {
+          "src": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bounds": [
+            665,
+            214,
+            1282,
+            511
+          ],
+          "ratioError": 0.7431722689075855
+        },
+        {
+          "src": "shree-krishna-nasta-house-menu-400-B1dfFIq2.webp",
+          "bounds": [
+            610,
+            547,
+            966,
+            722
+          ],
+          "ratioError": 0.7232472324723176
+        },
+        {
+          "src": "shree-krishna-nasta-house-party-menu-400-CD10aDj1.webp",
+          "bounds": [
+            982,
+            546,
+            1335,
+            716
+          ],
+          "ratioError": 0.027397260273971824
+        }
+      ]
+    },
+    {
+      "size": "768x1024",
+      "initialImageRequests": 0,
+      "images": [
+        {
+          "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bytes": 64680
+        },
+        {
+          "file": "nasta-menu-detail-900-D96iOwPs.webp",
+          "bytes": 46340
+        }
+      ],
+      "payload": 111020,
+      "frames": [
+        {
+          "src": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+          "bounds": [
+            81,
+            166,
+            688,
+            457
+          ],
+          "ratioError": 0.5709033613445627
+        },
+        {
+          "src": "nasta-menu-detail-900-D96iOwPs.webp",
+          "bounds": [
+            160,
+            472,
+            621,
+            559
+          ],
+          "ratioError": 0.3090909090909122
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "initialImageRequests": 0,
+      "images": [
+        {
+          "file": "shree-krishna-nasta-house-400-GLefW_dU.webp",
+          "bytes": 19280
+        },
+        {
+          "file": "nasta-menu-detail-400-DJjx4d9e.webp",
+          "bytes": 12188
+        }
+      ],
+      "payload": 31468,
+      "frames": [
+        {
+          "src": "shree-krishna-nasta-house-400-GLefW_dU.webp",
+          "bounds": [
+            43,
+            195,
+            347,
+            340
+          ],
+          "ratioError": 0.024684873949581743
+        },
+        {
+          "src": "nasta-menu-detail-400-DJjx4d9e.webp",
+          "bounds": [
+            81,
+            348,
+            315,
+            392
+          ],
+          "ratioError": 0.3390909090909062
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "hi",
+    "gu",
+    "ja"
+  ],
+  "errors": [],
+  "reducedMotion": true,
+  "showcase": [
+    {
+      "size": "1920x1080",
+      "sections": 14,
+      "scroll": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.16701,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333744,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.50031,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667044,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.83361,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 06",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.83361,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667044,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.50031,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333744,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.16701,
+          "stageTop": 0
+        }
+      ],
+      "releaseAfterLast": true,
+      "caseStudies": [],
+      "contactSheetSources": [
+        {
+          "scene": "invoiceScene",
+          "assets": [
+            "invoiceflow-ui-customers.webp",
+            "invoiceflow-ui-reports.webp",
+            "invoiceflow-ui-new-invoice.webp",
+            "invoiceflow-ui.webp",
+            "invoiceflow-ui-invoice-preview.webp",
+            "invoiceflow-ui-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "luxoraScene",
+          "assets": [
+            "luxora-ecommerce-checkout.webp",
+            "luxora-ecommerce-collection.webp",
+            "luxora-ecommerce-cart-drawer.webp",
+            "luxora-ecommerce.webp",
+            "luxora-ecommerce-product-detail.webp",
+            "luxora-ecommerce-mobile-home.webp"
+          ]
+        },
+        {
+          "scene": "invoxaScene",
+          "assets": [
+            "invoxa-settings.webp",
+            "invoxa-products-services.webp",
+            "invoxa-clients.webp",
+            "invoxa-dashboard.webp",
+            "invoxa-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "aureliaScene",
+          "assets": [
+            "aurelia-admin.webp",
+            "aurelia-admin-users.webp",
+            "aurelia-admin-orders.webp"
+          ]
+        },
+        {
+          "scene": "solarScene",
+          "assets": [
+            "adhyashakti-solar.webp",
+            "adhyashakti-solar-about.webp",
+            "adhyashakti-solar-systems.webp",
+            "solar-handset-C7ksKcg5.webp"
+          ]
+        },
+        {
+          "scene": "nastaScene",
+          "assets": [
+            "shree-krishna-nasta-house.webp",
+            "shree-krishna-nasta-house-menu.webp",
+            "shree-krishna-nasta-house-party-menu.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "sections": 14,
+      "scroll": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.167094,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333761,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.500428,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667094,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.833761,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 06",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 06",
+          "progress": 0.833761,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 06",
+          "progress": 0.667094,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 06",
+          "progress": 0.500428,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 06",
+          "progress": 0.333761,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 06",
+          "progress": 0.167094,
+          "stageTop": 0
+        }
+      ],
+      "releaseAfterLast": true,
+      "caseStudies": [],
+      "contactSheetSources": [
+        {
+          "scene": "invoiceScene",
+          "assets": [
+            "invoiceflow-ui-customers.webp",
+            "invoiceflow-ui-reports.webp",
+            "invoiceflow-ui-new-invoice.webp",
+            "invoiceflow-ui.webp",
+            "invoiceflow-ui-invoice-preview.webp",
+            "invoiceflow-ui-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "luxoraScene",
+          "assets": [
+            "luxora-ecommerce-checkout.webp",
+            "luxora-ecommerce-collection.webp",
+            "luxora-ecommerce-cart-drawer.webp",
+            "luxora-ecommerce.webp",
+            "luxora-ecommerce-product-detail.webp",
+            "luxora-ecommerce-mobile-home.webp"
+          ]
+        },
+        {
+          "scene": "invoxaScene",
+          "assets": [
+            "invoxa-settings.webp",
+            "invoxa-products-services.webp",
+            "invoxa-clients.webp",
+            "invoxa-dashboard.webp",
+            "invoxa-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "aureliaScene",
+          "assets": [
+            "aurelia-admin.webp",
+            "aurelia-admin-users.webp",
+            "aurelia-admin-orders.webp"
+          ]
+        },
+        {
+          "scene": "solarScene",
+          "assets": [
+            "adhyashakti-solar.webp",
+            "adhyashakti-solar-about.webp",
+            "adhyashakti-solar-systems.webp",
+            "solar-handset-C7ksKcg5.webp"
+          ]
+        },
+        {
+          "scene": "nastaScene",
+          "assets": [
+            "shree-krishna-nasta-house.webp",
+            "shree-krishna-nasta-house-menu.webp",
+            "shree-krishna-nasta-house-party-menu.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "size": "768x1024",
+      "sections": 14,
+      "scroll": [],
+      "caseStudies": [],
+      "contactSheetSources": [
+        {
+          "scene": "invoiceScene",
+          "assets": [
+            "invoiceflow-ui-customers.webp",
+            "invoiceflow-ui-reports.webp",
+            "invoiceflow-ui-new-invoice.webp",
+            "invoiceflow-ui.webp",
+            "invoiceflow-ui-invoice-preview.webp",
+            "invoiceflow-ui-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "luxoraScene",
+          "assets": [
+            "luxora-ecommerce-checkout.webp",
+            "luxora-ecommerce-collection.webp",
+            "luxora-ecommerce-cart-drawer.webp",
+            "luxora-ecommerce.webp",
+            "luxora-ecommerce-product-detail.webp",
+            "luxora-ecommerce-mobile-home.webp"
+          ]
+        },
+        {
+          "scene": "invoxaScene",
+          "assets": [
+            "invoxa-dashboard.webp",
+            "invoxa-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "aureliaScene",
+          "assets": [
+            "aurelia-admin.webp"
+          ]
+        },
+        {
+          "scene": "solarScene",
+          "assets": [
+            "adhyashakti-solar.webp",
+            "solar-handset-C7ksKcg5.webp"
+          ]
+        },
+        {
+          "scene": "nastaScene",
+          "assets": [
+            "shree-krishna-nasta-house.webp",
+            "nasta-menu-detail-400-DJjx4d9e.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "sections": 14,
+      "scroll": [],
+      "caseStudies": [
+        "InvoiceFlow UI",
+        "Luxora E-commerce",
+        "Invoxa",
+        "Aurelia Admin",
+        "Adhyashakti Solar",
+        "Shree Krishna Nasta House"
+      ],
+      "contactSheetSources": [
+        {
+          "scene": "invoiceScene",
+          "assets": [
+            "invoiceflow-ui.webp",
+            "invoiceflow-ui-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "luxoraScene",
+          "assets": [
+            "luxora-ecommerce-mobile-product.webp",
+            "luxora-ecommerce-mobile-home.webp"
+          ]
+        },
+        {
+          "scene": "invoxaScene",
+          "assets": [
+            "invoxa-dashboard.webp",
+            "invoxa-mobile-dashboard.webp"
+          ]
+        },
+        {
+          "scene": "aureliaScene",
+          "assets": [
+            "aurelia-admin.webp"
+          ]
+        },
+        {
+          "scene": "solarScene",
+          "assets": [
+            "adhyashakti-solar.webp",
+            "solar-handset-C7ksKcg5.webp"
+          ]
+        },
+        {
+          "scene": "nastaScene",
+          "assets": [
+            "shree-krishna-nasta-house.webp",
+            "nasta-menu-detail-400-DJjx4d9e.webp"
+          ]
+        }
+      ]
+    }
+  ],
+  "liveDemos": [
+    {
+      "href": "https://invoiceflow-ui.vercel.app/",
+      "landed": "https://invoiceflow-ui.vercel.app/",
+      "title": "Dashboard · InvoiceFlow",
+      "http": 200,
+      "rendered": true
+    },
+    {
+      "href": "https://luxora-ecommerce-template.vercel.app/",
+      "landed": "https://luxora-ecommerce-template.vercel.app/",
+      "title": "LUXORA | Modern Luxury Fashion",
+      "http": 200,
+      "rendered": true
+    },
+    {
+      "href": "https://invoxa-beige.vercel.app/",
+      "landed": "https://invoxa-beige.vercel.app/",
+      "title": "Overview · Invoxa",
+      "http": 200,
+      "rendered": true
+    },
+    {
+      "href": "https://aurelia-admin-five.vercel.app/",
+      "landed": "https://aurelia-admin-five.vercel.app/",
+      "title": "Dashboard · Aurelia Admin",
+      "http": 200,
+      "rendered": true
+    },
+    {
+      "href": "https://adhyashakti-solar.vercel.app/",
+      "landed": "https://adhyashakti-solar.vercel.app/",
+      "title": "Residential Rooftop Solar | Adhyashakti Solar",
+      "http": 200,
+      "rendered": true
+    },
+    {
+      "href": "https://www.shreekrishnanastahouse.com/",
+      "landed": "https://www.shreekrishnanastahouse.com/",
+      "title": "Shree Krishna Nasta House — Authentic Gujarati Snacks, Paris",
+      "http": 200,
+      "rendered": true
+    }
+  ],
+  "performance": {
+    "method": "Three cold local headless Chrome runs per build, 1440 x 900 at DPR 1. Five wheel transitions between projects 05 and 06. Values reflect requestAnimationFrame callback intervals. Touch devices were emulated.",
+    "before": [
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 141,
+          "median": 16.7,
+          "p95": 16.9,
+          "max": 83.3
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house.webp",
+            "bytes": 181616
+          }
+        ],
+        "totalImageBytes": 181616
+      },
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 142,
+          "median": 16.7,
+          "p95": 16.9,
+          "max": 83.6
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house.webp",
+            "bytes": 181616
+          }
+        ],
+        "totalImageBytes": 181616
+      },
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 140,
+          "median": 16.7,
+          "p95": 17,
+          "max": 83.5
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house.webp",
+            "bytes": 181616
+          }
+        ],
+        "totalImageBytes": 181616
+      }
+    ],
+    "after": [
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 141,
+          "median": 16.7,
+          "p95": 16.9,
+          "max": 133.3
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+            "bytes": 64680
+          },
+          {
+            "file": "shree-krishna-nasta-house-menu-400-B1dfFIq2.webp",
+            "bytes": 10284
+          },
+          {
+            "file": "shree-krishna-nasta-house-party-menu-400-CD10aDj1.webp",
+            "bytes": 10686
+          }
+        ],
+        "totalImageBytes": 85650
+      },
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 141,
+          "median": 16.7,
+          "p95": 16.9,
+          "max": 133.2
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+            "bytes": 64680
+          },
+          {
+            "file": "shree-krishna-nasta-house-party-menu-400-CD10aDj1.webp",
+            "bytes": 10686
+          },
+          {
+            "file": "shree-krishna-nasta-house-menu-400-B1dfFIq2.webp",
+            "bytes": 10284
+          }
+        ],
+        "totalImageBytes": 85650
+      },
+      {
+        "version": "Chrome/158.0.8127.89",
+        "initialRequests": [],
+        "frames": {
+          "count": 139,
+          "median": 16.7,
+          "p95": 17,
+          "max": 117
+        },
+        "images": [
+          {
+            "file": "shree-krishna-nasta-house-900-BrmwCq3d.webp",
+            "bytes": 64680
+          },
+          {
+            "file": "shree-krishna-nasta-house-party-menu-400-CD10aDj1.webp",
+            "bytes": 10686
+          },
+          {
+            "file": "shree-krishna-nasta-house-menu-400-B1dfFIq2.webp",
+            "bytes": 10284
+          }
+        ],
+        "totalImageBytes": 85650
+      }
+    ],
+    "mainAssetGzipBytes": {
+      "before": {
+        "js": 97403,
+        "css": 21508
+      },
+      "after": {
+        "js": 98546,
+        "css": 22300
+      }
+    }
+  },
+  "regression": "Cold first reveal had a longer worst frame. The median remained 16.7 ms across all six runs.",
+  "automatedTests": {
+    "passed": 83,
+    "files": 10
+  },
+  "build": {
+    "status": "passed",
+    "warning": "Existing HeroScene bundle exceeds the 500 kB Vite advisory."
+  }
+}

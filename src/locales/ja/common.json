@@ -7,6 +7,7 @@
   },
   "language": { "label": "言語", "placeholder": "言語を選択", "ariaLabel": "ポートフォリオの言語を選択" },
   "nav": {
+    "back": "戻る",
     "about": "自己紹介",
     "mainLabel": "メインナビゲーション",
     "skipContent": "本文へスキップ", "brand": "Bhavik", "availability": "リモート Full-Stack", "projects": "プロジェクト", "skills": "スキル", "experience": "経験", "education": "学歴", "contact": "連絡先", "resume": "履歴書", "toggleTheme": "テーマ切替", "toggleNavigation": "ナビゲーション切替",
@@ -27,6 +28,32 @@
     "resume": "アニメーションを再開", "kicker": "現在使用中", "title": "モダンなプロダクトスタック", "ariaLabel": "現在使用中の技術", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "画像を原寸で開く：{{name}}",
+    "nastaViews": {
+      "menu": "蒸して作るグジャラートの軽食4品の写真、数量、価格を掲載した通常メニュー",
+      "party": "バタタ・ポハ、パヴ・バジ、セヴ・タメタ、ラサニヤ・バタカの一人分の料金を示すパーティーメニュー",
+      "story": "パリでグジャラート料理を作り、自ら届ける家族の物語",
+      "packaging": "汁漏れ防止、保温性、包装材の説明と注文リンク",
+      "detail": "カマン、ドクラ、タムタム・カマン、イダダのメニュー写真"
+    },
+    "solarViews": {
+      "systems": "パネル2枚と4枚の構成図を並べた住宅用太陽光発電システムの案内",
+      "comparison": "1.09 kWと2.18 kWの屋根設置型システムの仕様比較",
+      "about": "屋根の太陽光パネルのイメージ写真を添えた会社紹介",
+      "assessment": "現地確認に必要な屋根の状態、電力使用量、家庭の要望",
+      "guide": "屋根の面積や日当たりに合わせた設置計画のガイド",
+      "quote": "地域、希望システム、電力使用量を確認する見積もり用チェックリスト",
+      "mobile": "屋根の写真の上に見積もりとシステム選択のボタンがあるモバイル版ホームページ"
+    },
+    "aureliaViews": {
+      "users": "役割、招待状況、追加日を表示するチームメンバー一覧",
+      "orders": "顧客、金額、処理状況を表示し、条件で絞り込める注文履歴"
+    },
+    "invoxaViews": {
+      "products": "単価、標準税率、利用状況を確認できる商品・サービス一覧",
+      "clients": "連絡先と請求書の件数を表示し、ステータスで絞り込める顧客一覧",
+      "settings": "ロゴや連絡先を登録する事業者プロフィールと請求書の設定項目",
+      "mobile": "売上推移のグラフの上に請求額や入金額を表示した Invoxa のモバイル画面"
+    },
     "luxoraViews": {
       "collection": "絞り込みと4列の商品一覧を備えた新着コレクション",
       "product": "サテンドレスの商品ページと価格、色・サイズの選択、購入ボタン",
@@ -143,7 +170,8 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Invoxa ダッシュボードのホームページ",
+        "overview": "デモデータを使い、請求額・入金額・未収額・期限超過額を比較できます。請求担当者は顧客別の請求書を確認し、商品の単価や税率を調べ、請求書に記載する事業者情報を更新できます。",
+        "screenshotAlt": "Invoxa の概要画面。請求額・入金額・未収額・期限超過額と、売上推移・請求書のステータス別内訳",
         "scope": "請求ダッシュボードのデモ",
         "story": "顧客情報から PDF 請求書を作成し、財務の概要まで同じ React ダッシュボードで確認できます。"
       },
@@ -160,7 +188,7 @@
           "Recharts",
           "AG Grid"
         ],
-        "screenshotAlt": "Aurelia Admin ダッシュボードのホームページ",
+        "screenshotAlt": "Aurelia Admin のダッシュボード。対象期間の主要指標、売上の前期比較、カテゴリー別の売上を表示",
         "overview": "インタラクティブな分析、再利用可能な UI コンポーネント、高機能なデータテーブル、カスタマイズ可能なテーマ、レスポンシブなレイアウトを備えたプレミアム React 管理ダッシュボードテンプレート。",
         "architecture": [
           "React + Vite ダッシュボード",
@@ -186,7 +214,7 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Adhyashakti Solar のホームページ",
+        "screenshotAlt": "Adhyashakti Solar のホームページ。屋根の空撮イメージと住宅用設備の見積もりリンク",
         "scope": "事業者向けサイト",
         "story": "太陽光サービスを比較する人が、スマートフォンで内容を確認し、そのまま問い合わせフォームへ進めます。"
       },
@@ -201,7 +229,7 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Shree Krishna Nasta House のホームページ",
+        "screenshotAlt": "Shree Krishna Nasta House のホーム。笛を吹くクリシュナとグジャラートの軽食の注文リンク",
         "scope": "事業者向けサイト · WhatsApp 注文",
         "story": "パリの利用者が分類されたメニューからグジャラート料理を選び、WhatsApp で店舗に注文内容を送れます。"
       }

@@ -1,0 +1,40 @@
+{
+  "sitemap": 49,
+  "wheel": [
+    "InvoiceFlow UI",
+    "Luxora E-commerce",
+    "Invoxa",
+    "Aurelia Admin",
+    "Adhyashakti Solar",
+    "Shree Krishna Nasta House",
+    "Adhyashakti Solar",
+    "Aurelia Admin",
+    "Invoxa",
+    "Luxora E-commerce",
+    "InvoiceFlow UI"
+  ],
+  "releasesAndReenters": true,
+  "rootCase": true,
+  "failedClientKeepsMonitor": true,
+  "failedMonitorShowsProjectName": true,
+  "mobileLighthouse": {
+    "version": "13.7.0",
+    "formFactor": "mobile",
+    "categories": {
+      "performance": 92,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "lcpMs": 1619,
+    "cls": 0.05362341965091981,
+    "failures": [
+      "largest-contentful-paint",
+      "total-blocking-time",
+      "cumulative-layout-shift",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight",
+      "max-potential-fid"
+    ]
+  }
+}

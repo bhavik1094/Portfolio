@@ -1,0 +1,386 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "sizes": [
+    {
+      "size": "320x568",
+      "closed": {
+        "left": 21,
+        "right": 299,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          320,
+          568
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 12,
+        "right": 308,
+        "top": 14,
+        "bottom": 488,
+        "width": 296,
+        "height": 474,
+        "screen": [
+          320,
+          568
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 12,
+        "right": 308,
+        "top": 14,
+        "bottom": 527,
+        "width": 296,
+        "height": 513,
+        "screen": [
+          320,
+          568
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "360x640",
+      "closed": {
+        "left": 41,
+        "right": 319,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          360,
+          640
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 12,
+        "right": 348,
+        "top": 14,
+        "bottom": 488,
+        "width": 336,
+        "height": 474,
+        "screen": [
+          360,
+          640
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 12,
+        "right": 348,
+        "top": 14,
+        "bottom": 527,
+        "width": 336,
+        "height": 513,
+        "screen": [
+          360,
+          640
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "390x844",
+      "closed": {
+        "left": 56,
+        "right": 334,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          390,
+          844
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 12,
+        "right": 378,
+        "top": 14,
+        "bottom": 488,
+        "width": 366,
+        "height": 474,
+        "screen": [
+          390,
+          844
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 12,
+        "right": 378,
+        "top": 14,
+        "bottom": 527,
+        "width": 366,
+        "height": 513,
+        "screen": [
+          390,
+          844
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "430x932",
+      "closed": {
+        "left": 76,
+        "right": 354,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          430,
+          932
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 12,
+        "right": 418,
+        "top": 14,
+        "bottom": 488,
+        "width": 406,
+        "height": 474,
+        "screen": [
+          430,
+          932
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 12,
+        "right": 418,
+        "top": 14,
+        "bottom": 527,
+        "width": 406,
+        "height": 513,
+        "screen": [
+          430,
+          932
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "768x1024",
+      "closed": {
+        "left": 245,
+        "right": 523,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          768,
+          1024
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 179,
+        "right": 589,
+        "top": 14,
+        "bottom": 488,
+        "width": 410,
+        "height": 474,
+        "screen": [
+          768,
+          1024
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 179,
+        "right": 589,
+        "top": 14,
+        "bottom": 527,
+        "width": 410,
+        "height": 513,
+        "screen": [
+          768,
+          1024
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "844x390",
+      "closed": {
+        "left": 283,
+        "right": 561,
+        "top": 14,
+        "bottom": 74,
+        "width": 278,
+        "height": 60,
+        "screen": [
+          844,
+          390
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "open": {
+        "left": 132,
+        "right": 712,
+        "top": 14,
+        "bottom": 328,
+        "width": 580,
+        "height": 314,
+        "screen": [
+          844,
+          390
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 132,
+        "right": 712,
+        "top": 14,
+        "bottom": 374,
+        "width": 580,
+        "height": 360,
+        "screen": [
+          844,
+          390
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "1440x900",
+      "closed": {
+        "left": 100,
+        "right": 1340,
+        "top": 14,
+        "bottom": 78,
+        "width": 1240,
+        "height": 64,
+        "screen": [
+          1440,
+          900
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 100,
+        "right": 1340,
+        "top": 14,
+        "bottom": 244.96875,
+        "width": 1240,
+        "height": 230.96875,
+        "screen": [
+          1440,
+          900
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    },
+    {
+      "size": "1920x1080",
+      "closed": {
+        "left": 340,
+        "right": 1580,
+        "top": 14,
+        "bottom": 78,
+        "width": 1240,
+        "height": 64,
+        "screen": [
+          1920,
+          1080
+        ],
+        "overflow": false,
+        "controlVisible": true
+      },
+      "language": {
+        "left": 340,
+        "right": 1580,
+        "top": 14,
+        "bottom": 245,
+        "width": 1240,
+        "height": 231,
+        "screen": [
+          1920,
+          1080
+        ],
+        "overflow": false,
+        "controlVisible": true
+      }
+    }
+  ],
+  "locales": [
+    "hi",
+    "gu",
+    "de",
+    "fr",
+    "es",
+    "ja",
+    "en"
+  ],
+  "destinations": [
+    "about",
+    "projects",
+    "services",
+    "experience",
+    "skills",
+    "education",
+    "contact"
+  ],
+  "errors": [],
+  "keyboard": true,
+  "resume": {
+    "href": "http://127.0.0.1:4301/Portfolio/Bhavik%20M%20Patel%20Resume.pdf",
+    "name": "Bhavik M Patel Resume.pdf"
+  },
+  "rapid": {
+    "widths": [
+      309.40625,
+      279.578125,
+      310.953125,
+      286.515625,
+      339.609375,
+      309.765625,
+      339.140625,
+      291.890625,
+      322.625
+    ],
+    "heights": [
+      167.875,
+      211.1875,
+      262.40625,
+      267.71875,
+      297.4375,
+      257.4375,
+      273.5625,
+      242.296875,
+      273.953125
+    ]
+  },
+  "showcaseAfterNavigation": true
+}

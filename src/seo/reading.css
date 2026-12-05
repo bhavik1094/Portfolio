@@ -25,6 +25,11 @@ body.reader { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6
 .reader-actions a:first-child { background:var(--ink); color:var(--paper); padding:.55em 1.15em; text-decoration:none; font-weight:600; }
 .reader-image { margin:0; }
 .reader-image img { display:block; width:100%; height:auto; border:1px solid var(--rule); }
+.reader-gallery { padding:1rem 0; border-top:1px solid var(--rule); }
+.reader-gallery > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:2rem; align-items:start; }
+.reader-gallery figure { margin:0; }
+.reader-gallery img { display:block; width:auto; height:auto; max-width:100%; border:1px solid var(--rule); }
+.reader-gallery figcaption { padding:.6rem 0; color:var(--muted); }
 .reader-details section { display:grid; grid-template-columns:minmax(12rem,1fr) 2fr; gap:2rem; padding:1.8rem 0; border-top:1px solid var(--rule); }
 .reader-details h2 { font-size:1.3rem; line-height:1.35; margin:0; }
 .reader-details :is(p,ul) { max-width:65ch; margin:0; color:var(--muted); }

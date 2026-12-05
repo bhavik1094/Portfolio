@@ -1,0 +1,150 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "sizes": [
+    {
+      "size": "1920x1080",
+      "route": [
+        "Aurelia Admin",
+        "Aurelia Admin",
+        "Invoxa",
+        "Aurelia Admin"
+      ],
+      "reversibleHinges": true,
+      "sceneRequests": [
+        "aurelia-admin-900-PxscthcJ.webp",
+        "aurelia-admin-users-900-BromYcOX.webp",
+        "aurelia-admin-orders-900-BYrN2syD.webp"
+      ],
+      "scene": [
+        {
+          "src": "aurelia-admin.webp",
+          "x": 933,
+          "y": 217,
+          "w": 735,
+          "h": 354,
+          "ratioError": 0.4929059379926457
+        },
+        {
+          "src": "aurelia-admin-users.webp",
+          "x": 823,
+          "y": 591,
+          "w": 453,
+          "h": 309,
+          "ratioError": 0.5151515151515014
+        },
+        {
+          "src": "aurelia-admin-orders.webp",
+          "x": 1315,
+          "y": 591,
+          "w": 457,
+          "h": 316,
+          "ratioError": 0.5151515151515014
+        }
+      ],
+      "gallery": [
+        "aurelia-admin.webp",
+        "aurelia-admin-users.webp",
+        "aurelia-admin-orders.webp"
+      ]
+    },
+    {
+      "size": "1440x900",
+      "route": [
+        "Aurelia Admin",
+        "Aurelia Admin",
+        "Invoxa",
+        "Aurelia Admin"
+      ],
+      "reversibleHinges": true,
+      "sceneRequests": [
+        "aurelia-admin-900-PxscthcJ.webp",
+        "aurelia-admin-users-400-CBs5DXbV.webp",
+        "aurelia-admin-orders-400-DXGXbT8F.webp"
+      ],
+      "scene": [
+        {
+          "src": "aurelia-admin.webp",
+          "x": 699,
+          "y": 218,
+          "w": 549,
+          "h": 264,
+          "ratioError": 0.2706253284288209
+        },
+        {
+          "src": "aurelia-admin-users.webp",
+          "x": 630,
+          "y": 497,
+          "w": 327,
+          "h": 225,
+          "ratioError": 0.48484848484849863
+        },
+        {
+          "src": "aurelia-admin-orders.webp",
+          "x": 986,
+          "y": 497,
+          "w": 328,
+          "h": 229,
+          "ratioError": 0.48484848484849863
+        }
+      ],
+      "gallery": [
+        "aurelia-admin.webp",
+        "aurelia-admin-users.webp",
+        "aurelia-admin-orders.webp"
+      ]
+    },
+    {
+      "size": "768x1024",
+      "sceneRequests": [
+        "aurelia-admin-900-PxscthcJ.webp"
+      ],
+      "scene": [
+        {
+          "src": "aurelia-admin.webp",
+          "x": 74,
+          "y": 156,
+          "w": 620,
+          "h": 297,
+          "ratioError": 0.265370467682601
+        }
+      ],
+      "gallery": [
+        "aurelia-admin.webp",
+        "aurelia-admin-users.webp",
+        "aurelia-admin-orders.webp"
+      ]
+    },
+    {
+      "size": "390x844",
+      "sceneRequests": [
+        "aurelia-admin-400-DKfD6MLv.webp"
+      ],
+      "scene": [
+        {
+          "src": "aurelia-admin.webp",
+          "x": 40,
+          "y": 182,
+          "w": 311,
+          "h": 149,
+          "ratioError": 0.08617971623752396
+        }
+      ],
+      "gallery": [
+        "aurelia-admin.webp",
+        "aurelia-admin-users.webp",
+        "aurelia-admin-orders.webp"
+      ]
+    }
+  ],
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "gu",
+    "hi",
+    "ja"
+  ],
+  "errors": [],
+  "reducedMotion": true
+}

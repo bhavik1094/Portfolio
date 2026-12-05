@@ -1,63 +1,89 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import useReducedMotion from '../useReducedMotion';
-import { FaMoon, FaSun } from 'react-icons/fa';
-import { HiArrowDownTray } from 'react-icons/hi2';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { AnimatePresence, LayoutGroup, motion, useIsPresent, useMotionValueEvent, useScroll } from 'framer-motion';
+import { HiArrowUpRight, HiChevronDown, HiGlobeAlt, HiMoon, HiSun } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
+import useReducedMotion from '../useReducedMotion';
 import { supportedLanguages } from '../i18n';
+import LanguageSelector from './LanguageSelector';
 import Portrait from './Portrait';
 import '../assets/Navbar.css';
 
 const compactQuery = '(max-width: 1120px)';
-let enhancedSelector;
-function LanguageControl({ alignMenu }) {
-  const { t, i18n } = useTranslation();
-  const [Selector, setSelector] = useState(() => enhancedSelector);
-  const [editing, setEditing] = useState(false);
-  useEffect(() => {
-    if (Selector) return undefined;
-    let mounted = true;
-    import('./LanguageSelector').then(({ default: component }) => {
-      enhancedSelector = component;
-      if (mounted) setSelector(() => component);
-    }).catch(() => { /* The native picker remains available offline. */ });
-    return () => { mounted = false; };
-  }, [Selector]);
-  if (Selector && !editing) return <Selector alignMenu={alignMenu} />;
-  return <select className="site-language-loading" aria-label={t('language.ariaLabel')} value={i18n.resolvedLanguage}
-    onFocus={() => setEditing(true)} onBlur={() => setEditing(false)} onChange={e => i18n.changeLanguage(e.target.value)}>
-    {supportedLanguages.map(language => <option key={language.value} value={language.value}>{language.nativeLabel}</option>)}
-  </select>;
-}
 const sectionIds = ['home', 'about', 'projects', 'services', 'experience', 'skills', 'education', 'contact'];
 const sectionOwner = { 'working-with': 'about', process: 'services', 'engineering-mindset': 'skills', achievements: 'education', 'github-activity': 'education' };
 const resumePath = `${import.meta.env.BASE_URL}Bhavik%20M%20Patel%20Resume.pdf`;
+const spring = { type: 'spring', stiffness: 335, damping: 34, mass: .8 };
+
+function NavigationLinks({ activeSection, onNavigate, editorial, reducedMotion }) {
+  const { t } = useTranslation();
+  const [hovered, setHovered] = useState(null);
+  const [focused, setFocused] = useState(null);
+  const highlighted = hovered || focused || activeSection;
+
+  return <div className={'site-nav-links' + (editorial ? ' nav-editorial' : '')}
+    onPointerLeave={() => setHovered(null)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null); }}>
+    {sectionIds.slice(1).map((id, index) =>
+      <a key={id} href={'#' + id} onClick={event => onNavigate(event, id)}
+        aria-current={activeSection === id ? 'location' : undefined}
+        onFocus={() => setFocused(id)} onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(id); }}
+        className={'site-nav-link nav-to-' + id + (id === 'contact' ? ' site-nav-contact' : '')}
+        style={{ '--order': index }}>
+        {highlighted === id && id !== 'contact' && (reducedMotion
+          ? <span aria-hidden="true" className="nav-link-glow" />
+          : <motion.span aria-hidden="true" className="nav-link-glow"
+              layoutId={editorial ? 'panel-location' : 'bar-location'} transition={spring} />)}
+        {editorial && <span className="nav-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
+        <span className="nav-line-mask"><span className="site-nav-label">{t('nav.' + id)}</span></span>
+        {(editorial || id === 'contact') && <span aria-hidden="true" className="nav-link-arrow"><HiArrowUpRight /></span>}
+      </a>)}
+  </div>;
+}
+
+function Fold({ children, reducedMotion }) {
+  const present = useIsPresent();
+  if (reducedMotion) return <div id="site-navigation-panel" className="site-nav-panel">
+    <div className="site-nav-panel-inner">{children}</div>
+  </div>;
+  return <motion.div id="site-navigation-panel" className="site-nav-panel" inert={!present}
+    initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={spring}>
+    <div className="site-nav-panel-inner">{children}</div>
+  </motion.div>;
+}
 
 const Navbar = ({ darkMode, setDarkMode, sectionsReady = true }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const reducedMotion = useReducedMotion();
-  const [isOpen, setIsOpen] = useState(false);
+  const [panel, setPanel] = useState('closed');
   const [smallScreen, setSmallScreen] = useState(() => window.matchMedia(compactQuery).matches);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const navRef = useRef(null);
-  const menuRef = useRef(null);
   const toggleRef = useRef(null);
+  const languageRef = useRef(null);
+  const returnToLanguage = useRef(false);
+  const focusFirst = useRef(false);
+  const themeReveal = useRef(null);
+  const pendingScroll = useRef(null);
   const { scrollY, scrollYProgress } = useScroll();
   const compact = smallScreen || scrolled;
-  const links = sectionIds.slice(1).map((id) => ({ id, label: t(`nav.${id}`) }));
+  const isOpen = panel !== 'closed';
+  const languagesOpen = panel === 'language';
 
-  useMotionValueEvent(scrollY, 'change', (value) => {
+  useEffect(() => () => pendingScroll.current?.abort(), []);
+
+  useMotionValueEvent(scrollY, 'change', value => {
     setScrolled(value > 160);
     if (value < 60) setActiveSection('home');
   });
 
   useEffect(() => {
     const query = window.matchMedia(compactQuery);
-    const update = () => { setSmallScreen(query.matches); setIsOpen(false); };
+    const update = () => setSmallScreen(query.matches);
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
+
 
   useEffect(() => {
     const visible = new Set();
@@ -88,82 +114,187 @@ const Navbar = ({ darkMode, setDarkMode, sectionsReady = true }) => {
     return () => { observer?.disconnect(); cancelAnimationFrame(resizeFrame); window.removeEventListener('resize', onResize); };
   }, [sectionsReady]);
 
+  useLayoutEffect(() => {
+    if (panel === 'menu' && !compact) setPanel('closed');
+  }, [compact, panel]);
+
+  useLayoutEffect(() => {
+    if (returnToLanguage.current && !languagesOpen) {
+      returnToLanguage.current = false;
+      languageRef.current?.focus({ preventScroll: true });
+    } else if (focusFirst.current && panel === 'menu') {
+      focusFirst.current = false;
+      navRef.current?.querySelector('.nav-editorial a')?.focus({ preventScroll: true });
+    }
+  }, [panel, languagesOpen]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return undefined;
+    const main = document.getElementById('main-content');
+    const alreadyInert = main?.hasAttribute('inert');
+    main?.setAttribute('inert', '');
+    return () => { if (!alreadyInert) main?.removeAttribute('inert'); };
+  }, [isOpen]);
+
+  const leaveLanguage = () => {
+    returnToLanguage.current = true;
+    setPanel(compact ? 'menu' : 'closed');
+  };
+
   useEffect(() => {
     if (!isOpen) return undefined;
-    const frame = requestAnimationFrame(() => {
-      const panel = menuRef.current;
-      if (panel && !panel.contains(document.activeElement)) panel.querySelector('a')?.focus({ preventScroll: true });
-    });
-    const onKey = (event) => {
-      if (event.key === 'Escape') { event.preventDefault(); setIsOpen(false); toggleRef.current?.focus(); }
-      if (event.key === 'Tab') {
-        const controls = navRef.current?.querySelectorAll('a[href], button, input, [tabindex="0"]');
-        const visibleControls = Array.from(controls || []).filter((item) => item.getClientRects().length);
-        const first = visibleControls[0];
-        const last = visibleControls[visibleControls.length - 1];
+    const dismiss = () => {
+      setPanel('closed');
+      (compact ? toggleRef : languageRef).current?.focus({ preventScroll: true });
+    };
+    const keydown = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (languagesOpen) {
+          returnToLanguage.current = true;
+          setPanel(compact ? 'menu' : 'closed');
+        } else dismiss();
+      } else if (event.key === 'Tab') {
+        const controls = [...navRef.current.querySelectorAll('a[href], button:not([disabled]):not([tabindex="-1"])')]
+          .filter(el => !el.closest('[inert]') && el.getClientRects().length);
+        const first = controls[0], last = controls.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
         if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     };
-    const outside = (event) => { if (!navRef.current?.contains(event.target)) setIsOpen(false); };
-    document.addEventListener('keydown', onKey);
+    const outside = event => {
+      if (navRef.current?.contains(event.target)) return;
+      // A press on the scrim would otherwise move focus to the body after dismissal.
+      if (event.target.closest?.('.nav-scrim')) event.preventDefault();
+      dismiss();
+    };
+    document.addEventListener('keydown', keydown);
     document.addEventListener('pointerdown', outside);
-    return () => { cancelAnimationFrame(frame); document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', outside); };
-  }, [isOpen]);
+    return () => { document.removeEventListener('keydown', keydown); document.removeEventListener('pointerdown', outside); };
+  }, [isOpen, languagesOpen, compact]);
 
-  useEffect(() => { if (!compact) setIsOpen(false); }, [compact]);
-
-  const closeMenu = () => setIsOpen(false);
   const navigate = (event, id) => {
-    closeMenu();
-    setActiveSection(id);
-    // The compact link unmounts when its panel closes. Keep keyboard navigation
-    // in reading order at the section instead of dropping focus onto the body.
-    if (compact && event.detail === 0) {
-      const section = document.getElementById(id);
-      const destination = section?.querySelector('h1, h2') || section;
-      if (destination) {
-        destination.tabIndex = -1;
-        destination.setAttribute('data-navigation-focus', '');
-        destination.focus({ preventScroll: true });
-      }
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    flushSync(() => { setPanel('closed'); setActiveSection(id); });
+    const section = document.getElementById(id);
+    if (!section) return;
+    pendingScroll.current?.abort();
+    const controller = new AbortController();
+    pendingScroll.current = controller;
+    const cancel = () => controller.abort();
+    const options = { once: true, passive: true, signal: controller.signal };
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, cancel, options);
     }
+    // Perform native fragment navigation before focusing the destination heading.
+    // Letting the click default run afterward resets keyboard focus in Chromium.
+    event.preventDefault();
+    if (window.location.hash !== '#' + id) window.location.hash = id;
+    const destination = section.querySelector('h1, h2') || section;
+    destination.tabIndex = -1;
+    destination.setAttribute('data-navigation-focus', '');
+    destination.focus({ preventScroll: true });
+    // Scroll after the browser has released the expanded capsule's page lock.
+    requestAnimationFrame(() => {
+      if (controller.signal.aborted) return;
+      const documentTop = section.getBoundingClientRect().top + window.scrollY;
+      document.addEventListener('scrollend', () => {
+        // Late content above a section can move its anchor during a smooth scroll.
+        const shifted = Math.abs(section.getBoundingClientRect().top + window.scrollY - documentTop) > 2;
+        if (shifted && document.activeElement === destination) {
+          section.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+        }
+        cancel();
+      }, options);
+      section.scrollIntoView?.({ block: 'start' });
+    });
   };
-  const renderLinks = () => links.map(({ id, label }) => <a key={id} href={`#${id}`} className={`site-nav-link ${id === 'contact' ? 'site-nav-contact' : ''}`} aria-current={activeSection === id ? 'location' : undefined} onClick={(event) => navigate(event, id)}>
-    <span className="site-nav-label">{label}</span>
-  </a>);
-  const renderControls = () => <div className="site-nav-controls">
-    <LanguageControl alignMenu={compact ? 'left' : 'right'} />
-    <button type="button" className="site-theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={t('nav.toggleTheme')} aria-pressed={darkMode} title={t('nav.toggleTheme')}>{darkMode ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}</button>
-    <a href={resumePath} download className="site-resume-link"><HiArrowDownTray aria-hidden="true" /><span>{t('nav.resume')}</span></a>
+
+  const toggleTheme = event => {
+    const change = () => setDarkMode(value => !value);
+    if (reducedMotion || !document.startViewTransition) { change(); return; }
+    themeReveal.current?.skipTransition();
+    const rect = event.currentTarget.getBoundingClientRect();
+    const root = document.documentElement;
+    root.style.setProperty('--theme-x', rect.left + rect.width / 2 + 'px');
+    root.style.setProperty('--theme-y', rect.top + rect.height / 2 + 'px');
+    root.classList.add('nav-theme-reveal');
+    const reveal = document.startViewTransition(() => flushSync(change));
+    themeReveal.current = reveal;
+    reveal.ready.catch(() => { /* A later press may skip this reveal. */ });
+    reveal.finished.finally(() => {
+      if (themeReveal.current !== reveal) return;
+      themeReveal.current = null;
+      root.classList.remove('nav-theme-reveal');
+      root.style.removeProperty('--theme-x');
+      root.style.removeProperty('--theme-y');
+    });
+  };
+
+  const controls = <div className="site-nav-controls">
+    <button type="button" role="combobox" className="site-language__control" ref={languageRef}
+      aria-label={t('language.ariaLabel')} aria-expanded={languagesOpen} aria-haspopup="listbox"
+      aria-controls={languagesOpen ? 'nav-languages' : undefined}
+      onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setPanel('language'); } }}
+      onClick={() => languagesOpen ? leaveLanguage() : setPanel('language')}>
+      <HiGlobeAlt aria-hidden="true" /><span lang={i18n.resolvedLanguage}>{compact
+        ? supportedLanguages.find(l => l.value === i18n.resolvedLanguage)?.nativeLabel
+        : i18n.resolvedLanguage?.toUpperCase()}</span><HiChevronDown aria-hidden="true" />
+    </button>
+    <button type="button" className="site-theme-toggle" onClick={toggleTheme}
+      aria-label={t('nav.toggleTheme')} aria-pressed={darkMode} title={t('nav.toggleTheme')}>
+      <span key={String(darkMode)}>{darkMode ? <HiSun aria-hidden="true" /> : <HiMoon aria-hidden="true" />}</span>
+    </button>
+    <a href={resumePath} download className="site-resume-link" aria-label={t('hero.downloadResume')}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+        <path className="nav-download-shaft" d="M12 3v11m-4-4 4 4 4-4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+      </svg><span>{t('nav.resume')}</span>
+    </a>
   </div>;
-
-  return (
-    <>
-      <motion.div className="site-scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-      <motion.header className={`site-header${compact ? ' is-compact' : ''}${isOpen ? ' is-open' : ''}`} ref={navRef}
-        initial={reducedMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <nav className="site-nav" aria-label={t('nav.mainLabel')}>
-          <div className="site-nav-top">
-            <a className="site-brand" href="#home" onClick={closeMenu} aria-label="Bhavik Patel">
-              <Portrait alt="" width="36" height="36" />
-              {!compact && <span>{t('nav.brand')}<span className="site-brand-dot">.</span></span>}
+  const linkProps = { activeSection, onNavigate: navigate, reducedMotion };
+  const pointerLight = event => {
+    if (event.pointerType !== 'mouse' || reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const offset = (event.clientX - rect.left) / rect.width - .5;
+    event.currentTarget.style.setProperty('--nav-drift', (offset * 18).toFixed(1) + 'px');
+  };
+  const PanelPresence = reducedMotion ? React.Fragment : AnimatePresence;
+  return <LayoutGroup id="portfolio-navigation">
+    <motion.div className="site-scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+    {reducedMotion ? (isOpen && <div className="nav-scrim" aria-hidden="true" />)
+      : <AnimatePresence>{isOpen && <motion.div className="nav-scrim" aria-hidden="true"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: 'none' }}
+      transition={{ duration: .24 }} />}</AnimatePresence>}
+    <header className={'site-header' + (compact ? ' is-compact' : '') + (isOpen ? ' is-open' : '')} ref={navRef}>
+      <nav className="site-nav" aria-label={t('nav.mainLabel')} onPointerMove={pointerLight}
+        onPointerLeave={event => event.currentTarget.style.removeProperty('--nav-drift')}>
+        <div className="site-nav-top">
+          <div className="nav-brand-block">
+            <a className="site-brand" href="#home" onClick={event => navigate(event, 'home')} aria-label="Bhavik Patel">
+              <Portrait alt="" width="36" height="36" />{!compact && <span className="nav-identity"><strong>Bhavik Patel</strong></span>}
             </a>
-            {compact ? <>
-              <a className="site-nav-availability" href="#contact" onClick={closeMenu}>{t('nav.availability')}<span aria-hidden="true" /></a>
-              <button ref={toggleRef} type="button" className="site-menu-toggle" aria-expanded={isOpen} aria-controls="site-navigation-panel" aria-label={t('nav.toggleNavigation')} onClick={() => setIsOpen((value) => !value)}><span /><span /></button>
-            </> : <><div className="site-nav-links">{renderLinks()}</div>{renderControls()}</>}
+            {compact && <a className="nav-identity nav-identity-link" href="#contact" aria-label={t('nav.contact') + ' · ' + t('nav.availability')} onClick={event => navigate(event, 'contact')}>
+              <strong>Bhavik Patel</strong><span className="site-nav-availability"><i aria-hidden="true"/>{t('nav.availability')}</span>
+            </a>}
           </div>
-          <AnimatePresence initial={false}>
-            {compact && isOpen && <motion.div id="site-navigation-panel" className="site-nav-panel" ref={menuRef}
-              initial={reducedMotion ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reducedMotion ? 0 : .18, ease: [.2,.75,.25,1] }}>
-              <div className="site-nav-panel-inner"><div className="site-nav-links">{renderLinks()}</div>{renderControls()}</div>
-            </motion.div>}
-          </AnimatePresence>
-        </nav>
-      </motion.header>
-    </>
-  );
+          {compact ? <button ref={toggleRef} type="button" className="site-menu-toggle" aria-expanded={isOpen}
+            aria-controls="site-navigation-panel" aria-label={t('nav.toggleNavigation')}
+            onClick={event => { focusFirst.current = !isOpen && event.detail === 0; setPanel(isOpen ? 'closed' : 'menu'); }}>
+            <span className="nav-strokes" aria-hidden="true"><i/><i/></span>
+          </button> : <><NavigationLinks {...linkProps} />{controls}</>}
+        </div>
+        <PanelPresence {...(reducedMotion ? {} : { initial: false })}>
+          {isOpen && <Fold reducedMotion={reducedMotion} key="fold">
+            <div key={panel} className={'nav-view nav-view-' + panel}>
+              {languagesOpen ? <LanguageSelector reducedMotion={reducedMotion} onBack={leaveLanguage}
+                onSelect={value => { i18n.changeLanguage(value); leaveLanguage(); }} />
+                : <NavigationLinks editorial {...linkProps} />}
+            </div>
+            {compact && controls}
+          </Fold>}
+        </PanelPresence>
+      </nav>
+    </header>
+  </LayoutGroup>;
 };
-
 export default Navbar;

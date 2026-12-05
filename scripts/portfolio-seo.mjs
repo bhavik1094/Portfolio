@@ -73,6 +73,8 @@ export function portfolioSeo() {
       });
     },
     async generateBundle(options,bundle) {
+      settings.previewPaths = new Map(Object.values(bundle).filter(file=>file.type==='asset')
+        .flatMap(file=>(file.names || []).map(name=>[name,file.fileName])));
       const entry = Object.values(bundle).find(file=>file.type==='chunk' && file.isEntry && file.name==='casePage');
       const assets=[...entry.viteMetadata.importedCss].map(css=>`<link rel="stylesheet" href="${settings.base+css}">`).join('')+`<script type="module" src="${settings.base+entry.fileName}"></script>`;
       const emit=(fileName,source)=>this.emitFile({type:'asset',fileName,source});

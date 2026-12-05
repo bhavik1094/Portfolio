@@ -7,6 +7,7 @@
   },
   "language": { "label": "Langue", "placeholder": "Choisir une langue", "ariaLabel": "Choisir la langue du portfolio" },
   "nav": {
+    "back": "Retour",
     "about": "À propos",
     "mainLabel": "Navigation principale",
     "skipContent": "Aller au contenu", "brand": "Bhavik", "availability": "Full-Stack Remote", "projects": "Projets", "skills": "Compétences", "experience": "Expérience", "education": "Formation", "contact": "Contact", "resume": "CV", "toggleTheme": "Changer le thème", "toggleNavigation": "Afficher la navigation",
@@ -27,6 +28,32 @@
     "resume": "Reprendre l’animation", "kicker": "Stack actuelle", "title": "Stack produit moderne", "ariaLabel": "Technologies utilisées actuellement", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Ouvrir l’image en taille réelle : {{name}}",
+    "nastaViews": {
+      "menu": "Carte du jour avec photos, portions et prix de quatre spécialités du Gujarat cuites à la vapeur",
+      "party": "Carte pour les groupes avec prix par personne du batata poha, du pav bhaji, du sev tameta et du lasaniya bataka",
+      "story": "Histoire de la famille qui cuisine les spécialités du Gujarat à Paris et les livre elle-même",
+      "packaging": "Étanchéité, isolation et matériaux des emballages, avec un lien pour commander",
+      "detail": "Photos du khaman, du dhokla, du tam tam khaman et de l’idada sur la carte"
+    },
+    "solarViews": {
+      "systems": "Deux installations solaires résidentielles avec schémas à deux et quatre panneaux",
+      "comparison": "Comparatif technique des installations de 1,09 kW et 2,18 kW",
+      "about": "Présentation de l’entreprise avec une photographie illustrative de toiture",
+      "assessment": "État de la toiture, consommation électrique et besoins du foyer pour évaluer le site",
+      "guide": "Guide sur la surface du toit, l’ensoleillement et le choix de l’installation",
+      "quote": "Préparation du devis avec la localité, le système souhaité et la consommation électrique",
+      "mobile": "Accueil mobile avec la demande de devis et les options solaires au-dessus de la photo de toiture"
+    },
+    "aureliaViews": {
+      "users": "Membres de l’équipe avec leur rôle, l’état des invitations et la date d’ajout",
+      "orders": "Historique des commandes avec clients, montants, état de traitement et filtres"
+    },
+    "invoxaViews": {
+      "products": "Catalogue des produits et services avec prix unitaires, taux de taxe et statut",
+      "clients": "Répertoire des clients avec coordonnées, nombre de factures et filtre par statut",
+      "settings": "Profil de l’entreprise avec logo, coordonnées et préférences de facturation",
+      "mobile": "Vue mobile Invoxa avec les totaux de facturation au-dessus de la courbe des recettes"
+    },
     "luxoraViews": {
       "collection": "Nouveautés avec filtres et catalogue sur quatre colonnes",
       "product": "Robe fourreau en satin avec prix, choix de couleur, tailles et options d’achat",
@@ -143,7 +170,8 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Page d’accueil du tableau de bord Invoxa",
+        "overview": "Les données de démonstration permettent de comparer les montants facturés, payés, en attente et en retard. La personne chargée de la facturation peut consulter les factures d’un client, vérifier le prix et la taxe d’un article et modifier les coordonnées figurant sur les factures.",
+        "screenshotAlt": "Vue d’ensemble Invoxa avec montants facturés, payés, en attente et en retard, courbe des recettes et répartition des factures",
         "scope": "Démo de facturation",
         "story": "Passer d’une fiche client à une facture PDF et consulter les synthèses financières dans le même tableau de bord React."
       },
@@ -160,7 +188,7 @@
           "Recharts",
           "AG Grid"
         ],
-        "screenshotAlt": "Page d’accueil du tableau de bord Aurelia Admin",
+        "screenshotAlt": "Tableau de bord Aurelia Admin avec indicateurs de la période, comparaison des revenus et ventes par catégorie",
         "overview": "Un modèle premium de tableau de bord d’administration React avec des analyses interactives, des composants UI réutilisables, des tableaux de données avancés, des thèmes personnalisables et des mises en page adaptatives.",
         "architecture": [
           "Tableau de bord React + Vite",
@@ -186,7 +214,7 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Page d’accueil d’Adhyashakti Solar",
+        "screenshotAlt": "Accueil d’Adhyashakti Solar avec une vue aérienne illustrative de toiture et un lien de demande de devis",
         "scope": "Site professionnel",
         "story": "Les visiteurs comparent les services solaires et accèdent au formulaire de demande depuis leur téléphone."
       },
@@ -201,7 +229,7 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Page d’accueil de Shree Krishna Nasta House",
+        "screenshotAlt": "Accueil de Shree Krishna Nasta House avec Krishna jouant de la flûte et un lien pour commander des spécialités du Gujarat",
         "scope": "Site professionnel · commande WhatsApp",
         "story": "À Paris, les clients composent une commande de cuisine gujaratie à partir du menu puis l’envoient à la boutique par WhatsApp."
       }

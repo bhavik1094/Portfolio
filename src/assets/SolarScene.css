@@ -1,0 +1,90 @@
+.work-device-plane.device-solar {
+  width: 96%;
+  max-width: min(1020px, calc((100svh - 245px) * 1.62));
+  aspect-ratio: 1.62;
+}
+.solar-studio {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1550px;
+  transform-style: preserve-3d;
+  --distance: var(--solar-travel, 0);
+  --stone-top: #b4ac97;
+  --stone-front: #787262;
+}
+.solar-daylight, .solar-plinth, .solar-device { display: block; position: absolute; box-sizing: border-box; }
+.solar-daylight {
+  inset: 3% -3% -2%;
+  background: radial-gradient(ellipse at 74% 53%, #dfb67722, transparent 62%);
+  transform: translateZ(-55px);
+  pointer-events: none;
+}
+.solar-plinth {
+  left: 0; right: 0; bottom: -3%; height: 25%;
+  transform: translateZ(-150px) scale(1.09);
+  filter: drop-shadow(4px 12px 9px #100e0b40);
+}
+.solar-plinth::before, .solar-plinth::after { content: ''; position: absolute; inset: 0; }
+.solar-plinth::before {
+  clip-path: polygon(9% 9%, 94% 0, 100% 76%, 0 94%);
+  background:
+    radial-gradient(ellipse at 82% 45%, #302c2163, transparent 19%),
+    linear-gradient(153deg, #5b5b50, var(--stone-top) 39%, #e2caa4 73%, #aca38b);
+}
+.solar-plinth::after {
+  clip-path: polygon(0 94%, 100% 76%, 99.9% 83%, .2% 100%);
+  background: linear-gradient(100deg, #57584f, var(--stone-front) 38%, #b4a388);
+}
+.solar-device {
+  padding: clamp(2px,.25vw,5px);
+  background: linear-gradient(120deg,#787b77,#d9c6a3 24%,#605e56 40%,#2e3536 68%,#d1b58c 87%,#6d716b);
+  background-size: 180% 100%; background-position: var(--glint,43%) center;
+  border: 1px solid #b0aa9b;
+  border-radius: 5px;
+  box-shadow: inset 0 1px #fff0dba6, 1px 2px #4c4b43, 0 9px 16px -9px #11130e87;
+}
+.solar-device img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.solar-home {
+  left: 2%; top: 7%; width: 76%;
+  border-bottom: 3px solid #696a60;
+  transform: translate3d(calc(var(--distance) * -9px),calc(var(--distance) * -9px),calc(-8px - var(--distance) * 70px)) rotateY(3deg);
+}
+.solar-home::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(113deg, transparent 28%, #f9d59c24 44%, transparent 58%);
+  background-size: 230% 100%;
+  background-position: var(--glint,43%) center;
+  opacity: var(--distance);
+  pointer-events: none;
+}
+.solar-systems, .solar-about {
+  top: 70%; width: 32%; padding: 2px; border-radius: 3px;
+  transform-origin: center bottom;
+  transform: translate3d(calc(var(--distance) * var(--slide)),calc(var(--distance) * 14px),calc(14px - var(--distance) * 80px)) rotateX(calc(22deg + var(--distance) * 14deg)) rotateY(var(--turn));
+}
+.solar-about { left: 4%; --turn: 5deg; --slide: -13px; }
+.solar-systems { left: 39%; --turn: -3deg; --slide: 8px; }
+.solar-mobile {
+  right: 3.5%; bottom: 13%; width: 16%; padding: clamp(3px,.34vw,6px);
+  border-radius: 15% / 7%;
+  background: linear-gradient(103deg,#d8c7aa,#2e3536 14%,#393b37 78%,#ad9d83 96%,#efe0c8);
+  box-shadow: inset 1px 0 #f3e0c8b3, 2px 2px #504f46, 4px 10px 13px -6px #26241fa8;
+  transform: translate3d(calc(var(--distance) * 18px),calc(var(--distance) * 13px),calc(36px - var(--distance) * 115px)) rotateY(-8deg);
+}
+.solar-mobile img { border-radius: 12% / 5.6%; }
+.work-open:has(.solar-studio) { background: linear-gradient(128deg,#222e2c,#333b36 46%,#665b49); }
+html[data-theme="light"] .work-open:has(.solar-studio) { background: linear-gradient(128deg,#d3dcd3,#eeeadd 58%,#d4c5aa); }
+.work-open > .solar-studio { width: 94%; height: auto; aspect-ratio: 1.65; margin: auto; }
+.work-open:has(.solar-studio) .work-open-arrow { top: auto; bottom: .45rem; left: .45rem; right: auto; }
+.solar-compact .solar-home { width: 76%; left: 0; top: 12%; }
+.solar-compact .solar-mobile { width: 22%; right: .5%; bottom: 9%; }
+.solar-compact .solar-plinth { bottom: 3%; height: 21%; transform: translateZ(-12px); }
+.work-case-gallery[data-project="adhyashakti-solar"] .work-gallery-frame img { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .solar-device, .solar-plinth, .solar-compact .solar-plinth, .solar-daylight { transform: none; }
+}

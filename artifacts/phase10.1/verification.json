@@ -1,0 +1,387 @@
+{
+  "viewports": [
+    {
+      "size": "1920x1080",
+      "initialInvoxaRequests": [],
+      "sequence": [
+        {
+          "n": "01 / 06",
+          "id": "InvoiceFlow UI",
+          "bar": 0.167,
+          "pinned": 0
+        },
+        {
+          "n": "02 / 06",
+          "id": "Luxora E-commerce",
+          "bar": 0.334,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        },
+        {
+          "n": "04 / 06",
+          "id": "Aurelia Admin",
+          "bar": 0.667,
+          "pinned": 0
+        },
+        {
+          "n": "05 / 06",
+          "id": "Adhyashakti Solar",
+          "bar": 0.833,
+          "pinned": 0
+        },
+        {
+          "n": "06 / 06",
+          "id": "Shree Krishna Nasta House",
+          "bar": 1,
+          "pinned": -1
+        },
+        {
+          "n": "05 / 06",
+          "id": "Adhyashakti Solar",
+          "bar": 0.833,
+          "pinned": 0
+        },
+        {
+          "n": "04 / 06",
+          "id": "Aurelia Admin",
+          "bar": 0.667,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        },
+        {
+          "n": "02 / 06",
+          "id": "Luxora E-commerce",
+          "bar": 0.334,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "invoxa-settings.webp",
+          "requested": "invoxa-settings-400-CgkRYCqu.webp",
+          "w": 413,
+          "h": 196,
+          "sourceW": 1911,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-products-services.webp",
+          "requested": "invoxa-products-services-400-BSXbGuJb.webp",
+          "w": 321,
+          "h": 150,
+          "sourceW": 1915,
+          "sourceH": 896
+        },
+        {
+          "name": "invoxa-clients.webp",
+          "requested": "invoxa-clients-400-DP6_LMhH.webp",
+          "w": 311,
+          "h": 146,
+          "sourceW": 1913,
+          "sourceH": 901
+        },
+        {
+          "name": "invoxa-dashboard.webp",
+          "requested": "invoxa-dashboard-900-BjrwJiDi.webp",
+          "w": 791,
+          "h": 375,
+          "sourceW": 1917,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-mobile-dashboard.webp",
+          "requested": "invoxa-mobile-dashboard.webp",
+          "w": 135,
+          "h": 299,
+          "sourceW": 270,
+          "sourceH": 596
+        }
+      ],
+      "sceneResources": [
+        "invoxa-settings-400-CgkRYCqu.webp",
+        "invoxa-products-services-400-BSXbGuJb.webp",
+        "invoxa-clients-400-DP6_LMhH.webp",
+        "invoxa-dashboard-900-BjrwJiDi.webp",
+        "invoxa-mobile-dashboard.webp"
+      ],
+      "pointerX": 0.49701897018970187,
+      "keyboard": true,
+      "galleryCount": 5,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "dialogFocusReturned": true
+    },
+    {
+      "size": "1440x900",
+      "initialInvoxaRequests": [],
+      "sequence": [
+        {
+          "n": "01 / 06",
+          "id": "InvoiceFlow UI",
+          "bar": 0.167,
+          "pinned": 0
+        },
+        {
+          "n": "02 / 06",
+          "id": "Luxora E-commerce",
+          "bar": 0.334,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        },
+        {
+          "n": "04 / 06",
+          "id": "Aurelia Admin",
+          "bar": 0.667,
+          "pinned": 0
+        },
+        {
+          "n": "05 / 06",
+          "id": "Adhyashakti Solar",
+          "bar": 0.834,
+          "pinned": 0
+        },
+        {
+          "n": "06 / 06",
+          "id": "Shree Krishna Nasta House",
+          "bar": 1,
+          "pinned": -1
+        },
+        {
+          "n": "05 / 06",
+          "id": "Adhyashakti Solar",
+          "bar": 0.834,
+          "pinned": 0
+        },
+        {
+          "n": "04 / 06",
+          "id": "Aurelia Admin",
+          "bar": 0.667,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        },
+        {
+          "n": "02 / 06",
+          "id": "Luxora E-commerce",
+          "bar": 0.334,
+          "pinned": 0
+        },
+        {
+          "n": "03 / 06",
+          "id": "Invoxa",
+          "bar": 0.5,
+          "pinned": 0
+        }
+      ],
+      "layers": [
+        {
+          "name": "invoxa-settings.webp",
+          "requested": "invoxa-settings-400-CgkRYCqu.webp",
+          "w": 308,
+          "h": 146,
+          "sourceW": 1911,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-products-services.webp",
+          "requested": "invoxa-products-services-400-BSXbGuJb.webp",
+          "w": 240,
+          "h": 112,
+          "sourceW": 1915,
+          "sourceH": 896
+        },
+        {
+          "name": "invoxa-clients.webp",
+          "requested": "invoxa-clients-400-DP6_LMhH.webp",
+          "w": 232,
+          "h": 109,
+          "sourceW": 1913,
+          "sourceH": 901
+        },
+        {
+          "name": "invoxa-dashboard.webp",
+          "requested": "invoxa-dashboard-900-BjrwJiDi.webp",
+          "w": 591,
+          "h": 280,
+          "sourceW": 1917,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-mobile-dashboard.webp",
+          "requested": "invoxa-mobile-dashboard.webp",
+          "w": 100,
+          "h": 221,
+          "sourceW": 270,
+          "sourceH": 596
+        }
+      ],
+      "sceneResources": [
+        "invoxa-dashboard-900-BjrwJiDi.webp",
+        "invoxa-mobile-dashboard.webp",
+        "invoxa-settings-400-CgkRYCqu.webp",
+        "invoxa-products-services-400-BSXbGuJb.webp",
+        "invoxa-clients-400-DP6_LMhH.webp"
+      ],
+      "pointerX": 0.49844117706217195,
+      "keyboard": true,
+      "galleryCount": 5,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "dialogFocusReturned": true
+    },
+    {
+      "size": "768x1024",
+      "initialInvoxaRequests": [],
+      "layers": [
+        {
+          "name": "invoxa-dashboard.webp",
+          "requested": "invoxa-dashboard-900-BjrwJiDi.webp",
+          "w": 491,
+          "h": 232,
+          "sourceW": 1917,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-mobile-dashboard.webp",
+          "requested": "invoxa-mobile-dashboard.webp",
+          "w": 141,
+          "h": 311,
+          "sourceW": 270,
+          "sourceH": 596
+        }
+      ],
+      "sceneResources": [
+        "invoxa-dashboard-900-BjrwJiDi.webp",
+        "invoxa-mobile-dashboard.webp"
+      ],
+      "galleryCount": 5,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "dialogFocusReturned": true
+    },
+    {
+      "size": "390x844",
+      "initialInvoxaRequests": [],
+      "layers": [
+        {
+          "name": "invoxa-dashboard.webp",
+          "requested": "invoxa-dashboard-400-C6tpTmGC.webp",
+          "w": 246,
+          "h": 116,
+          "sourceW": 1917,
+          "sourceH": 908
+        },
+        {
+          "name": "invoxa-mobile-dashboard.webp",
+          "requested": "invoxa-mobile-dashboard.webp",
+          "w": 69,
+          "h": 151,
+          "sourceW": 270,
+          "sourceH": 596
+        }
+      ],
+      "sceneResources": [
+        "invoxa-mobile-dashboard.webp",
+        "invoxa-dashboard-400-C6tpTmGC.webp"
+      ],
+      "galleryCount": 5,
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "dialogFocusReturned": true
+    }
+  ],
+  "seo": [
+    {
+      "language": "en",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "de",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/de/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "fr",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/fr/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "es",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/es/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "gu",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/gu/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "hi",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/hi/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    },
+    {
+      "language": "ja",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/ja/projects/invoxa/",
+      "alternateLinks": 8,
+      "noJsGalleryLinks": 5
+    }
+  ],
+  "frames": {
+    "allScenes": {
+      "intervals": 196,
+      "medianMs": 16.7,
+      "p95Ms": 16.9,
+      "maxMs": 33.2
+    },
+    "invoxaAdjacent": {
+      "intervals": 98,
+      "medianMs": 16.7,
+      "p95Ms": 16.9,
+      "maxMs": 17.1
+    }
+  },
+  "errors": [],
+  "browser": "Chrome/158.0.8127.89",
+  "reducedMotion": "Static six-project list, monitor and phone, no layer transforms"
+}

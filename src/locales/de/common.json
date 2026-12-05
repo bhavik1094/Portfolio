@@ -7,6 +7,7 @@
   },
   "language": { "label": "Sprache", "placeholder": "Sprache wählen", "ariaLabel": "Portfolio-Sprache auswählen" },
   "nav": {
+    "back": "Zurück",
     "about": "Über mich",
     "mainLabel": "Hauptnavigation",
     "skipContent": "Zum Inhalt springen", "brand": "Bhavik", "availability": "Remote Full-Stack", "projects": "Projekte", "skills": "Skills", "experience": "Erfahrung", "education": "Ausbildung", "contact": "Kontakt", "resume": "Lebenslauf", "toggleTheme": "Theme wechseln", "toggleNavigation": "Navigation umschalten",
@@ -27,6 +28,32 @@
     "resume": "Animation fortsetzen", "kicker": "Aktuell im Einsatz", "title": "Moderner Produkt-Stack", "ariaLabel": "Aktuell genutzte Technologien", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Bild in Originalgröße öffnen: {{name}}",
+    "nastaViews": {
+      "menu": "Tageskarte mit Fotos, Portionsgrößen und Preisen für vier gedämpfte Snacks aus Gujarat",
+      "party": "Festmenü mit Preisen pro Person für Batata Poha, Pav Bhaji, Sev Tameta und Lasaniya Bataka",
+      "story": "Die Familie erzählt, wie sie in Paris Gerichte aus Gujarat kocht und selbst ausliefert",
+      "packaging": "Angaben zu Auslaufschutz, Isolierung und Verpackungsmaterial mit Bestelllink",
+      "detail": "Speisekartenfotos von Khaman, Dhokla, Tam Tam Khaman und Idada"
+    },
+    "solarViews": {
+      "systems": "Zwei Solaranlagen für Wohnhäuser mit Skizzen von zwei und vier Modulen",
+      "comparison": "Technischer Vergleich der Dachanlagen mit 1,09 kW und 2,18 kW",
+      "about": "Unternehmensvorstellung mit einem beispielhaften Foto einer Dachanlage",
+      "assessment": "Dachzustand, Stromverbrauch und Haushaltsbedarf für die Standortprüfung",
+      "guide": "Ratgeber zu Dachfläche, Sonneneinstrahlung und Anlagenplanung",
+      "quote": "Checkliste zur Angebotsanfrage mit Standort, Anlagenwahl und Stromverbrauch",
+      "mobile": "Mobile Startseite mit Angebotsanfrage und Systemauswahl über dem Dachfoto"
+    },
+    "aureliaViews": {
+      "users": "Teammitglieder mit Rolle, Einladungsstatus und Aufnahmedatum",
+      "orders": "Bestellübersicht mit Kunden, Beträgen, Bearbeitungsstatus und Filtern"
+    },
+    "invoxaViews": {
+      "products": "Produkt- und Leistungskatalog mit Einzelpreisen, Steuersätzen und Status",
+      "clients": "Kundenverzeichnis mit Kontaktdaten, Rechnungsanzahl und Statusfilter",
+      "settings": "Unternehmensprofil mit Logo, Kontaktdaten und Rechnungseinstellungen",
+      "mobile": "Mobile Invoxa-Übersicht mit Rechnungssummen über der Umsatzkurve"
+    },
     "luxoraViews": {
       "collection": "Neuheiten mit Filtern und einem vierspaltigen Produktraster",
       "product": "Satinkleid mit Preis, Farb- und Größenwahl sowie Kaufoptionen",
@@ -143,7 +170,8 @@
           "Recharts",
           "pdf-lib"
         ],
-        "screenshotAlt": "Startseite des Invoxa Dashboards",
+        "overview": "Die Übersicht zeigt anhand von Demodaten fakturierte, bezahlte, offene und überfällige Beträge. Wer die Abrechnung betreut, kann Kundenrechnungen prüfen, Preise und Steuersätze nachschlagen und die Firmendaten für Rechnungen pflegen.",
+        "screenshotAlt": "Invoxa-Übersicht mit fakturierten, bezahlten, offenen und überfälligen Beträgen, Umsatzkurve und Rechnungsstatus",
         "scope": "Abrechnungsdemo",
         "story": "Von der Kundenakte zur PDF-Rechnung und zur Finanzübersicht in einem React-Dashboard."
       },
@@ -160,7 +188,7 @@
           "Recharts",
           "AG Grid"
         ],
-        "screenshotAlt": "Startseite des Aurelia Admin Dashboards",
+        "screenshotAlt": "Aurelia Admin mit Kennzahlen zum gewählten Zeitraum, Umsatzvergleich und Verkäufen nach Kategorie",
         "overview": "Eine hochwertige React-Vorlage für Admin-Dashboards mit interaktiven Analysen, wiederverwendbaren UI-Komponenten, erweiterten Datentabellen, anpassbaren Designs und responsiven Layouts.",
         "architecture": [
           "React + Vite Dashboard",
@@ -186,7 +214,7 @@
           "Tailwind CSS",
           "React Router"
         ],
-        "screenshotAlt": "Startseite von Adhyashakti Solar",
+        "screenshotAlt": "Startseite von Adhyashakti Solar mit einem beispielhaften Dachfoto und einem Link zur Angebotsanfrage",
         "scope": "Unternehmenswebsite",
         "story": "Interessierte können Solarleistungen auf dem Smartphone vergleichen und direkt zum Anfrageformular wechseln."
       },
@@ -201,7 +229,7 @@
           "Tailwind CSS",
           "Vercel"
         ],
-        "screenshotAlt": "Startseite von Shree Krishna Nasta House",
+        "screenshotAlt": "Startseite von Shree Krishna Nasta House mit dem flötenspielenden Krishna und einem Bestelllink für Snacks aus Gujarat",
         "scope": "Unternehmenswebsite · WhatsApp-Bestellung",
         "story": "Kunden in Paris stellen über eine gegliederte Speisekarte eine Gujarati-Bestellung zusammen und senden sie per WhatsApp an den Laden."
       }

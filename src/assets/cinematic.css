@@ -1,17 +1,4 @@
 /* Scene compositions share foundation.css materials, not a repeated card template. */
-.site-header .site-nav { width: min(100%, 1150px); border-radius: 7px; border-color: var(--border-strong); box-shadow: 0 12px 50px #00000018; }
-.site-header .site-nav-top { min-height: 66px; padding: 9px 12px; }
-.site-header .site-brand { letter-spacing: -0.035em; }
-.site-header .site-brand img { border-radius: 3px; border: 1px solid var(--border); }
-.site-header .site-nav-link { font-size: 0.72rem; border-radius: 3px; }
-.site-header .site-nav-contact { border-radius: 3px; }
-.site-header .site-resume-link { font-size: 0.68rem; }
-.site-header .site-theme-toggle, .site-header .site-menu-toggle { border-radius: 3px; }
-.site-header.is-compact .site-nav { width: min(100%, 390px); }
-.site-header .site-nav-panel-inner { padding: 12px 18px 18px; }
-.site-header .site-nav-panel .site-nav-link { justify-content: space-between; border-top: 1px solid var(--border); border-radius: 0; padding-block: 14px; }
-.site-header .site-nav-panel .site-nav-contact { justify-content: center; }
-.site-header .site-nav-panel .site-nav-controls { margin-top: 4px; }
 .site-scroll-progress { height: 2px; }
 
 .p2-working { position: relative; background: var(--bg); }
@@ -24,10 +11,7 @@
 .p2-experience { background: var(--bg); }
 .p2-experience .career-list { position: relative; padding-left: 2rem; border-left: 1px solid var(--border-strong); }
 .p2-experience .career-entry { position: relative; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 7vw, 8rem); padding: 3.5rem 0 4rem; }
-.p2-experience .career-entry::before { content: ''; position: absolute; top: 3.7rem; left: calc(-2rem - 5px); width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--metal); border-radius: 50%; }
-.p2-experience .career-entry:first-child::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 6px var(--accent-soft); }
 .p2-experience .career-period { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; }
-.p2-experience .career-period > span { display: none; }
 .p2-experience .career-identity h3 { font-size: clamp(1.8rem, 3.2vw, 3.1rem); font-weight: 400; line-height: 1.2; }
 .p2-experience .career-role { font-size: 0.9rem; color: var(--metal); }
 .p2-experience .career-impact { border: 0; padding: 0; }
@@ -117,7 +101,6 @@
   .p2-experience .editorial-heading h2 { font-size: clamp(3rem, 4.6vw, 4.9rem); hyphens: auto; }
   .p2-experience .career-entry { grid-template-columns: 1fr; gap: 2rem; }
   .p2-experience .career-entry:first-child { padding-top: 0; border-top: 0; }
-  .p2-experience .career-entry:first-child::before { top: 0.5rem; }
 }
 @media (max-width: 900px) {
   .p2-contact .p2-contact-layout { grid-template-columns: 1fr; gap: 3rem; }
@@ -126,7 +109,6 @@
 @media (max-width: 809px) {
   .p2-experience .career-list { padding-left: 1.25rem; }
   .p2-experience .career-entry { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 2.5rem; }
-  .p2-experience .career-entry::before { left: calc(-1.25rem - 5px); top: 2.8rem; }
   .p2-education .academic-entry { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 2.5rem; }
   .p2-education .academic-meta { align-items: start; }
   .p2-education .academic-meta > svg { margin: 0; }
@@ -140,7 +122,6 @@
   .p2-contact .editorial-heading h2 { font-size: clamp(3rem, 10vw, 6rem); }
 }
 @media (max-width: 540px) {
-  .site-header .site-nav-top { min-height: 58px; }
   .p2-working .working-heading { align-items: center; }
   .p2-mindset .principles-grid { grid-template-columns: 1fr; }
   .p2-mindset .engineering-principle { min-height: 90px; }
@@ -151,5 +132,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .p2-mindset .engineering-principle:hover { padding-left: 0; }
-  .toolkit-group-heading button > span { transform: none; }
 }

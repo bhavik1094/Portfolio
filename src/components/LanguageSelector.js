@@ -1,32 +1,45 @@
-import React from 'react';
-import Select, { components } from 'react-select';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { HiArrowLeft, HiCheck } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
-import { FaGlobe } from 'react-icons/fa';
 import { supportedLanguages } from '../i18n';
 
-const SingleValue = (props) => <components.SingleValue {...props}><span className="site-language-value"><FaGlobe aria-hidden="true" />{props.data.value.toUpperCase()}</span></components.SingleValue>;
-const Option = (props) => <components.Option {...props}><span className="site-language-option"><span aria-hidden="true">{props.data.flag}</span><strong>{props.data.nativeLabel}</strong><small>{props.data.label}</small></span></components.Option>;
-const styles = {
-  control: (base, state) => ({ ...base, minHeight: 44, minWidth: 84, background: 'transparent', borderColor: state.isFocused ? 'var(--primary)' : 'transparent', borderRadius: 99, boxShadow: 'none', cursor: 'pointer' }),
-  singleValue: (base) => ({ ...base, color: 'var(--text)' }),
-  input: (base) => ({ ...base, color: 'var(--text)' }),
-  indicatorSeparator: () => ({ display: 'none' }),
-  dropdownIndicator: (base) => ({ ...base, color: 'var(--muted)', padding: 4 }),
-  valueContainer: (base) => ({ ...base, padding: '2px 5px 2px 8px' }),
-  menu: (base) => ({ ...base, minWidth: 200, right: 0, color: 'var(--text)', background: 'var(--card-hover)', border: '1px solid var(--border)', borderRadius: 16, padding: 4, boxShadow: 'var(--shadow)', zIndex: 20 }),
-  option: (base, state) => ({ ...base, background: state.isSelected ? 'var(--accent-soft)' : state.isFocused ? 'var(--bg-2)' : 'transparent', color: 'var(--text)', borderRadius: 9, cursor: 'pointer', padding: '10px 12px' }),
-};
-
-const LanguageSelector = ({ alignMenu = 'right' }) => {
+export default function LanguageSelector({ onBack, onSelect, reducedMotion }) {
   const { t, i18n } = useTranslation();
-  const alignedStyles = {
-    ...styles,
-    menu: (base) => ({ ...styles.menu(base), left: alignMenu === 'left' ? 0 : 'auto', right: alignMenu === 'right' ? 0 : 'auto' }),
-  };
-  return <div className="site-language-selector"><Select instanceId="portfolio-language" inputId="portfolio-language-input" classNamePrefix="site-language" options={supportedLanguages} value={supportedLanguages.find((language) => language.value === i18n.resolvedLanguage) || supportedLanguages[0]} onChange={(language) => { if (language) i18n.changeLanguage(language.value); }} onKeyDown={(event) => {
-    // Let Select close its choices, then let a second Escape close navigation.
-    if (event.key === 'Escape' && event.target.getAttribute('aria-expanded') === 'true') event.stopPropagation();
-  }} components={{ SingleValue, Option }} styles={alignedStyles} isSearchable menuPlacement={alignMenu === 'left' ? 'top' : 'auto'} aria-label={t('language.ariaLabel')} /></div>;
-};
+  const selected = Math.max(0, supportedLanguages.findIndex(item => item.value === i18n.resolvedLanguage));
+  const [focused, setFocused] = useState(selected);
+  const options = useRef([]);
 
-export default LanguageSelector;
+  useLayoutEffect(() => { options.current[selected]?.focus({ preventScroll: true }); }, [selected]);
+
+  const move = (event, index) => {
+    const count = supportedLanguages.length;
+    const positions = { ArrowDown: (index + 1) % count, ArrowUp: (index + count - 1) % count, Home: 0, End: count - 1 };
+    if (event.key in positions) {
+      event.preventDefault();
+      options.current[positions[event.key]]?.focus();
+    }
+  };
+
+  return <div className="nav-language-page">
+    <div className="nav-language-heading">
+      <h2>{t('language.label')}</h2>
+      <button type="button" className="nav-back" onClick={onBack}><HiArrowLeft aria-hidden="true" />{t('nav.back')}</button>
+    </div>
+    <div role="listbox" id="nav-languages" aria-label={t('language.ariaLabel')} className="nav-language-list">
+      {supportedLanguages.map(({ value, nativeLabel }, index) =>
+        <button type="button" role="option" key={value} lang={value}
+          aria-selected={selected === index} tabIndex={focused === index ? 0 : -1}
+          ref={node => { options.current[index] = node; }}
+          onFocus={() => setFocused(index)} onKeyDown={event => move(event, index)}
+          onClick={() => onSelect(value)} className="nav-option" style={{ '--order': index }}>
+          {focused === index && (reducedMotion ? <span className="nav-option-glow" aria-hidden="true" />
+            : <motion.span layoutId="nav-language-choice" className="nav-option-glow" aria-hidden="true"
+                transition={{ type: 'spring', stiffness: 450, damping: 37 }} />)}
+          <span className="nav-language-code" aria-hidden="true">{value.toUpperCase()}</span>
+          <span>{nativeLabel}</span>
+          {selected === index && <HiCheck className="nav-option-check" aria-hidden="true" />}
+        </button>)}
+    </div>
+  </div>;
+}

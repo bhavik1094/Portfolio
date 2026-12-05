@@ -1,10 +1,15 @@
 import dimensions from '../assets/project-previews/dimensions.json';
+import { aureliaViews, invoxaViews, nastaViews, solarViews } from '../seo/projects.mjs';
 
 const previews = import.meta.glob('../assets/project-previews/*.webp', { eager: true, query: '?url', import: 'default' });
 const formats = ['avif', 'webp', 'png', 'jpg', 'jpeg', 'svg'];
 const discoveredPaths = Object.keys(import.meta.glob('/public/images/projects/*.{avif,webp,png,jpg,jpeg,svg}', { eager: true }));
 // Each project's filename stems also define its case-study reading order.
 const projectViews = {
+  'shree-krishna-nasta-house': new Map(nastaViews),
+  'adhyashakti-solar': new Map(solarViews),
+  'aurelia-admin': new Map(aureliaViews),
+  invoxa: new Map(invoxaViews),
   'invoiceflow-ui': new Map([
     ['', 'dashboard'], ['new-invoice', 'builder'], ['invoice-preview', 'document'],
     ['customers', 'customers'], ['reports', 'reports'], ['mobile-dashboard', 'mobile'],
