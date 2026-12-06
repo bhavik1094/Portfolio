@@ -1,0 +1,86 @@
+.p2-footer-scroll {
+  --dial-size: 54px;
+  --dial-face: color-mix(in srgb, var(--bg) 76%, var(--accent-soft));
+  --rim-light: #fffdf7;
+  --rim-shade: #70624f58;
+  --cast-shadow: #30251839;
+  position: fixed;
+  z-index: 1000;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  width: var(--dial-size);
+  height: var(--dial-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.dark .p2-footer-scroll {
+  --dial-face: color-mix(in srgb, var(--bg-3) 90%, var(--metal));
+  --rim-light: #ded3bf56;
+  --rim-shade: #070809b0;
+  --cast-shadow: #0009;
+}
+.p2-footer-scroll[data-visible] { opacity: 1; visibility: visible; pointer-events: auto; }
+main[inert] .p2-footer-scroll { opacity: 0; visibility: hidden; pointer-events: none; }
+.p2-footer-scroll:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.scroll-top-face {
+  position: relative; display: grid; place-items: center;
+  width: 100%; height: 100%; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(144deg, var(--rim-light) -22%, transparent 52%, var(--rim-shade) 135%), var(--dial-face);
+  box-shadow: inset 0 1px 1px var(--rim-light), inset 0 -1.5px 1px var(--rim-shade),
+    0 2px 3px -1px var(--cast-shadow), 0 7px 14px -6px var(--cast-shadow);
+}
+.scroll-top-ring { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: 1.65; }
+.scroll-top-track { stroke: var(--border-strong); opacity: .58; }
+.scroll-top-arc { stroke: var(--primary); stroke-linecap: round; }
+.scroll-top-arrow { width: 42%; height: 42%; }
+
+/* On compact layouts the dial shares the navigation row, above the form and project controls. */
+@media (max-width: 1120px) {
+  .p2-footer-scroll {
+    --dial-size: 46px;
+    top: calc(max(14px, env(safe-area-inset-top)) + 7px);
+    right: calc(max(8px, env(safe-area-inset-right)) + 2px);
+    bottom: auto;
+  }
+  /* Keep a gap on narrow screens, including landscape devices with a right-hand inset. */
+  body:has(.p2-footer-scroll[data-visible]) .site-header.is-compact:not(.is-open) {
+    right: max(calc((100% - 278px) / 2), calc(max(8px, env(safe-area-inset-right)) + 55px));
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .p2-footer-scroll {
+    transform: translateY(5px) scale(.96);
+    transition: opacity 190ms ease, transform 270ms var(--ease-out), visibility 0s linear 270ms;
+  }
+  .p2-footer-scroll[data-visible] { transform: none; transition-delay: 0s; }
+  .scroll-top-ring { transform: rotate(-10deg); transition: transform 330ms var(--ease-out); }
+  [data-visible] > .scroll-top-face .scroll-top-ring { transform: none; }
+  .p2-footer-scroll[data-visible] .scroll-top-arc { animation: scroll-top-trace 330ms var(--ease-out); }
+  .scroll-top-face { transition: transform 180ms var(--ease-out), box-shadow 200ms ease; }
+  .scroll-top-arrow { transition: transform 200ms var(--ease-out); }
+  .p2-footer-scroll:active .scroll-top-face { transform: scale(.94); }
+}
+@keyframes scroll-top-trace { from { stroke-dashoffset: 100; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .p2-footer-scroll:hover:not(:active) .scroll-top-face {
+    transform: perspective(260px) translateY(-2px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    box-shadow: inset 0 1.5px 1px var(--rim-light), inset 0 -1.5px 1px var(--rim-shade),
+      0 3px 4px -2px var(--cast-shadow), 0 12px 20px -7px var(--cast-shadow);
+  }
+  .p2-footer-scroll:hover .scroll-top-arrow { transform: translateY(-1.5px); }
+}
+@media (forced-colors: active) {
+  .scroll-top-face { outline: 1px solid ButtonText; }
+  .scroll-top-arc { stroke: Highlight; }
+  .scroll-top-track { stroke: GrayText; }
+}

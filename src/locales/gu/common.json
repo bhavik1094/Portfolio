@@ -300,6 +300,8 @@
       }
     ] },
   "github": {
+    "cached": "સાચવેલો રિપોઝિટરી ડેટા · {{time}}",
+    "limited": "GitHubની વિનંતી મર્યાદા પૂરી થઈ છે. પસંદ કરેલા રિપોઝિટરી બતાવવામાં આવ્યા છે.",
     "loading": "તાજેતરના રિપોઝિટરી લોડ થઈ રહ્યા છે…",
     "fallback": "લાઇવ પ્રવૃત્તિ ઉપલબ્ધ નથી. પસંદ કરેલા રિપોઝિટરી બતાવવામાં આવ્યા છે.",
     "latest": "તાજેતરમાં અપડેટ થયેલા રિપોઝિટરી",
@@ -312,6 +314,9 @@
     "title": "બનાવવાનું પ્રમાણ"
   },
   "contact": {
+    "manualCopy": "પસંદ કરેલું ઈમેલ સરનામું કૉપી કરો.",
+    "invalidEmail": "માન્ય ઈમેલ સરનામું દાખલ કરો.",
+    "retry": "ફરી પ્રયાસ કરો",
     "sending": "મોકલાઈ રહ્યું છે…",
     "fallbackNotice": "ડિલિવરીની પુષ્ટિ થઈ નથી. તમારો ડ્રાફ્ટ અહીં છે. ફરી પ્રયત્ન કરો અથવા ઈમેલથી મોકલો.",
     "introLink": "15 મિનિટની પરિચય મુલાકાત માટે LinkedIn પર સંપર્ક કરો", "kicker": "રિમોટ માટે ઉપલબ્ધ", "title": "તમે શું બનાવવા માગો છો?", "subtitle": "Remote full-stack engineering opportunities માટે ઉપલબ્ધ.", "directLinks": "Direct links", "description": "તમારા ઉત્પાદન, ટીમના કોઈ કામ કે જે પદ માટે ભરતી કરો છો તેના વિશે જણાવો.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "તમારું નામ", "emailPlaceholder": "તમારો ઈમેલ", "messagePlaceholder": "તમારો સંદેશ", "requiredError": "કૃપા કરીને બધા fields ભરો.", "sent": "પહોંચાડવા માટે સ્વીકારાયું", "send": "Send Message",

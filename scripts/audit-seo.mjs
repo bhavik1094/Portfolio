@@ -10,7 +10,7 @@ import { languages, route } from '../src/seo/routes.mjs';
 
 const base=process.env.PORTFOLIO_QA_URL || 'http://127.0.0.1:4187/';
 const origin=new URL(process.env.SITE_URL || 'https://portfolio-one-chi-o4gkv1v1wf.vercel.app').href;
-const output='artifacts/phase9';
+const output=process.env.PORTFOLIO_QA_OUTPUT || 'artifacts/phase9';
 mkdirSync(output,{recursive:true});
 const modules=resolve(process.env.PORTFOLIO_BENCH_MODULES);
 const tool=createRequire(join(modules,'resolve.cjs'));

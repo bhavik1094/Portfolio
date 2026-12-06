@@ -1,72 +1,124 @@
-import React, { useState, useEffect } from 'react';
-import { FaCodeBranch, FaGithub, FaStar } from 'react-icons/fa';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { FaCodeBranch, FaGithub, FaRegStar } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import { useTranslation } from 'react-i18next';
-import { Reveal, SectionHeading } from './Editorial';
 import useNearViewport from '../useNearViewport';
+import useReducedMotion from '../useReducedMotion';
+import { SectionHeading } from './Editorial';
+import SegmentedTitle from './SegmentedTitle';
+import { loadRepositories, profileUrl, readRepositorySnapshot, selectedRepositories } from './githubRepositories';
 import '../assets/GitHubActivity.css';
 
-const fallbackRepos = [
-  { name: 'ai-taskflow-ui', descriptionKey: 'github.taskflowDescription', language: 'TypeScript', url: 'https://github.com/bhavik1094/ai-taskflow-ui' },
-  { name: 'Portfolio', descriptionKey: 'github.portfolioDescription', language: 'JavaScript', url: 'https://github.com/bhavik1094/Portfolio' },
-];
-const langColors = { TypeScript: '#3178c6', JavaScript: '#a38312', 'C#': '#239120', HTML: '#e34f26', CSS: '#1572b6', Python: '#3572a5' };
+const langColors = { TypeScript: '#3178c6', JavaScript: '#b69a26', 'C#': '#33813a', HTML: '#d05d33', CSS: '#3576ad', Python: '#3572a5', PHP: '#777bb4' };
 
-const GitHubActivity = () => {
-  const [reposList, setReposList] = useState(fallbackRepos);
-  const [status, setStatus] = useState('loading');
-  const { t } = useTranslation();
-  const [sectionRef, near] = useNearViewport();
+function useEntrance(reduced) {
+  const ref = useRef(null);
+  const seen = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (reduced || typeof IntersectionObserver !== 'function') {
+      seen.current = true;
+      setPlaying(false);
+      return;
+    }
+    if (seen.current) return;
+    let timer;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting) || seen.current) return;
+      seen.current = true;
+      observer.disconnect();
+      setPlaying(true);
+      timer = setTimeout(() => setPlaying(false), 1350);
+    }, { threshold: .12 });
+    observer.observe(ref.current);
+    return () => { observer.disconnect(); clearTimeout(timer); };
+  }, [reduced]);
+  return [ref, playing && !reduced];
+}
+
+function RepositoryMetric({ value, label, Icon, playing, delay, format }) {
+  const numeral = useRef(null);
+  useEffect(() => {
+    if (!playing || !value) return;
+    const node = numeral.current;
+    const start = performance.now() + delay;
+    let frame;
+    node.textContent = format.format(0);
+    const advance = now => {
+      const fraction = Math.min(1, Math.max(0, (now - start) / 490));
+      node.textContent = format.format(Math.round(value * (1 - (1 - fraction) ** 3)));
+      if (fraction < 1) frame = requestAnimationFrame(advance);
+    };
+    frame = requestAnimationFrame(advance);
+    return () => { cancelAnimationFrame(frame); node.textContent = format.format(value); };
+  }, [value, playing, delay, format]);
+  if (value == null) return null;
+  return <span className="github-metric" role="img" aria-label={format.format(value) + ' ' + label}
+    style={{ '--metric-start': delay + 'ms' }}>
+    <Icon aria-hidden="true" /><span aria-hidden="true" ref={numeral}>{format.format(value)}</span>
+    <span aria-hidden="true">{label}</span>
+  </span>;
+}
+
+function Repository({ repo, index, reduced, format, t }) {
+  const delay = index * 75;
+  const [ref, playing] = useEntrance(reduced);
+  return <article ref={ref} className="github-repo" data-playing={playing || undefined} style={{ '--repo-start': delay + 'ms' }}>
+    <a className="github-repo-link" href={repo.url} target="_blank" rel="noreferrer">
+      <div className="github-repo-heading"><h3>{repo.name}</h3><HiArrowUpRight aria-hidden="true" /></div>
+      <p>{repo.description || t(repo.descriptionKey || 'github.noDescription')}</p>
+      <div className="github-repo-meta">
+        {repo.language && <span className="github-language"><i aria-hidden="true" style={{ background: langColors[repo.language] || 'var(--metal)' }} />{repo.language}</span>}
+        <RepositoryMetric value={repo.stars} label={t('github.stars')} Icon={FaRegStar} playing={playing} delay={delay + 165} format={format} />
+        <RepositoryMetric value={repo.forks} label={t('github.forks')} Icon={FaCodeBranch} playing={playing} delay={delay + 255} format={format} />
+      </div>
+    </a>
+  </article>;
+}
+
+export default function GitHubActivity() {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage || i18n.language;
+  const format = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+  const segmenter = useMemo(() => typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(locale, { granularity: 'grapheme' }) : null, [locale]);
+  const reduced = useReducedMotion();
+  const [section, near] = useNearViewport();
+  const [header, playing] = useEntrance(reduced);
+  const [feed, setFeed] = useState({ repos: [], status: 'loading' });
 
   useEffect(() => {
-    if (!near) return undefined;
-    const controller = new AbortController();
+    if (!near) return;
     let mounted = true;
-    fetch('https://api.github.com/users/bhavik1094/repos?sort=pushed&per_page=6', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('GitHub request failed');
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) throw new Error('Invalid GitHub response');
-        const repos = data.filter((repo) => !repo.fork).slice(0, 4).map((repo) => ({
-          name: repo.name, description: repo.description, language: repo.language,
-          stars: repo.stargazers_count, forks: repo.forks_count, url: repo.html_url,
-        }));
-        if (!repos.length) throw new Error('No repositories returned');
-        if (mounted) { setReposList(repos); setStatus('ready'); }
-      })
-      .catch(() => { if (mounted) setStatus('fallback'); });
-    return () => { mounted = false; controller.abort(); };
+    const controller = new AbortController();
+    const saved = readRepositorySnapshot();
+    if (saved) setFeed(saved);
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    loadRepositories(controller.signal, saved)
+      .then(next => { if (mounted) setFeed(next); })
+      .catch(() => { if (mounted) setFeed(saved || { repos: selectedRepositories, status: 'fallback' }); })
+      .finally(() => clearTimeout(timeout));
+    return () => { mounted = false; clearTimeout(timeout); controller.abort(); };
   }, [near]);
 
-  return <section ref={sectionRef} className="editorial-section p2-github" id="github-activity" aria-labelledby="github-title">
-    <div className="portfolio-container">
-      <SectionHeading kicker={t('github.kicker')} title={t('github.title')} id="github-title" />
-      <div className="github-editorial-grid">
-        <Reveal className="github-overview">
-          <a className="github-profile editorial-text-link" href="https://github.com/bhavik1094" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" />@bhavik1094<HiArrowUpRight aria-hidden="true" /></a>
-        </Reveal>
-        <div className="github-repositories">
-          <p className="github-fetch-status" role="status">{status === 'loading' ? t('github.loading') : status === 'fallback' ? t('github.fallback') : t('github.latest')}</p>
-          <div className="github-repo-grid" aria-busy={status === 'loading'}>
-            {reposList.map((repo, index) => <Reveal as="article" className="github-repo" key={repo.name} delay={index * 0.06}>
-              <a className="github-repo-link" href={repo.url} target="_blank" rel="noreferrer">
-                <div className="github-repo-top"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><HiArrowUpRight aria-hidden="true" /></div>
-                <h3>{repo.name}</h3>
-                <p>{repo.description || (repo.descriptionKey ? t(repo.descriptionKey) : t('github.noDescription'))}</p>
-                <div className="github-repo-meta">
-                  {repo.language && <span className="github-language"><span style={{ background: langColors[repo.language] || 'var(--primary)' }} aria-hidden="true" />{repo.language}</span>}
-                  {Number.isFinite(repo.stars) && <span aria-label={`${repo.stars} ${t('github.stars')}`}><FaStar aria-hidden="true" />{repo.stars}</span>}
-                  {Number.isFinite(repo.forks) && <span aria-label={`${repo.forks} ${t('github.forks')}`}><FaCodeBranch aria-hidden="true" />{repo.forks}</span>}
-                </div>
-              </a>
-            </Reveal>)}
-          </div>
+  const savedAt = feed.status === 'cached' ? new Intl.DateTimeFormat(locale, {
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  }).format(feed.time) : '';
+  return <section ref={section} className="editorial-section p2-github" id="github-activity" aria-labelledby="github-title">
+    <div className="portfolio-container github-spread">
+      <div className="github-intro" ref={header} data-playing={playing || undefined}>
+        <SectionHeading kicker={t('github.kicker')} id="github-title"
+          title={<SegmentedTitle text={t('github.title')} segmenter={segmenter} prefix="github" />} />
+        <a className="github-profile editorial-text-link" href={profileUrl} target="_blank" rel="noreferrer">
+          <FaGithub aria-hidden="true" />@bhavik1094<HiArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+      <div className="github-repositories">
+        <p className="github-fetch-status" role="status">{t('github.' + feed.status, { time: savedAt })}</p>
+        <div className="github-repo-list" aria-busy={feed.status === 'loading'}>
+          {feed.repos.map((repo, index) => <Repository key={repo.url} repo={repo} index={index} reduced={reduced} format={format} t={t} />)}
         </div>
       </div>
     </div>
   </section>;
-};
-
-export default GitHubActivity;
+}

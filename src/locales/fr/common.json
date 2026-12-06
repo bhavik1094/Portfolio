@@ -296,6 +296,8 @@
       }
     ] },
   "github": {
+    "cached": "Données des dépôts en cache · {{time}}",
+    "limited": "La limite de requêtes GitHub est atteinte. Voici une sélection de dépôts.",
     "loading": "Chargement des dépôts récents…",
     "fallback": "L’activité en direct est indisponible. Voici une sélection de dépôts.",
     "latest": "Dépôts récemment mis à jour",
@@ -308,6 +310,9 @@
     "title": "Preuve de construction"
   },
   "contact": {
+    "manualCopy": "Copiez l’adresse e-mail sélectionnée.",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "retry": "Réessayer",
     "sending": "Envoi…",
     "fallbackNotice": "La livraison reste à confirmer. Votre brouillon est conservé pour un nouvel essai ou un envoi par e-mail.",
     "introLink": "Demander un échange de 15 minutes sur LinkedIn", "kicker": "Disponible remote", "title": "Que souhaitez-vous créer ?", "subtitle": "Disponible pour des opportunités remote full-stack engineering.", "directLinks": "Liens directs", "description": "Parlez-moi de votre produit, d’un travail à simplifier ou d’un poste à pourvoir.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Votre nom", "emailPlaceholder": "Votre email", "messagePlaceholder": "Votre message", "requiredError": "Veuillez remplir tous les champs.", "sent": "Envoi accepté par le service", "send": "Envoyer",

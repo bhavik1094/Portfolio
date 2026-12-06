@@ -59,6 +59,8 @@ export function homeBody(base, lang, hero) {
     ${section('process',d.process.title,d.process.steps.map(s=>entry(s.title,paragraphs([s.body]))).join(''))}
     ${section('skills',d.skills.title,d.skills.groups.map(s=>entry(s.title,paragraphs([s.items.join(' · ')]))).join(''))}
     ${section('experience',d.experience.title,d.experience.roles.map(s=>entry(s.company,paragraphs([s.role+' · '+s.period])+list(s.points))).join(''))}
+    ${section('education',d.education.title,d.education.items.map(s=>entry(s.institution,paragraphs([s.degree,s.period,...(s.cgpa ? [d.education.cgpa+' '+s.cgpa] : [])]))).join(''))}
+    ${section('achievements',d.achievements.title,d.achievements.items.map(s=>entry(s.title,paragraphs([s.description]))).join(''))}
     ${section('contact',d.contact.title,paragraphs([d.contact.description])+[link('mailto:'+identity.email,identity.email),link(identity.github,'GitHub'),link(identity.linkedin,'LinkedIn'),link(base+'Bhavik%20M%20Patel%20Resume.pdf',d.resume.download,'download')].join(' · '))}
     ${langLinks(base,undefined,lang,d)}</div></main></div>`;
 }

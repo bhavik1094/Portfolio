@@ -72,20 +72,6 @@
 .mindset-intro { max-width: 55ch; color: var(--muted); line-height: 1.7; margin: 0 0 2rem; }
 .p2-mindset .editorial-heading { margin-bottom: 1.5rem; }
 .p2-mindset .engineering-principle { min-height: 62px; padding-block: .8rem; }
-.p2-education .academic-entry { align-items: center; padding-block: 2rem; }
-.p2-education .academic-meta > svg { display: none; }
-.p2-education .academic-score { margin-top: .7rem; }
-.p2-education .academic-score dd { font-size: 1.45rem; }
-.p2-github .github-editorial-grid { display: block; }
-.p2-github .github-repo-link { min-height: 180px; }
-.p2-github .github-repo-top { margin-bottom: .85rem; }
-.p2-contact { background: var(--bg-2); }
-.p2-contact .editorial-heading { isolation: isolate; }
-.p2-contact .editorial-heading::before { content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -30% 10% -8% 0; background: radial-gradient(ellipse at 27% 58%, var(--accent-soft), transparent 67%); }
-.p2-contact .contact-brief { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: .35rem 0; }
-.p2-contact .p2-contact-feedback:empty { display: none; }
-.p2-contact .p2-contact-submit-row { flex-wrap: wrap; }
-.p2-contact .p2-contact-field [aria-invalid=true] { border-color: var(--text); }
 .case-contact { margin-top: 2rem; }
 @supports (animation-timeline: view()) {
   @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
@@ -93,22 +79,14 @@
   }
   @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
     .about-portrait img { animation: portrait-settle linear both; animation-timeline: view(); }
-    .p2-contact .editorial-heading::before { animation: contact-light linear both; animation-timeline: view(); }
-    .p2-footer-signature { animation: footer-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
 @keyframes portrait-settle { from { transform: translateY(1.7%) scale(1.045); } to { transform: translateY(-1.7%) scale(1.045); } }
-@keyframes contact-light { from { transform: translateX(-4%); opacity: .5; } to { transform: translateX(5%); opacity: 1; } }
-@keyframes footer-settle { from { transform: translateY(6px); } to { transform: translateY(0); } }
 @keyframes mobile-device-entry { from { transform: translateY(6px); opacity: .88; } to { transform: translateY(0); opacity: 1; } }
-@media (min-width: 810px) {
-  .p2-achievements .recognition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 :is(:lang(hi), :lang(gu), :lang(ja)) :is(.service-index button, .case-story) { letter-spacing: normal; line-height: 1.5; }
 @media (max-width: 900px) {
   .client-spread { grid-template-columns: minmax(0,1fr); gap: 2rem; }
 }
 @media (max-width: 600px) {
-  .p2-contact .p2-contact-form { gap: 1.3rem; }
   .hero-primary-actions { gap: .75rem; }
 }

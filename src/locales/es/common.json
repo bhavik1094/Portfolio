@@ -296,6 +296,8 @@
       }
     ] },
   "github": {
+    "cached": "Datos de repositorios guardados · {{time}}",
+    "limited": "Se ha alcanzado el límite de solicitudes de GitHub. Se muestran repositorios seleccionados.",
     "loading": "Cargando repositorios recientes…",
     "fallback": "La actividad en directo no está disponible. Se muestran repositorios seleccionados.",
     "latest": "Repositorios actualizados recientemente",
@@ -308,6 +310,9 @@
     "title": "Prueba de construcción"
   },
   "contact": {
+    "manualCopy": "Copia la dirección de correo seleccionada.",
+    "invalidEmail": "Introduce una dirección de correo válida.",
+    "retry": "Volver a intentar",
     "sending": "Enviando…",
     "fallbackNotice": "La entrega sigue sin confirmar. Puedes reintentar el envío o enviar tu borrador por correo.",
     "introLink": "Solicitar una charla de 15 minutos en LinkedIn", "kicker": "Disponible remoto", "title": "¿Qué te gustaría desarrollar?", "subtitle": "Disponible para oportunidades remotas de full-stack engineering.", "directLinks": "Enlaces directos", "description": "Cuéntame sobre un producto, un proceso que quieras mejorar o un puesto que necesites cubrir.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Tu nombre", "emailPlaceholder": "Tu email", "messagePlaceholder": "Tu mensaje", "requiredError": "Completa todos los campos.", "sent": "Envío aceptado por el servicio", "send": "Enviar mensaje",

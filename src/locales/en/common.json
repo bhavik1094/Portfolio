@@ -398,6 +398,8 @@
     ]
   },
   "github": {
+    "cached": "Saved repository data · {{time}}",
+    "limited": "GitHub’s request limit was reached. Selected repositories are shown.",
     "loading": "Loading recent repositories…",
     "fallback": "Live activity is unavailable. Selected repositories are shown.",
     "latest": "Recently updated repositories",
@@ -410,6 +412,9 @@
     "title": "Proof of building"
   },
   "contact": {
+    "manualCopy": "Copy the selected email address.",
+    "invalidEmail": "Enter a valid email address.",
+    "retry": "Try again",
     "sending": "Sending…",
     "fallbackNotice": "Delivery is unconfirmed. Your draft is here so you can retry or send it by email.",
     "introLink": "Request a 15-minute intro on LinkedIn",

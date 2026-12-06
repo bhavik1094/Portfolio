@@ -309,6 +309,8 @@
       }
     ] },
   "github": {
+    "cached": "सहेजे गए रिपॉज़िटरी डेटा · {{time}}",
+    "limited": "GitHub की अनुरोध सीमा पूरी हो गई है। चुनिंदा रिपॉज़िटरी दिखाई गई हैं।",
     "loading": "हाल के रिपॉज़िटरी लोड हो रहे हैं…",
     "fallback": "लाइव गतिविधि उपलब्ध नहीं है। चुनिंदा रिपॉज़िटरी दिखाई गई हैं।",
     "latest": "हाल में अपडेट किए गए रिपॉज़िटरी",
@@ -321,6 +323,9 @@
     "title": "निर्माण का प्रमाण"
   },
   "contact": {
+    "manualCopy": "चुने हुए ईमेल पते को कॉपी करें।",
+    "invalidEmail": "मान्य ईमेल पता दर्ज करें।",
+    "retry": "फिर कोशिश करें",
     "sending": "भेजा जा रहा है…",
     "fallbackNotice": "डिलीवरी की पुष्टि नहीं हुई है। आपका ड्राफ़्ट सुरक्षित है। फिर कोशिश करें या ईमेल से भेजें।",
     "introLink": "LinkedIn पर 15 मिनट की परिचय वार्ता के लिए संपर्क करें", "kicker": "Remote के लिए उपलब्ध", "title": "आप क्या बनाना चाहेंगे?", "subtitle": "Remote full-stack engineering opportunities के लिए उपलब्ध.", "directLinks": "Direct links", "description": "अपने उत्पाद, टीम के किसी काम या उस पद के बारे में बताएँ जिसके लिए आप भर्ती कर रहे हैं।", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "आपका नाम", "emailPlaceholder": "आपका ईमेल", "messagePlaceholder": "आपका संदेश", "requiredError": "कृपया सभी फ़ील्ड भरें.", "sent": "डिलीवरी के लिए स्वीकार हुआ", "send": "Send Message",

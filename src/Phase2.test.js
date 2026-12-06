@@ -17,6 +17,7 @@ import Footer from './components/Footer';
 vi.mock('lottie-react', () => ({ default: () => null }));
 
 beforeEach(async () => {
+  localStorage.clear();
   await i18n.changeLanguage('en');
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
 });
@@ -133,6 +134,48 @@ const fillContact = async () => {
   await userEvent.type(screen.getByRole('textbox', { name: i18n.t('contact.emailPlaceholder') }), 'visitor@example.com');
   await userEvent.type(screen.getByRole('textbox', { name: i18n.t('contact.messagePlaceholder') }), 'Discuss React & .NET');
 };
+
+test('contact focuses the first invalid field and keeps its message associated while other fields change', () => {
+  render(<Contact />);
+  const form = screen.getByRole('form');
+  const [name, email, message] = screen.getAllByRole('textbox');
+  fireEvent.submit(form);
+  expect(name).toHaveFocus();
+  expect(name).toHaveAccessibleDescription(i18n.t('contact.requiredError'));
+  fireEvent.change(name, { target: { value: 'Visitor' } });
+  fireEvent.change(email, { target: { value: 'invalid-address' } });
+  fireEvent.submit(form);
+  fireEvent.change(message, { target: { value: 'A project enquiry' } });
+  expect(email).toHaveFocus();
+  expect(email).toHaveAccessibleDescription(i18n.t('contact.invalidEmail'));
+  expect(message).toHaveAccessibleDescription(i18n.t('contact.brief'));
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+test('an unconfirmed receipt can be retried with the original draft', async () => {
+  fetch.mockResolvedValueOnce({ ok: true, json: async () => ({ success: false }) })
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ success: true }) });
+  render(<Contact />);
+  const [name, email, message] = screen.getAllByRole('textbox');
+  for (const [field, value] of [[name, 'Visitor'], [email, 'visitor@example.com'], [message, 'Hello']]) {
+    fireEvent.change(field, { target: { value } });
+  }
+  fireEvent.submit(screen.getByRole('form'));
+  fireEvent.click(await screen.findByRole('button', { name: i18n.t('contact.retry') }));
+  expect(await screen.findByRole('button', { name: i18n.t('contact.sent') })).toBeEnabled();
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fetch.mock.calls[1][1].body).toBe(fetch.mock.calls[0][1].body);
+  expect(message).toHaveValue('');
+});
+
+test('a visitor can copy the selected address manually when the clipboard is unavailable', async () => {
+  render(<Contact />);
+  const link = screen.getByRole('link', { name: 'bmpatel1994@gmail.com' });
+  fireEvent.click(screen.getByRole('button', { name: i18n.t('hero.copyEmail') }));
+  expect(await screen.findByText(i18n.t('contact.manualCopy'))).toBeVisible();
+  expect(window.getSelection().toString()).toBe(link.textContent);
+  expect(link).toHaveAttribute('href', 'mailto:bmpatel1994@gmail.com');
+});
 
 test('contact submits the existing payload once and clears fields after success', async () => {
   let resolve;

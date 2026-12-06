@@ -296,6 +296,8 @@
       }
     ] },
   "github": {
+    "cached": "保存済みのリポジトリ情報 · {{time}}",
+    "limited": "GitHub のリクエスト上限に達しました。選択したリポジトリを表示しています。",
     "loading": "最近のリポジトリを読み込み中…",
     "fallback": "最新の活動を取得できません。選択したリポジトリを表示しています。",
     "latest": "最近更新されたリポジトリ",
@@ -308,6 +310,9 @@
     "title": "構築の証明"
   },
   "contact": {
+    "manualCopy": "選択されたメールアドレスをコピーしてください。",
+    "invalidEmail": "有効なメールアドレスを入力してください。",
+    "retry": "もう一度送信",
     "sending": "送信中…",
     "fallbackNotice": "配信を確認できませんでした。下書きを残しています。再試行するかメールでお送りください。",
     "introLink": "LinkedIn で15分の紹介ミーティングを相談", "kicker": "リモート対応可能", "title": "どんな製品を作りたいですか？", "subtitle": "リモートFull-Stack Engineeringの機会に対応可能です。", "directLinks": "直接リンク", "description": "開発したい製品、改善したい業務、エンジニアの募集についてお聞かせください。", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "お名前", "emailPlaceholder": "メールアドレス", "messagePlaceholder": "メッセージ", "requiredError": "すべての項目を入力してください。", "sent": "配信受付済み", "send": "送信",

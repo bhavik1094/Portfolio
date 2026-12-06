@@ -296,6 +296,8 @@
       }
     ] },
   "github": {
+    "cached": "Gespeicherte Repository-Daten · {{time}}",
+    "limited": "Das Anfragelimit von GitHub ist erreicht. Ausgewählte Repositorys werden angezeigt.",
     "loading": "Aktuelle Repositorys werden geladen…",
     "fallback": "Die Live-Aktivität ist nicht verfügbar. Ausgewählte Repositorys werden angezeigt.",
     "latest": "Kürzlich aktualisierte Repositorys",
@@ -308,6 +310,9 @@
     "title": "Nachweis des Bauens"
   },
   "contact": {
+    "manualCopy": "Kopieren Sie die markierte E-Mail-Adresse.",
+    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "retry": "Erneut versuchen",
     "sending": "Wird gesendet…",
     "fallbackNotice": "Die Zustellung ist unbestätigt. Sie können den Entwurf erneut senden oder per E-Mail verschicken.",
     "introLink": "15-minütiges Kennenlernen auf LinkedIn anfragen", "kicker": "Remote verfügbar", "title": "Was möchten Sie entwickeln?", "subtitle": "Verfügbar für Remote Full-Stack Engineering Rollen.", "directLinks": "Direkte Links", "description": "Erzählen Sie mir von Ihrem Produkt, einem Arbeitsablauf oder einer offenen Stelle.", "email": "Email", "linkedIn": "LinkedIn", "github": "GitHub", "namePlaceholder": "Ihr Name", "emailPlaceholder": "Ihre Email", "messagePlaceholder": "Ihre Nachricht", "requiredError": "Bitte alle Felder ausfüllen.", "sent": "Zur Zustellung angenommen", "send": "Nachricht senden",
