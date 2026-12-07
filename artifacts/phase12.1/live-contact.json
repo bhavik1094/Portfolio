@@ -1,0 +1,19 @@
+{
+  "origin": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app",
+  "endpoint": "https://formsubmit.co/ajax/bmpatel1994@gmail.com",
+  "posts": 1,
+  "verifiedLiveScript": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/assets/portfolio-CS7XOuXF.js",
+  "attemptedAt": "2026-12-07T11:56:28.731Z",
+  "requestError": "net::ERR_FAILED",
+  "status": null,
+  "activation": "pending owner confirmation",
+  "inbox": "pending owner confirmation",
+  "availabilityCheck": {
+    "method": "OPTIONS",
+    "observedAt": "2026-12-07T11:57:15Z",
+    "status": 521,
+    "body": "error code: 521",
+    "server": "cloudflare",
+    "note": "Separate availability check after the form attempt. The browser exposed no POST response."
+  }
+}

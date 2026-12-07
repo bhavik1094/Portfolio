@@ -13,9 +13,9 @@ afterEach(() => {
 });
 
 function allowMotion() {
-  vi.spyOn(window, 'matchMedia').mockReturnValue({
+  vi.stubGlobal('matchMedia', () => ({
     matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
-  });
+  }));
 }
 
 test('each employer plays once on entry, finishes without scrolling, and can be revealed immediately by focus or a fragment', async () => {

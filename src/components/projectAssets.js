@@ -1,29 +1,12 @@
 import dimensions from '../assets/project-previews/dimensions.json';
-import { aureliaViews, invoxaViews, nastaViews, solarViews } from '../seo/projects.mjs';
+import { projectViews } from '../seo/projects.mjs';
 
 const previews = import.meta.glob('../assets/project-previews/*.webp', { eager: true, query: '?url', import: 'default' });
 const formats = ['avif', 'webp', 'png', 'jpg', 'jpeg', 'svg'];
 const discoveredPaths = Object.keys(import.meta.glob('/public/images/projects/*.{avif,webp,png,jpg,jpeg,svg}', { eager: true }));
-// Each project's filename stems also define its case-study reading order.
-const projectViews = {
-  'shree-krishna-nasta-house': new Map(nastaViews),
-  'adhyashakti-solar': new Map(solarViews),
-  'aurelia-admin': new Map(aureliaViews),
-  invoxa: new Map(invoxaViews),
-  'invoiceflow-ui': new Map([
-    ['', 'dashboard'], ['new-invoice', 'builder'], ['invoice-preview', 'document'],
-    ['customers', 'customers'], ['reports', 'reports'], ['mobile-dashboard', 'mobile'],
-  ]),
-  'luxora-ecommerce': new Map([
-    ['', 'home'], ['collection', 'collection'], ['product-detail', 'product'],
-    ['cart-drawer', 'cart'], ['checkout', 'checkout'], ['mobile-home', 'mobileHome'],
-    ['mobile-product', 'mobileProduct'],
-  ]),
-};
-
 /** Resolve only files discovered by Vite. SVG artwork is never called a screenshot. */
 export const resolveProjectAssets = (projectId, paths = discoveredPaths, baseUrl = import.meta.env.BASE_URL) => {
-  const views = projectViews[projectId];
+  const views = projectViews[projectId] && new Map(projectViews[projectId]);
   const candidates = paths.flatMap((path) => {
     const filename = path.split('/').pop();
     const extension = filename.split('.').pop().toLowerCase();

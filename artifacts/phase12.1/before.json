@@ -1,0 +1,2850 @@
+[
+  {
+    "repetition": 1,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 76,
+    "seo": 100,
+    "lcpMs": 607.8848750000001,
+    "cls": 0,
+    "tbtMs": 579.0690749999999,
+    "fcpMs": 291.9079,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 1451.9049999999866,
+          "scripting": 1013.8939999999868,
+          "scriptParseCompile": 0.646
+        },
+        {
+          "url": "Unattributable",
+          "total": 404.5969999999999,
+          "scripting": 160.374,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "total": 379.4390000000002,
+          "scripting": 224.02999999999992,
+          "scriptParseCompile": 0.384
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 174.839,
+          "scripting": 5.346,
+          "scriptParseCompile": 0.827
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 65.222,
+          "scripting": 21.347000000000016,
+          "scriptParseCompile": 0.062
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1427.018999999976
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 509.2559999999966
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 462.71
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 68.50499999999805
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 10.064
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 5.291
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 2.203
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 42.972
+            },
+            {
+              "subpart": "resourceLoadDelay",
+              "label": "Resource load delay",
+              "duration": 23.106
+            },
+            {
+              "subpart": "resourceLoadDuration",
+              "label": "Resource load duration",
+              "duration": 84.98
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 1127.835
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "lcp-discovery-insight": [
+        {
+          "type": "checklist",
+          "items": {
+            "priorityHinted": {
+              "label": "fetchpriority=high applied",
+              "value": true
+            },
+            "requestDiscoverable": {
+              "label": "Request is discoverable in initial document",
+              "value": true
+            },
+            "eagerlyLoaded": {
+              "label": "LCP resources shouldn’t use loading=lazy",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 106
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 2.121999979019165,
+          "networkEndTime": 41.41199994087219,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 60.02099996805191,
+          "networkRequestTime": 62.558999955654144,
+          "networkEndTime": 112.03699994087219,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 62.031999945640564,
+          "networkRequestTime": 65.17799991369247,
+          "networkEndTime": 135.09499996900558,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-480.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 62.65799993276596,
+          "networkRequestTime": 65.73599994182587,
+          "networkEndTime": 147.63799995183945,
+          "finished": true,
+          "transferSize": 16080,
+          "resourceSize": 15812,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 62.889999985694885,
+          "networkRequestTime": 97.10099995136261,
+          "networkEndTime": 191.40599995851517,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 63.10799992084503,
+          "networkRequestTime": 97.9219999909401,
+          "networkEndTime": 164.1469999551773,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 63.504999935626984,
+          "networkRequestTime": 110.72099995613098,
+          "networkEndTime": 184.76099997758865,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 63.731999933719635,
+          "networkRequestTime": 113.38099998235703,
+          "networkEndTime": 172.43699997663498,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 63.9099999666214,
+          "networkRequestTime": 135.6259999871254,
+          "networkEndTime": 178.47099995613098,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 80.35699999332428,
+          "networkRequestTime": 148.07399994134903,
+          "networkEndTime": 185.23499995470047,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 188.54299992322922,
+          "networkRequestTime": 188.54299992322922,
+          "networkEndTime": 188.71299993991852,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 406.65199995040894,
+          "networkRequestTime": 407.561999976635,
+          "networkEndTime": 416.8039999604225,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 494.18399995565414,
+          "networkRequestTime": 495.46599996089935,
+          "networkEndTime": 505.99799996614456,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 519.6499999761581,
+          "networkRequestTime": 520.3169999718666,
+          "networkEndTime": 529.4889999628067,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 976.0749999284744,
+          "networkRequestTime": 978.4279999732971,
+          "networkEndTime": 993.1899999380112,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1140.304999947548,
+          "networkRequestTime": 1141.7169999480247,
+          "networkEndTime": 1155.1439999341965,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1315.770999968052,
+          "networkRequestTime": 1316.804999947548,
+          "networkEndTime": 1415.2009999752045,
+          "finished": true,
+          "transferSize": 149058,
+          "resourceSize": 573688,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/studio-reflections-Vk5BMHSJ.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1321.9109999537468,
+          "networkRequestTime": 1322.8409999608994,
+          "networkEndTime": 1339.5460000038147,
+          "finished": true,
+          "transferSize": 15408,
+          "resourceSize": 15141,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  },
+  {
+    "repetition": 1,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 64,
+    "seo": 100,
+    "lcpMs": 3350.4888250000004,
+    "cls": 0,
+    "tbtMs": 2080.5730249999997,
+    "fcpMs": 953.7078999999999,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 3080.179999999999,
+          "scripting": 1652.3119999999988,
+          "scriptParseCompile": 3.596
+        },
+        {
+          "url": "Unattributable",
+          "total": 1373.9039999999964,
+          "scripting": 15.920000000000002,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 649.5240000000001,
+          "scripting": 15.235999999999999,
+          "scriptParseCompile": 2.968
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 508.27600000000007,
+          "scripting": 126.35599999999997,
+          "scriptParseCompile": 0.268
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1826.8239999999955
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1815.9839999999976
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 1745.952
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 206.58799999999587
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 36.980000000000004
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 9.607999999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 8.008
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 24.907
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 1359.966
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-SPAN",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,0,DIV,1,DIV,1,H1,0,SPAN",
+          "selector": "div.hero-identity > div.hero-name-stage > h1#hero-title > span.hero-name-word",
+          "boundingRect": {
+            "top": 273,
+            "bottom": 331,
+            "left": 23,
+            "right": 232,
+            "width": 210,
+            "height": 57
+          },
+          "snippet": "<span class=\"hero-name-word\">",
+          "nodeLabel": "BHAVIK"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 327
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 2.527999997138977,
+          "networkEndTime": 35.526000022888184,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 118.20899999141693,
+          "networkRequestTime": 119.61000001430511,
+          "networkEndTime": 181.48500001430511,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 118.87800002098083,
+          "networkRequestTime": 119.97000002861023,
+          "networkEndTime": 195.25,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-256.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.0460000038147,
+          "networkRequestTime": 120.19500005245209,
+          "networkEndTime": 201.59600001573563,
+          "finished": true,
+          "transferSize": 6776,
+          "resourceSize": 6510,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.2030000090599,
+          "networkRequestTime": 137.14200001955032,
+          "networkEndTime": 260.6210000514984,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.31600004434586,
+          "networkRequestTime": 138.01800000667572,
+          "networkEndTime": 219.26800000667572,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.39800000190735,
+          "networkRequestTime": 138.76899999380112,
+          "networkEndTime": 226.41000002622604,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.50799995660782,
+          "networkRequestTime": 161.05300003290176,
+          "networkEndTime": 244.56700003147125,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 119.61799997091293,
+          "networkRequestTime": 195.65399998426437,
+          "networkEndTime": 249.31400001049042,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 130.158999979496,
+          "networkRequestTime": 201.91300004720688,
+          "networkEndTime": 254.95000004768372,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 260.9689999818802,
+          "networkRequestTime": 260.9689999818802,
+          "networkEndTime": 261.22699999809265,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 483.90599995851517,
+          "networkRequestTime": 484.79199999570847,
+          "networkEndTime": 495.41799998283386,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 561.7019999623299,
+          "networkRequestTime": 562.6400000452995,
+          "networkEndTime": 578.813000023365,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 601.1790000200272,
+          "networkRequestTime": 601.869000017643,
+          "networkEndTime": 610.0400000214577,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1024.3909999728203,
+          "networkRequestTime": 1025.6800000071526,
+          "networkEndTime": 1043.1899999976158,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1216.4750000238419,
+          "networkRequestTime": 1218.7179999947548,
+          "networkEndTime": 1242.6439999938011,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  },
+  {
+    "repetition": 2,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 75,
+    "seo": 100,
+    "lcpMs": 602.37075,
+    "cls": 0,
+    "tbtMs": 613.57755,
+    "fcpMs": 291.8966,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 1513.3199999999842,
+          "scripting": 1086.500999999984,
+          "scriptParseCompile": 0.666
+        },
+        {
+          "url": "Unattributable",
+          "total": 415.95899999999665,
+          "scripting": 135.74899999999997,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "total": 391.11400000000015,
+          "scripting": 230.2909999999999,
+          "scriptParseCompile": 0.887
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 145.14999999999998,
+          "scripting": 3.667999999999999,
+          "scriptParseCompile": 0.76
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 79.02399999999997,
+          "scripting": 27.776999999999987,
+          "scriptParseCompile": 0.076
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1486.6819999999825
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 552.0999999999976
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 429.856
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 68.2279999999983
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 7.004999999999999
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 5.968999999999998
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 2.641
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 15.614
+            },
+            {
+              "subpart": "resourceLoadDelay",
+              "label": "Resource load delay",
+              "duration": 18.178
+            },
+            {
+              "subpart": "resourceLoadDuration",
+              "label": "Resource load duration",
+              "duration": 55.666
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 1111.156
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "lcp-discovery-insight": [
+        {
+          "type": "checklist",
+          "items": {
+            "priorityHinted": {
+              "label": "fetchpriority=high applied",
+              "value": true
+            },
+            "requestDiscoverable": {
+              "label": "Request is discoverable in initial document",
+              "value": true
+            },
+            "eagerlyLoaded": {
+              "label": "LCP resources shouldn’t use loading=lazy",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 106
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 4.094999969005585,
+          "networkEndTime": 15.222999930381775,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 30.32499998807907,
+          "networkRequestTime": 32.205999970436096,
+          "networkEndTime": 74.48299998044968,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 31.03899997472763,
+          "networkRequestTime": 33.023999989032745,
+          "networkEndTime": 86.82599991559982,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-480.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 31.45799994468689,
+          "networkRequestTime": 33.428999960422516,
+          "networkEndTime": 87.12399995326996,
+          "finished": true,
+          "transferSize": 16080,
+          "resourceSize": 15812,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 31.733999967575073,
+          "networkRequestTime": 41.37900000810623,
+          "networkEndTime": 138.3649999499321,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 31.93499994277954,
+          "networkRequestTime": 46.665999948978424,
+          "networkEndTime": 104.64699995517731,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 32.094999969005585,
+          "networkRequestTime": 47.138999938964844,
+          "networkEndTime": 124.42699998617172,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 32.21599996089935,
+          "networkRequestTime": 47.439999997615814,
+          "networkEndTime": 101.71099996566772,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 32.403999984264374,
+          "networkRequestTime": 87.55499994754791,
+          "networkEndTime": 125.00899994373322,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 45.687999963760376,
+          "networkRequestTime": 87.81199991703033,
+          "networkEndTime": 127.49799996614456,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 116.82099997997284,
+          "networkRequestTime": 116.82099997997284,
+          "networkEndTime": 116.96799993515015,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 314.3009999394417,
+          "networkRequestTime": 315.48499995470047,
+          "networkEndTime": 328.41299998760223,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 394.1779999732971,
+          "networkRequestTime": 395.10999995470047,
+          "networkEndTime": 405.2729999423027,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 422.82199996709824,
+          "networkRequestTime": 423.85799992084503,
+          "networkEndTime": 434.08300000429153,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 875.635999917984,
+          "networkRequestTime": 876.4019999504089,
+          "networkEndTime": 888.9879999756813,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1048.8039999604225,
+          "networkRequestTime": 1051.0149999856949,
+          "networkEndTime": 1065.5419999957085,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1269.914999961853,
+          "networkRequestTime": 1270.936999976635,
+          "networkEndTime": 1425.5450000166893,
+          "finished": true,
+          "transferSize": 149058,
+          "resourceSize": 573688,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/studio-reflections-Vk5BMHSJ.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1277.7409999966621,
+          "networkRequestTime": 1278.7129999995232,
+          "networkEndTime": 1288.614999949932,
+          "finished": true,
+          "transferSize": 15408,
+          "resourceSize": 15141,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  },
+  {
+    "repetition": 2,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 67,
+    "seo": 100,
+    "lcpMs": 3254.722375,
+    "cls": 0,
+    "tbtMs": 1445.5,
+    "fcpMs": 920.9779000000001,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 2426.083999999999,
+          "scripting": 1564.7319999999988,
+          "scriptParseCompile": 2.064
+        },
+        {
+          "url": "Unattributable",
+          "total": 791.7360000000001,
+          "scripting": 16.363999999999997,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 568.7880000000006,
+          "scripting": 121.12800000000006,
+          "scriptParseCompile": 0.252
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 421.22799999999995,
+          "scripting": 11.951999999999996,
+          "scriptParseCompile": 2.596
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1719.1079999999974
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1236.731999999998
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 1041.9839999999997
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 175.97599999999701
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 28.155999999999995
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 19.36
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 6.08
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 12.572999938964843
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 994.9770000610351
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-SPAN",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,0,DIV,1,DIV,1,H1,0,SPAN",
+          "selector": "div.hero-identity > div.hero-name-stage > h1#hero-title > span.hero-name-word",
+          "boundingRect": {
+            "top": 273,
+            "bottom": 331,
+            "left": 23,
+            "right": 232,
+            "width": 210,
+            "height": 57
+          },
+          "snippet": "<span class=\"hero-name-word\">",
+          "nodeLabel": "BHAVIK"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 310
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 1.531999945640564,
+          "networkEndTime": 11.766999959945679,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.02700001001358,
+          "networkRequestTime": 65.97100001573563,
+          "networkEndTime": 80.06599998474121,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.49199998378754,
+          "networkRequestTime": 66.25900000333786,
+          "networkEndTime": 80.34899997711182,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-256.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.61900001764297,
+          "networkRequestTime": 66.44099998474121,
+          "networkEndTime": 80.57099997997284,
+          "finished": true,
+          "transferSize": 6776,
+          "resourceSize": 6510,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.7379999756813,
+          "networkRequestTime": 74.07400000095367,
+          "networkEndTime": 117.17499995231628,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.83399993181229,
+          "networkRequestTime": 74.41499996185303,
+          "networkEndTime": 102.14099997282028,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 65.91500002145767,
+          "networkRequestTime": 74.67399996519089,
+          "networkEndTime": 106.10400003194809,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 66.02399998903275,
+          "networkRequestTime": 81.01300001144409,
+          "networkEndTime": 105.3759999871254,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 66.1230000257492,
+          "networkRequestTime": 81.22000002861023,
+          "networkEndTime": 94.3299999833107,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 72.06599998474121,
+          "networkRequestTime": 81.38499999046326,
+          "networkEndTime": 99.7849999666214,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 114.92400002479553,
+          "networkRequestTime": 114.92400002479553,
+          "networkEndTime": 115.04899996519089,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 232.49099999666214,
+          "networkRequestTime": 233.12000000476837,
+          "networkEndTime": 238.817999958992,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 259.4539999961853,
+          "networkRequestTime": 259.9980000257492,
+          "networkEndTime": 265.1609999537468,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 290.89999997615814,
+          "networkRequestTime": 291.77799993753433,
+          "networkEndTime": 299.25900000333786,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 593.9899999499321,
+          "networkRequestTime": 594.9139999747276,
+          "networkEndTime": 605.1299999952316,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 852.2960000038147,
+          "networkRequestTime": 853.5099999904633,
+          "networkEndTime": 861.7509999871254,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  },
+  {
+    "repetition": 3,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 90,
+    "seo": 100,
+    "lcpMs": 523.8628000000001,
+    "cls": 0,
+    "tbtMs": 252.8186,
+    "fcpMs": 265.3628,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 1077.942999999993,
+          "scripting": 807.9479999999929,
+          "scriptParseCompile": 0.463
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "total": 299.61200000000025,
+          "scripting": 172.93999999999988,
+          "scriptParseCompile": 0.511
+        },
+        {
+          "url": "Unattributable",
+          "total": 247.00899999999973,
+          "scripting": 65.218,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 113.274,
+          "scripting": 3.170999999999999,
+          "scriptParseCompile": 0.629
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 52.637999999999984,
+          "scripting": 16.36,
+          "scriptParseCompile": 0.061
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1067.3689999999904
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 405.03799999999893
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 265.883
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 44.875999999998655
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 6.291999999999998
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 5.021999999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 1.882
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.416999938964844
+            },
+            {
+              "subpart": "resourceLoadDelay",
+              "label": "Resource load delay",
+              "duration": 15.814000061035156
+            },
+            {
+              "subpart": "resourceLoadDuration",
+              "label": "Resource load duration",
+              "duration": 25.945
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 948.385
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "lcp-discovery-insight": [
+        {
+          "type": "checklist",
+          "items": {
+            "priorityHinted": {
+              "label": "fetchpriority=high applied",
+              "value": true
+            },
+            "requestDiscoverable": {
+              "label": "Request is discoverable in initial document",
+              "value": true
+            },
+            "eagerlyLoaded": {
+              "label": "LCP resources shouldn’t use loading=lazy",
+              "value": true
+            }
+          }
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,1,FIGURE,0,DIV,0,A,0,PICTURE,1,IMG",
+          "selector": "div.hero-portrait-parallax > a.hero-portrait-window > picture.profile-picture > img",
+          "boundingRect": {
+            "top": 282,
+            "bottom": 730,
+            "left": 884,
+            "right": 1242,
+            "width": 358,
+            "height": 448
+          },
+          "snippet": "<img alt=\"Bhavik Patel\" width=\"1086\" height=\"1448\" fetchpriority=\"high\" decoding=\"async\" src=\"http://127.0.0.1:4352/media/bhavik-patel-480.webp\">",
+          "nodeLabel": "Bhavik Patel"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 93
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 1.321999967098236,
+          "networkEndTime": 8.746999979019165,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.287000000476837,
+          "networkRequestTime": 24.227999985218048,
+          "networkEndTime": 46.16399997472763,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.638000011444092,
+          "networkRequestTime": 24.54799997806549,
+          "networkEndTime": 49.41399997472763,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-480.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.7150000333786,
+          "networkRequestTime": 24.74500000476837,
+          "networkEndTime": 49.660000026226044,
+          "finished": true,
+          "transferSize": 16080,
+          "resourceSize": 15812,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.80000001192093,
+          "networkRequestTime": 29.883000016212463,
+          "networkEndTime": 73.49199998378754,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.859000027179718,
+          "networkRequestTime": 33.10299998521805,
+          "networkEndTime": 59.435000002384186,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.917999982833862,
+          "networkRequestTime": 33.31400001049042,
+          "networkEndTime": 70.0920000076294,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 23.975000023841858,
+          "networkRequestTime": 33.453000009059906,
+          "networkEndTime": 59.833000004291534,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 24.032999992370605,
+          "networkRequestTime": 49.819000005722046,
+          "networkEndTime": 67.59299999475479,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 35.77200001478195,
+          "networkRequestTime": 49.94500005245209,
+          "networkEndTime": 67.10100001096725,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 77.02499997615814,
+          "networkRequestTime": 77.02499997615814,
+          "networkEndTime": 77.22999995946884,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 192.25400000810623,
+          "networkRequestTime": 192.8439999818802,
+          "networkEndTime": 199.4310000538826,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 227.6370000243187,
+          "networkRequestTime": 228.09799998998642,
+          "networkEndTime": 233.58799999952316,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 254,
+          "networkRequestTime": 254.5,
+          "networkEndTime": 260.347000002861,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 544.2689999938011,
+          "networkRequestTime": 544.8899999856949,
+          "networkEndTime": 550.966000020504,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 577.5710000395775,
+          "networkRequestTime": 578.6010000109673,
+          "networkEndTime": 586.9449999928474,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/HeroScene-D5MjPbHU.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1026.910000026226,
+          "networkRequestTime": 1028.5,
+          "networkEndTime": 1097.486999988556,
+          "finished": true,
+          "transferSize": 149058,
+          "resourceSize": 573688,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/studio-reflections-Vk5BMHSJ.png",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 1040.074999988079,
+          "networkRequestTime": 1041.1819999814034,
+          "networkEndTime": 1058.3840000033379,
+          "finished": true,
+          "transferSize": 15408,
+          "resourceSize": 15141,
+          "statusCode": 200,
+          "mimeType": "image/png",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  },
+  {
+    "repetition": 3,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 69,
+    "seo": 100,
+    "lcpMs": 3113.3514250000003,
+    "cls": 0,
+    "tbtMs": 1336.563675,
+    "fcpMs": 929.9150999999999,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate",
+    "diagnostics": {
+      "bootup-time": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "total": 2000.6559999999959,
+          "scripting": 1126.0799999999956,
+          "scriptParseCompile": 2.708
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "total": 958.5999999999998,
+          "scripting": 230.904,
+          "scriptParseCompile": 0.176
+        },
+        {
+          "url": "Unattributable",
+          "total": 909.5399999999994,
+          "scripting": 13.291999999999998,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:4352/",
+          "total": 539.9720000000001,
+          "scripting": 14.647999999999998,
+          "scriptParseCompile": 2.84
+        }
+      ],
+      "mainthread-work-breakdown": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1673.3719999999958
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1391.0159999999908
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 1129.8639999999994
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 220.74399999999568
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 32.12799999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 6.755999999999999
+        }
+      ],
+      "lcp-breakdown-insight": [
+        {
+          "type": "table",
+          "headings": [
+            {
+              "key": "label",
+              "valueType": "text",
+              "label": "Subpart"
+            },
+            {
+              "key": "duration",
+              "valueType": "ms",
+              "label": "Duration"
+            }
+          ],
+          "items": [
+            {
+              "subpart": "timeToFirstByte",
+              "label": "Time to first byte",
+              "duration": 10.640000061035156
+            },
+            {
+              "subpart": "elementRenderDelay",
+              "label": "Element render delay",
+              "duration": 934.5799999389649
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "lhId": "page-0-SPAN",
+          "path": "1,HTML,1,BODY,1,DIV,3,MAIN,0,SECTION,1,DIV,1,DIV,0,DIV,1,DIV,1,H1,0,SPAN",
+          "selector": "div.hero-identity > div.hero-name-stage > h1#hero-title > span.hero-name-word",
+          "boundingRect": {
+            "top": 273,
+            "bottom": 331,
+            "left": 23,
+            "right": 232,
+            "width": 210,
+            "height": 57
+          },
+          "snippet": "<span class=\"hero-name-word\">",
+          "nodeLabel": "BHAVIK"
+        }
+      ],
+      "render-blocking-insight": [
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "totalBytes": 28231,
+          "wastedMs": 315
+        }
+      ],
+      "network-requests": [
+        {
+          "url": "http://127.0.0.1:4352/",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 0,
+          "networkRequestTime": 1.7520000338554382,
+          "networkEndTime": 10.526000022888184,
+          "finished": true,
+          "transferSize": 7390,
+          "resourceSize": 21134,
+          "statusCode": 200,
+          "mimeType": "text/html",
+          "resourceType": "Document",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/manrope-latin-B6Sd7_ZV.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 27.918000042438507,
+          "networkRequestTime": 29.12999999523163,
+          "networkEndTime": 53.4539999961853,
+          "finished": true,
+          "transferSize": 24852,
+          "resourceSize": 24532,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/inter-latin-Dx4kXJAl.woff2",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 28.521000027656555,
+          "networkRequestTime": 29.40499997138977,
+          "networkEndTime": 56.7509999871254,
+          "finished": true,
+          "transferSize": 48576,
+          "resourceSize": 48256,
+          "statusCode": 200,
+          "mimeType": "font/woff2",
+          "resourceType": "Font",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-256.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 28.753999948501587,
+          "networkRequestTime": 29.54399996995926,
+          "networkEndTime": 57.00499999523163,
+          "finished": true,
+          "transferSize": 6776,
+          "resourceSize": 6510,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-N49eipGE.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 28.926999986171722,
+          "networkRequestTime": 35.40200001001358,
+          "networkEndTime": 85.22299998998642,
+          "finished": true,
+          "transferSize": 105969,
+          "resourceSize": 333031,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/i18n-DiM-WiLP.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 29.060000002384186,
+          "networkRequestTime": 38.49800002574921,
+          "networkEndTime": 70.22799998521805,
+          "finished": true,
+          "transferSize": 22307,
+          "resourceSize": 65691,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/vendor-DwdrS4xJ.js",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 29.158999979496002,
+          "networkRequestTime": 38.79899996519089,
+          "networkEndTime": 89.51799994707108,
+          "finished": true,
+          "transferSize": 48164,
+          "resourceSize": 144009,
+          "statusCode": 200,
+          "mimeType": "text/javascript",
+          "resourceType": "Script",
+          "priority": "High",
+          "isLinkPreload": true,
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/assets/portfolio-DXdSI1G3.css",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 29.263000011444092,
+          "networkRequestTime": 39.049999952316284,
+          "networkEndTime": 70.69099998474121,
+          "finished": true,
+          "transferSize": 28231,
+          "resourceSize": 124765,
+          "statusCode": 200,
+          "mimeType": "text/css",
+          "resourceType": "Stylesheet",
+          "priority": "VeryHigh",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-poster.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 29.380999982357025,
+          "networkRequestTime": 57.13799995183945,
+          "networkEndTime": 79.60600000619888,
+          "finished": true,
+          "transferSize": 5762,
+          "resourceSize": 5496,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/manifest.json",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 39.66600000858307,
+          "networkRequestTime": 57.2509999871254,
+          "networkEndTime": 79.16699999570847,
+          "finished": true,
+          "transferSize": 716,
+          "resourceSize": 446,
+          "statusCode": 200,
+          "mimeType": "application/json",
+          "resourceType": "Manifest",
+          "priority": "Medium",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='…",
+          "sessionTargetType": "page",
+          "protocol": "data",
+          "cache": "memory",
+          "rendererStartTime": 89.76299995183945,
+          "networkRequestTime": 89.76299995183945,
+          "networkEndTime": 89.91400003433228,
+          "finished": true,
+          "transferSize": 0,
+          "resourceSize": 252,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-96.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 231.41399997472763,
+          "networkRequestTime": 232.0460000038147,
+          "networkEndTime": 237.74599999189377,
+          "finished": true,
+          "transferSize": 2204,
+          "resourceSize": 1938,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/brand.svg",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 264.45899999141693,
+          "networkRequestTime": 265.05599999427795,
+          "networkEndTime": 270.35000002384186,
+          "finished": true,
+          "transferSize": 620,
+          "resourceSize": 353,
+          "statusCode": 200,
+          "mimeType": "image/svg+xml",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/favicon.ico",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 281.43000000715256,
+          "networkRequestTime": 282.05400002002716,
+          "networkEndTime": 288.08300000429153,
+          "finished": true,
+          "transferSize": 2656,
+          "resourceSize": 2388,
+          "statusCode": 200,
+          "mimeType": "image/x-icon",
+          "resourceType": "Other",
+          "priority": "High",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/bhavik-patel-800.webp",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 674.694000005722,
+          "networkRequestTime": 675.4620000123978,
+          "networkEndTime": 683.1229999661446,
+          "finished": true,
+          "transferSize": 33610,
+          "resourceSize": 33342,
+          "statusCode": 200,
+          "mimeType": "image/webp",
+          "resourceType": "Image",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        },
+        {
+          "url": "http://127.0.0.1:4352/media/hero-loop.webm",
+          "sessionTargetType": "page",
+          "protocol": "http/1.1",
+          "cache": "none",
+          "rendererStartTime": 811.9970000386238,
+          "networkRequestTime": 813.0719999670982,
+          "networkEndTime": 820.8759999871254,
+          "finished": true,
+          "transferSize": 46439,
+          "resourceSize": 46100,
+          "statusCode": 206,
+          "mimeType": "video/webm",
+          "resourceType": "Media",
+          "priority": "Low",
+          "experimentalFromMainFrame": true,
+          "entity": "127.0.0.1"
+        }
+      ]
+    }
+  }
+]

@@ -24,7 +24,7 @@ The six supplied captures live directly in `public/images/projects/`. They are l
 | `invoiceflow-ui-reports.webp` | 1919 × 913 | Monthly reports in the rear-right panel |
 | `invoiceflow-ui-mobile-dashboard.webp` | 296 × 605 | Phone on the right and the final gallery image |
 
-Replace a capture using the same stem and one of the bitmap formats below. Preserve its native proportions and use a higher-resolution source when available, especially for the phone. The InvoiceFlow entry in `projectViews` in `src/components/projectAssets.js` assigns each named capture its role independently of its extension. Additional images such as `invoiceflow-ui-payments.webp` appear after the six mapped views. To give a new view a named role and caption, extend that map and the `projects.invoiceViews` translations. The dashboard uses the project’s `screenshotAlt`.
+Replace a capture using the same stem and one of the bitmap formats below. Preserve its native proportions and use a higher-resolution source when available, especially for the phone. The InvoiceFlow entry in `projectViews` in `src/seo/projects.mjs` assigns each named capture its role independently of its extension. Additional images such as `invoiceflow-ui-payments.webp` appear after the six mapped views. To give a new view a named role and caption, extend that map and the `projects.invoiceViews` translations. The dashboard uses the project’s `screenshotAlt`.
 
 The desktop scene uses the existing scroll position. Tablet and reduced-motion layouts show a static composition. Narrow phone cards show just the laptop and handset, with every original available in the gallery. An unavailable support image drops out independently. If the dashboard fails to load, the card displays the project title and technologies.
 
@@ -44,7 +44,7 @@ The case study follows the shopping journey in the order below. Each caption ope
 
 The seven WebP files total 557,676 bytes. The desktop campaign uses quality 94 photographic compression. The other six captures use lossless compression. All retain their original framing. The collection capture includes the storefront’s own product-image placeholders.
 
-Replace a view with an authentic capture at its current dimensions or higher using the same filename stem. Keep the tall cart drawer and mobile screens in their natural proportions. The Luxora map in `src/components/projectAssets.js` defines gallery order and stage roles. The homepage uses the project’s `screenshotAlt`; other captions come from `projects.luxoraViews` in each locale. An additional unrecognized suffix adds a gallery image after these seven. A failed supporting image drops out on its own, while a failed campaign image displays the project title and technologies.
+Replace a view with an authentic capture at its current dimensions or higher using the same filename stem. Keep the tall cart drawer and mobile screens in their natural proportions. The Luxora map in `src/seo/projects.mjs` defines gallery order and stage roles. The homepage uses the project’s `screenshotAlt`; other captions come from `projects.luxoraViews` in each locale. An additional unrecognized suffix adds a gallery image after these seven. A failed supporting image drops out on its own, while a failed campaign image displays the project title and technologies.
 
 ## Invoxa, project 03 of 06
 

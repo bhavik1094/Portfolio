@@ -1,0 +1,13 @@
+{
+  "baseUrl": "http://127.0.0.1:4342/",
+  "screenshots": [
+    "contact-form-light.png"
+  ],
+  "checks": [
+    "Mobile navigation, hero CTAs, service panels, process and case-study contact links, marquee and skill groups",
+    "Copy-email controls supplied the correct address; form required-field validation and success UI exercised with isolated clipboard and simulated delivery"
+  ],
+  "consoleErrors": [],
+  "device": "Local headless Chrome; software WebGL may differ from a physical GPU.",
+  "status": "passed"
+}

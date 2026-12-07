@@ -1,0 +1,128 @@
+[
+  {
+    "repetition": 1,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 74,
+    "seo": 100,
+    "lcpMs": 605.5294999999999,
+    "cls": 0,
+    "tbtMs": 652.4999999999999,
+    "fcpMs": 280.42359999999996,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate"
+  },
+  {
+    "repetition": 1,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 63,
+    "seo": 100,
+    "lcpMs": 3348.5519999999997,
+    "cls": 0,
+    "tbtMs": 2163.692,
+    "fcpMs": 939.7439999999999,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate"
+  },
+  {
+    "repetition": 2,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 78,
+    "seo": 100,
+    "lcpMs": 520.827125,
+    "cls": 0,
+    "tbtMs": 514.86915,
+    "fcpMs": 254.26170000000002,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate"
+  },
+  {
+    "repetition": 2,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 90,
+    "seo": 100,
+    "lcpMs": 3163.6623250000002,
+    "cls": 0,
+    "tbtMs": 182,
+    "fcpMs": 918.9499000000001,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate"
+  },
+  {
+    "repetition": 3,
+    "profile": "desktop",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 76,
+    "seo": 100,
+    "lcpMs": 609.916375,
+    "cls": 0,
+    "tbtMs": 556.7334500000001,
+    "fcpMs": 287.5331,
+    "settings": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate"
+  },
+  {
+    "repetition": 3,
+    "profile": "mobile",
+    "lighthouse": "13.7.0",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "performance": 72,
+    "seo": 100,
+    "lcpMs": 2169.8505999999998,
+    "cls": 0.00002906906449945228,
+    "tbtMs": 1124.8620500000004,
+    "fcpMs": 2169.8505999999998,
+    "settings": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate"
+  }
+]

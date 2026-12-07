@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
+import { readContentList } from '../readContentList';
 import { useTranslation } from 'react-i18next';
 import { HiArrowDown, HiArrowUpRight } from 'react-icons/hi2';
 import useReducedMotion from '../useReducedMotion';
@@ -28,7 +29,7 @@ function Study({ index }) {
 
 export default function WorkingProcess() {
   const { t, i18n } = useTranslation();
-  const steps = t('process.steps', { returnObjects: true });
+  const steps = readContentList(i18n, 'process.steps');
   const count = steps.length;
   const reduced = useReducedMotion();
   const section = useRef(null);

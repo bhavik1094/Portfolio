@@ -44,7 +44,7 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
         const r=e.getBoundingClientRect();return r.width>4 && r.height>4 && (r.right>innerWidth+2 || r.left < -2) && !e.closest('[aria-hidden=true],.work-device-plane,.working-marquee')}).map(e=>e.textContent.trim().slice(0,60)).slice(0,5)`);
       if (overflowing.length) result.clip.push({ name, overflowing });
       if (name === 'experience' && !touch) {
-        const lines = await evaluate("(() => {const el=document.querySelector('#experience h2 span');const r=new Range();r.selectNodeContents(el);return r.getClientRects().length})()");
+        const lines = await evaluate("(() => {const el=document.querySelector('#experience h2 span');const r=new Range();r.selectNodeContents(el.firstChild);return r.getClientRects().length})()");
         assert.equal(lines, 1, 'The English Experience heading split across lines');
       }
       if (name === 'projects') {
@@ -221,21 +221,50 @@ async function auditWheelGallery({ send, evaluate, until, capture, result, width
 }
 
 async function auditControls({ send, evaluate, until, capture, report }) {
-  const atSection = id => until(`location.hash==='#${id}' && Math.abs(document.getElementById('${id}').getBoundingClientRect().top-110)<4`, 'Navigation missed ' + id);
+  const atSection = async id => {
+    await until(`location.hash==='#${id}' && Math.abs(document.getElementById('${id}').getBoundingClientRect().top-110)<2`, 'Navigation missed ' + id);
+    // A tap during the last frames of native smooth scrolling stops the scroll.
+    // Wait for the document to settle before sending the next physical gesture.
+    await evaluate(`new Promise(resolve => {
+      let previous = scrollY, stable = 0;
+      function sample() {
+        stable = scrollY === previous ? stable + 1 : 0;
+        previous = scrollY;
+        if (stable >= 5) resolve(true); else requestAnimationFrame(sample);
+      }
+      requestAnimationFrame(sample);
+    })`);
+  };
   const tap = async (selector) => {
     const element = 'document.querySelector(' + JSON.stringify(selector) + ')';
     await until(element, 'Control missing: ' + selector);
-    await evaluate(element + ".scrollIntoView({block:'center',behavior:'instant'})");
+    await evaluate(`(async () => {
+      const el=${element}, panel=el.closest('.site-nav-panel');
+      if (panel) {
+        await Promise.allSettled(panel.getAnimations({subtree:true}).map(animation=>animation.finished));
+      } else if (!el.closest('.site-header')) {
+        el.scrollIntoView({block:'center',behavior:'instant'});
+      }
+    })()`);
     const getPoint = `(() => {const e=${element},r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;
       return e.contains(document.elementFromPoint(x,y)) && {x,y}})()`;
-    await until(getPoint, 'Control obscured: ' + selector);
-    const point = await evaluate(getPoint);
+    let point;
+    for (let sample = 0; sample < 35; sample++) {
+      const before = await evaluate(getPoint);
+      await delay(70);
+      const after = await evaluate(getPoint);
+      if (before && after && Math.hypot(after.x-before.x, after.y-before.y) < .5) {
+        point = after;
+        break;
+      }
+    }
+    assert.ok(point, 'Control obscured or still moving: ' + selector);
     await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
     await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   };
   for (const id of ['about', 'projects', 'services', 'experience', 'skills', 'education', 'contact']) {
     await tap('.site-menu-toggle');
-    await tap('.site-nav-link[href="#' + id + '"]');
+    await tap('.site-header.is-open .site-nav-panel:not([inert]) .site-nav-link[href="#' + id + '"]');
     await atSection(id);
   }
   await tap('.p2-footer-scroll');
@@ -247,7 +276,7 @@ async function auditControls({ send, evaluate, until, capture, report }) {
   await tap('#about a[href="#services"]');
   await atSection('services');
   await tap('.service-index article:nth-child(2) button');
-  assert.equal(await evaluate("document.querySelector('#service-panel-1').hidden"), false);
+  assert.equal(await evaluate("document.querySelector('#service-panel-1').getAttribute('aria-hidden')"), 'false');
   await tap('#services a[href="#process"]');
   await atSection('process');
   await tap('.site-menu-toggle');

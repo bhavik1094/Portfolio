@@ -373,13 +373,13 @@
         "degree": "Master in Computer Applications (MCA)",
         "institution": "Sardar Patel University",
         "period": "2017 – 2019",
-        "cgpa": "7.5 / 10"
+        "id": "mca"
       },
       {
         "degree": "Bachelor in Computer Applications (BCA)",
         "institution": "Sardar Patel University",
         "period": "2013 – 2016",
-        "cgpa": "8.14 / 10"
+        "id": "bca"
       }
     ]
   },

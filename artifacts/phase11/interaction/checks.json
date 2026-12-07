@@ -1,0 +1,96 @@
+{
+  "results": {
+    "skip link and keyboard": "pass",
+    "hi both themes": [
+      "dark",
+      "light"
+    ],
+    "gu both themes": [
+      "light",
+      "dark"
+    ],
+    "de both themes": [
+      "dark",
+      "light"
+    ],
+    "fr both themes": [
+      "light",
+      "dark"
+    ],
+    "es both themes": [
+      "dark",
+      "light"
+    ],
+    "ja both themes": [
+      "light",
+      "dark"
+    ],
+    "en both themes": [
+      "dark",
+      "light"
+    ],
+    "reduced motion and historic records": {
+      "awards": [
+        "Winner - Agent Hackathon 2025",
+        "Winner - LLM Bot Battle 2024"
+      ],
+      "roles": [
+        "Valcz India Pvt Ltd",
+        "Sikka.ai",
+        "Knovos"
+      ],
+      "academic": [
+        "7.5 / 10",
+        "8.14 / 10"
+      ]
+    },
+    "service, process, skills keyboard": {
+      "steps": 5,
+      "skillGroups": 5
+    },
+    "resume and modal keyboard": {
+      "downloadedPdf": true,
+      "modalFocusReturned": true
+    },
+    "six standalone photo galleries": {
+      "invoiceflow-ui": 6,
+      "luxora-ecommerce": 7,
+      "invoxa": 5,
+      "aurelia-admin": 3,
+      "adhyashakti-solar": 8,
+      "shree-krishna-nasta-house": 5
+    },
+    "landscape touch": [
+      "home",
+      "about",
+      "working-with",
+      "projects",
+      "services",
+      "process",
+      "experience",
+      "skills",
+      "engineering-mindset",
+      "education",
+      "achievements",
+      "github-activity",
+      "contact",
+      "footer"
+    ],
+    "return to top": "pass",
+    "axe settled reduced-motion homepage": {
+      "violations": [],
+      "passes": 31,
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    "Pages mirror deep route": {
+      "lang": "gu",
+      "robots": "noindex,follow",
+      "canonical": "https://portfolio-one-chi-o4gkv1v1wf.vercel.app/gu/projects/invoxa/",
+      "image": "http://127.0.0.1:4341/Portfolio/assets/invoxa-dashboard-900-BjrwJiDi.webp"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,258 @@
+{
+  "source": {
+    "files": 784,
+    "signatureMatches": [],
+    "sensitiveFilenames": []
+  },
+  "dist": {
+    "files": 189,
+    "signatureMatches": [],
+    "sensitiveFilenames": []
+  },
+  "screenshotAssets": [
+    {
+      "file": "adhyashakti-solar-about.webp",
+      "width": 1903,
+      "height": 897,
+      "bytes": 153950,
+      "sha256": "fada980f212b648b6b1b4457818f7dbe13d4b3690445a17229da7126bd20d875"
+    },
+    {
+      "file": "adhyashakti-solar-comparison.webp",
+      "width": 1897,
+      "height": 906,
+      "bytes": 39024,
+      "sha256": "5e2a0f6a439b15c94be33465b6fd0ea847052bdd5d4e31e6ab62a0e22a103192"
+    },
+    {
+      "file": "adhyashakti-solar-mobile-home.webp",
+      "width": 487,
+      "height": 627,
+      "bytes": 98344,
+      "sha256": "f0636106635c0f4d90e03de06126fc513df273648b54b0e80d0c1fe028ddd2aa"
+    },
+    {
+      "file": "adhyashakti-solar-quote-checklist.webp",
+      "width": 1910,
+      "height": 910,
+      "bytes": 127078,
+      "sha256": "d44638784a311e6cbec8ceb37814be55865674743c64fd5617e7f54f5ed77b79"
+    },
+    {
+      "file": "adhyashakti-solar-rooftop-guide.webp",
+      "width": 1895,
+      "height": 877,
+      "bytes": 174968,
+      "sha256": "87ad3c2e917e7a34703380d00201c4c0d7cf18f3ef19aff24181fff4230e6f36"
+    },
+    {
+      "file": "adhyashakti-solar-site-assessment.webp",
+      "width": 1903,
+      "height": 907,
+      "bytes": 49648,
+      "sha256": "f1b860acb16df839cb09a6f3915ab0d1de07018a2223a50e4b5dd908e5f17583"
+    },
+    {
+      "file": "adhyashakti-solar-systems.webp",
+      "width": 1902,
+      "height": 889,
+      "bytes": 40692,
+      "sha256": "c632915f8c4cfeaeb354f610a18cd4e8c92e1401313eb2081c54500902a0dedd"
+    },
+    {
+      "file": "adhyashakti-solar.webp",
+      "width": 1905,
+      "height": 902,
+      "bytes": 165604,
+      "sha256": "9ea732353759e301d46ef4931c102a1c4cfb53f5d5cd63949d03191e2cca7804"
+    },
+    {
+      "file": "aurelia-admin-orders.webp",
+      "width": 1320,
+      "height": 920,
+      "bytes": 64474,
+      "sha256": "fb250f7ae05157b64c9502e1366ccfecab2c70ecfa91f40385bbfa7828fbf913"
+    },
+    {
+      "file": "aurelia-admin-users.webp",
+      "width": 1320,
+      "height": 920,
+      "bytes": 60592,
+      "sha256": "b257f549e5039455a004f44f1499da902fbb3ab2ef572a0bd947d82632555e56"
+    },
+    {
+      "file": "aurelia-admin.webp",
+      "width": 1903,
+      "height": 912,
+      "bytes": 125214,
+      "sha256": "b486a59e4b3f5dbbe25341bd33a74eaee319978a4d34d4b54562125e88eab35c"
+    },
+    {
+      "file": "invoiceflow-ui-customers.webp",
+      "width": 1912,
+      "height": 880,
+      "bytes": 46836,
+      "sha256": "a02fa5ba7234153d4e8b7ad09b69214e7cd61e3596586e577721e2689293d7c4"
+    },
+    {
+      "file": "invoiceflow-ui-invoice-preview.webp",
+      "width": 837,
+      "height": 799,
+      "bytes": 27716,
+      "sha256": "7210f3fa535767ffdd716da3738c364fe277406468e68a16817328b7dd207cbd"
+    },
+    {
+      "file": "invoiceflow-ui-mobile-dashboard.webp",
+      "width": 296,
+      "height": 605,
+      "bytes": 21766,
+      "sha256": "11e117b2595d1a2b7b38cd6584737fd9ae29ce784e0b83ac981c4a62626144bc"
+    },
+    {
+      "file": "invoiceflow-ui-new-invoice.webp",
+      "width": 1899,
+      "height": 900,
+      "bytes": 60754,
+      "sha256": "8a5b1e55813380362d85fc747671c4c1fe107907123a7666e40adf96fd16ccf7"
+    },
+    {
+      "file": "invoiceflow-ui-reports.webp",
+      "width": 1919,
+      "height": 913,
+      "bytes": 55638,
+      "sha256": "bbbff1c3aaae1434e1b11852fdbb4908ea10eac212417963b04dceda2a30f50d"
+    },
+    {
+      "file": "invoiceflow-ui.webp",
+      "width": 1903,
+      "height": 910,
+      "bytes": 69464,
+      "sha256": "7a58fe8ad9579908a18af501058872e5db3fd94bff2ea1534e7306894db7b63f"
+    },
+    {
+      "file": "invoxa-clients.webp",
+      "width": 1913,
+      "height": 901,
+      "bytes": 49810,
+      "sha256": "c8e5b51af3ea6a1a755d0697930c19d548d7a1e6df0cac19803da7a0d063f59e"
+    },
+    {
+      "file": "invoxa-dashboard.webp",
+      "width": 1917,
+      "height": 908,
+      "bytes": 72724,
+      "sha256": "ee003e41804d2bbcf5ce1a4e05ef69cf5dc19edabece4f539bd52305897f4ac6"
+    },
+    {
+      "file": "invoxa-mobile-dashboard.webp",
+      "width": 270,
+      "height": 596,
+      "bytes": 23292,
+      "sha256": "36788a4453ee6981df35ecd2cdd8a9a26fa7dcb7f6c180fb28688b54361e1a54"
+    },
+    {
+      "file": "invoxa-products-services.webp",
+      "width": 1915,
+      "height": 896,
+      "bytes": 52238,
+      "sha256": "34bc479aeeab00c7a6ed2f38fd13e1c3e569f6ff384383395025a18d6fd06629"
+    },
+    {
+      "file": "invoxa-settings.webp",
+      "width": 1911,
+      "height": 908,
+      "bytes": 56578,
+      "sha256": "e40b6751891be85479c666debb77214c29190135f4d19da7cbeff9cf6f044581"
+    },
+    {
+      "file": "luxora-ecommerce-cart-drawer.webp",
+      "width": 230,
+      "height": 910,
+      "bytes": 7388,
+      "sha256": "6f43755048abc07684411c9bf890f4b3ada527accad5e19b07e987db3d3109ea"
+    },
+    {
+      "file": "luxora-ecommerce-checkout.webp",
+      "width": 682,
+      "height": 916,
+      "bytes": 38360,
+      "sha256": "235f8f18ed3a772373d3497cb9edfd2cc3289e2ef2bfd400ef5caf1fd81f8f96"
+    },
+    {
+      "file": "luxora-ecommerce-collection.webp",
+      "width": 694,
+      "height": 908,
+      "bytes": 149166,
+      "sha256": "fd6df4cada54cd2bcc4358f55bc3b3444f029081303f8cd50b54c7cb8fd0a2e2"
+    },
+    {
+      "file": "luxora-ecommerce-mobile-home.webp",
+      "width": 283,
+      "height": 607,
+      "bytes": 125574,
+      "sha256": "6dcaf2efa5781474e3891f6197af49740924638a3bb18bb450f3c6f6f9728e8e"
+    },
+    {
+      "file": "luxora-ecommerce-mobile-product.webp",
+      "width": 278,
+      "height": 598,
+      "bytes": 36314,
+      "sha256": "c810446507401d194695eaca61f4f52a33cfcd2e8547477aeef4ec04a93f1939"
+    },
+    {
+      "file": "luxora-ecommerce-product-detail.webp",
+      "width": 730,
+      "height": 916,
+      "bytes": 80074,
+      "sha256": "a095f0f3ca3599f79edc204a15ed34e212ea8661110f283f3d63dbb1d6d2fab8"
+    },
+    {
+      "file": "luxora-ecommerce.webp",
+      "width": 1905,
+      "height": 908,
+      "bytes": 120800,
+      "sha256": "c10eda81fd950d07bd9e38767c2d1c6572201109f6bc429e255a0ddafa5e20de"
+    },
+    {
+      "file": "shree-krishna-nasta-house-menu.webp",
+      "width": 1897,
+      "height": 905,
+      "bytes": 141220,
+      "sha256": "7628dea66272ed7f42d8cac5e079a0ada4e8283b6481fb48fd4c934104a59418"
+    },
+    {
+      "file": "shree-krishna-nasta-house-packaging.webp",
+      "width": 1901,
+      "height": 894,
+      "bytes": 116970,
+      "sha256": "eb23d49e211f19f571b0e3463f918e8e2ce863b86152c79b70f1cecd36433313"
+    },
+    {
+      "file": "shree-krishna-nasta-house-party-menu.webp",
+      "width": 1898,
+      "height": 910,
+      "bytes": 159236,
+      "sha256": "167f6b6e565618eed4ca13f085dad637777c141291f35c8829f366acffa2045a"
+    },
+    {
+      "file": "shree-krishna-nasta-house-story.webp",
+      "width": 1903,
+      "height": 903,
+      "bytes": 170088,
+      "sha256": "3173517f5da74756bc8beee6812a1951fa9a9ef1a74a4635e92f2303dd4d1bcc"
+    },
+    {
+      "file": "shree-krishna-nasta-house.webp",
+      "width": 1904,
+      "height": 911,
+      "bytes": 190102,
+      "sha256": "e52dce614757efe12a5bc167e662833fb1e2ce14ce52f4b7452f743e74b1680e"
+    }
+  ],
+  "publicPhotoGps": [],
+  "hero": {
+    "file": "HeroScene-D5MjPbHU.js",
+    "bytes": 573688,
+    "gzipBytes": 147003
+  }
+}

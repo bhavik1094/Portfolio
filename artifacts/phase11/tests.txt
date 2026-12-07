@@ -1,0 +1,11 @@
+﻿> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.12 C:/Users/BhavikPatel/AppData/Local/Temp/portfolio-release-check-6f54d31f3c814d01b93a5712de1ab6fe
+
+
+ Test Files  16 passed (16)
+      Tests  100 passed (100)
+   Start at  12:55:07
+   Duration  58.20s (transform 1.94s, setup 10.43s, import 22.28s, tests 43.23s, environment 30.64s)
+

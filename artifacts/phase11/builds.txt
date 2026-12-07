@@ -1,0 +1,10 @@
+﻿vite v6.4.6 building for production...
+✓ 615 modules transformed.
+dist/assets/HeroScene-D5MjPbHU.js                                   573.69 kB │ gzip: 148.57 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 20.60s
+vite v6.4.6 building for production...
+✓ 615 modules transformed.
+dist-pages/assets/HeroScene-D5MjPbHU.js                                   573.69 kB │ gzip: 148.57 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 15.00s

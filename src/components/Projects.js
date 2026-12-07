@@ -3,6 +3,7 @@ import useReducedMotion from '../useReducedMotion';
 import useNearViewport from '../useNearViewport';
 import { FaGithub } from 'react-icons/fa';
 import { HiArrowUpRight, HiXMark } from 'react-icons/hi2';
+import { readContentList } from '../readContentList';
 import { useTranslation } from 'react-i18next';
 import AccessibleDialog from './AccessibleDialog';
 import ProjectShowcase from './ProjectShowcase';
@@ -100,7 +101,7 @@ const Projects = () => {
   const [sectionRef, loadArtwork] = useNearViewport();
   const caseDestination = useRef(null);
   const projects = useMemo(() => {
-    return t('projects.items', { returnObjects: true }).map((item) => {
+    return readContentList(i18n, 'projects.items').map((item) => {
       const metadata = projectMetadata[item.id];
       const assets = resolveProjectAssets(item.id).map(asset => asset.view
         ? { ...asset, alt: asset.view === metadata.lead ? item.screenshotAlt : t(`projects.${metadata.device}Views.${asset.view}`) }
@@ -113,7 +114,7 @@ const Projects = () => {
         assets, imageUrl: preview?.src, imageDecorative: preview?.decorative, imageMobile: preview?.mobile,
       };
     });
-  }, [t]);
+  }, [t, i18n]);
   const featuredProject = projects[0];
   const [activeId, setActiveId] = useState(featuredProject.id);
   const filteredProjects = useMemo(() => projects.filter((project) => activeCategory === 'all' || project.category.includes(activeCategory)), [projects, activeCategory]);
@@ -174,7 +175,7 @@ const Projects = () => {
           </article>;
         })}
       </div></div>}
-    <div ref={endRef} className="work-showcase-exit" id="projects-end" tabIndex={-1} aria-label={t('projects.title')} />
+    {immersive && <div ref={endRef} className="work-showcase-exit" id="projects-end" role="group" tabIndex={-1} aria-label={t('projects.skipShowcase')} />}
     {immersive && <div className="portfolio-container"><details className="work-page-index">
       <summary>{t('seo.projectIndex')}</summary>
       <ul>{projects.map(project => <li key={project.id}><a href={import.meta.env.BASE_URL + route(i18n.resolvedLanguage, project.id)}>{project.title}</a></li>)}</ul>

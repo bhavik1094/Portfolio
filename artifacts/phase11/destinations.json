@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://invoiceflow-ui.vercel.app/",
+    "status": 200,
+    "finalUrl": "https://invoiceflow-ui.vercel.app/",
+    "title": "InvoiceFlow — Your business, in flow"
+  },
+  {
+    "url": "https://luxora-ecommerce-template.vercel.app/",
+    "status": 200,
+    "finalUrl": "https://luxora-ecommerce-template.vercel.app/",
+    "title": "LUXORA | Modern Luxury Fashion"
+  },
+  {
+    "url": "https://invoxa-beige.vercel.app/",
+    "status": 200,
+    "finalUrl": "https://invoxa-beige.vercel.app/",
+    "title": "Invoxa — Invoice & Billing Workspace"
+  },
+  {
+    "url": "https://aurelia-admin-five.vercel.app/",
+    "status": 200,
+    "finalUrl": "https://aurelia-admin-five.vercel.app/",
+    "title": "Aurelia Admin · Your business, in focus."
+  },
+  {
+    "url": "https://adhyashakti-solar.vercel.app/",
+    "status": 200,
+    "finalUrl": "https://adhyashakti-solar.vercel.app/",
+    "title": "Residential Rooftop Solar | Adhyashakti Solar"
+  },
+  {
+    "url": "https://www.shreekrishnanastahouse.com/",
+    "status": 200,
+    "finalUrl": "https://www.shreekrishnanastahouse.com/",
+    "title": "Shree Krishna Nasta House — Authentic Gujarati Snacks, Paris"
+  },
+  {
+    "url": "https://github.com/bhavik1094/shreekrishnanastahouse",
+    "status": 200,
+    "finalUrl": "https://github.com/bhavik1094/shreekrishnanastahouse",
+    "title": "GitHub - bhavik1094/shreekrishnanastahouse: Shree Krishna Nasta House website — original static site and React migration. · GitHub"
+  },
+  {
+    "url": "https://github.com/bhavik1094",
+    "status": 200,
+    "finalUrl": "https://github.com/bhavik1094",
+    "title": "bhavik1094 (Bhavik Patel) · GitHub"
+  },
+  {
+    "url": "https://www.linkedin.com/in/bhavik-patel-6691a0158/",
+    "status": 999,
+    "finalUrl": "https://www.linkedin.com/in/bhavik-patel-6691a0158"
+  }
+]

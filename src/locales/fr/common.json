@@ -278,12 +278,12 @@
         "degree": "Bachelor in Computer Applications",
         "institution": "Sardar Patel University",
         "period": "2013-2016",
-        "cgpa": "8.06"
+        "id": "bca"
       }, {
         "degree": "Masters in Computer Applications",
         "institution": "Sardar Patel University",
         "period": "2017-2019",
-        "cgpa": "8.14 / 10"
+        "id": "mca"
       }] },
   "achievements": { "kicker": "Distinctions", "title": "Réalisations", "items": [
       {

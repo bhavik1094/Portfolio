@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { readContentList } from '../readContentList';
 import { useTranslation } from 'react-i18next';
 import { SectionHeading } from './Editorial';
 import SegmentedTitle from './SegmentedTitle';
@@ -75,7 +76,7 @@ function useSkillsEntrance(sectionRef) {
 
 export default function Skills() {
   const { t, i18n } = useTranslation();
-  const groups = t('skills.groups', { returnObjects: true });
+  const groups = readContentList(i18n, 'skills.groups');
   const [activeGroup, setActiveGroup] = useState(0);
   const [section, loadMarks] = useNearViewport();
   const locale = i18n.resolvedLanguage || i18n.language;

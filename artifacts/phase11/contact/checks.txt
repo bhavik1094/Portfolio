@@ -1,0 +1,2 @@
+﻿Desktop heading, stagger, stable focused typing, keyboard, copy, loading, duplicate guard, activation + offline fallback, retry and accepted receipt passed (all contact POSTs intercepted).
+All seven languages, both themes, five desktop/tablet/mobile viewport sizes, layout, destinations and reduced motion passed.

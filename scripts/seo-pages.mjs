@@ -1,5 +1,6 @@
+import { withAcademicScores } from '../src/academicRecords.mjs';
 import { readFileSync } from 'node:fs';
-import { aureliaViews, invoxaViews, nastaViews, projectMetadata, solarViews } from '../src/seo/projects.mjs';
+import { projectMetadata, projectViews } from '../src/seo/projects.mjs';
 import { homeGraph, homeTitle, identity, languages, locales, route } from '../src/seo/routes.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
@@ -59,7 +60,7 @@ export function homeBody(base, lang, hero) {
     ${section('process',d.process.title,d.process.steps.map(s=>entry(s.title,paragraphs([s.body]))).join(''))}
     ${section('skills',d.skills.title,d.skills.groups.map(s=>entry(s.title,paragraphs([s.items.join(' · ')]))).join(''))}
     ${section('experience',d.experience.title,d.experience.roles.map(s=>entry(s.company,paragraphs([s.role+' · '+s.period])+list(s.points))).join(''))}
-    ${section('education',d.education.title,d.education.items.map(s=>entry(s.institution,paragraphs([s.degree,s.period,...(s.cgpa ? [d.education.cgpa+' '+s.cgpa] : [])]))).join(''))}
+    ${section('education',d.education.title,withAcademicScores(d.education.items).map(s=>entry(s.institution,paragraphs([s.degree,s.period,...(s.cgpa ? [d.education.cgpa+' '+s.cgpa] : [])]))).join(''))}
     ${section('achievements',d.achievements.title,d.achievements.items.map(s=>entry(s.title,paragraphs([s.description]))).join(''))}
     ${section('contact',d.contact.title,paragraphs([d.contact.description])+[link('mailto:'+identity.email,identity.email),link(identity.github,'GitHub'),link(identity.linkedin,'LinkedIn'),link(base+'Bhavik%20M%20Patel%20Resume.pdf',d.resume.download,'download')].join(' · '))}
     ${langLinks(base,undefined,lang,d)}</div></main></div>`;
@@ -68,11 +69,11 @@ export function homeBody(base, lang, hero) {
 export function projectPage(settings, lang, id, assets) {
   const { base } = settings;
   const d=copies[lang], p=d.projects.items.find(item=>item.id===id), m=projectMetadata[id];
-  const home=base+route(lang), actual=photo(id).startsWith('images/');
+  const home=base+route(lang);
   const links = [link(m.liveUrl,d.projects.liveDemo,'data-event="live_demo"'), ...(m.githubUrl?[link(m.githubUrl,'GitHub')]:[])];
   const heading = escape(p.title).replace(/\S+-\S+/g, word => '<span class="reader-word">'+word+'</span>');
   const group = (heading, body) => `<section><h2>${escape(heading)}</h2>${body}</section>`;
-  const galleryViews = { invoxa: invoxaViews, 'aurelia-admin': aureliaViews, 'adhyashakti-solar': solarViews, 'shree-krishna-nasta-house': nastaViews }[id];
+  const galleryViews = projectViews[id];
   function galleryImage(suffix, view, lead = false) {
     const stem = suffix ? id + '-' + suffix : id;
     const src = base + 'images/projects/' + stem + '.webp';
@@ -87,10 +88,8 @@ export function projectPage(settings, lang, id, assets) {
     const image = `<img src="${src}"${sources.length ? ' srcset="' + sources.join(', ') + '" sizes="' + sizes + '"' : ''} width="${width}" height="${height}" alt="${attr(alt)}" decoding="async"${lead ? '' : ' loading="lazy"'}>`;
     return lead ? image : `<figure>${image}<figcaption>${link(src, alt, 'aria-label="'+attr(d.projects.openScreenshot.replace('{{name}}',alt))+'"')}</figcaption></figure>`;
   }
-  const gallery = galleryViews ? `<section class="reader-gallery"><h2>${escape(d.projects.galleryLabel)}</h2><div>${galleryViews.map(([suffix,view])=>galleryImage(suffix,view)).join('')}</div></section>` : '';
-  const leadSize = dimensions[photo(id).split('/').pop()] || {width:1200,height:800};
-  const leadImage = galleryViews ? galleryImage(...galleryViews[0],true)
-    : `<img src="${base+photo(id)}" alt="${actual?attr(p.screenshotAlt):''}" width="${leadSize.width}" height="${leadSize.height}">`;
+  const gallery = `<section class="reader-gallery"><h2>${escape(d.projects.galleryLabel)}</h2><div>${galleryViews.map(([suffix,view])=>galleryImage(suffix,view)).join('')}</div></section>`;
+  const leadImage = galleryImage(...galleryViews[0],true);
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${initialTheme}${brandLinks(base)}${seoHead(settings,lang,id)}${assets}</head>
   <body class="reader" data-project="${id}"><a class="reader-skip" href="#case">${escape(d.nav.skipContent)}</a>
   <header class="reader-nav">${link(home,identity.name)}<div>${langLinks(base,id,lang,d)}<button hidden data-theme-toggle aria-label="${attr(d.nav.toggleTheme)}" title="${attr(d.nav.toggleTheme)}">◐</button></div></header>

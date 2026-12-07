@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef } from 'react';
+import { readContentList } from '../readContentList';
 import { useTranslation } from 'react-i18next';
 import { FaReact, FaServer, FaDatabase, FaDocker, FaCloud, FaCode, FaMicrochip, FaBrain } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi';
@@ -84,7 +85,7 @@ function useCareerEntrance(sectionRef) {
 
 function Experience() {
   const { t, i18n } = useTranslation();
-  const roles = t('experience.roles', { returnObjects: true });
+  const roles = readContentList(i18n, 'experience.roles');
   const locale = i18n.resolvedLanguage || i18n.language;
   const segmenter = useMemo(() => typeof Intl.Segmenter === 'function'
     ? new Intl.Segmenter(locale, { granularity: 'grapheme' }) : null, [locale]);

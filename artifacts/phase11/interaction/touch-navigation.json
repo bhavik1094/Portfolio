@@ -1,0 +1,47 @@
+{
+  "navigation": [
+    {
+      "target": "about",
+      "y": 110,
+      "focus": "about-title",
+      "scrollY": 999
+    },
+    {
+      "target": "projects",
+      "y": 110,
+      "focus": "work-title",
+      "scrollY": 2985
+    },
+    {
+      "target": "services",
+      "y": 110,
+      "focus": "services-title",
+      "scrollY": 8648
+    },
+    {
+      "target": "experience",
+      "y": 110,
+      "focus": "experience-title",
+      "scrollY": 10883
+    },
+    {
+      "target": "skills",
+      "y": 110,
+      "focus": "skills-title",
+      "scrollY": 12581
+    },
+    {
+      "target": "education",
+      "y": 110,
+      "focus": "education-title",
+      "scrollY": 15097
+    },
+    {
+      "target": "contact",
+      "y": 110,
+      "focus": "contact-title",
+      "scrollY": 17281
+    }
+  ],
+  "status": "passed"
+}

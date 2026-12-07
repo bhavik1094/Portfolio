@@ -25,3 +25,20 @@ export const solarViews = [
   ['site-assessment', 'assessment'], ['rooftop-guide', 'guide'], ['quote-checklist', 'quote'], ['mobile-home', 'mobile'],
 ];
 
+
+// Each project's filename stems also define its case-study reading order.
+export const projectViews = {
+  'shree-krishna-nasta-house': nastaViews,
+  'adhyashakti-solar': solarViews,
+  'aurelia-admin': aureliaViews,
+  invoxa: invoxaViews,
+  'invoiceflow-ui': [
+    ['', 'dashboard'], ['new-invoice', 'builder'], ['invoice-preview', 'document'],
+    ['customers', 'customers'], ['reports', 'reports'], ['mobile-dashboard', 'mobile'],
+  ],
+  'luxora-ecommerce': [
+    ['', 'home'], ['collection', 'collection'], ['product-detail', 'product'],
+    ['cart-drawer', 'cart'], ['checkout', 'checkout'], ['mobile-home', 'mobileHome'],
+    ['mobile-product', 'mobileProduct'],
+  ],
+};

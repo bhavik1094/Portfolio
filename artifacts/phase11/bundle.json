@@ -1,0 +1,32 @@
+{
+  "file": "HeroScene-D5MjPbHU.js",
+  "rawBytes": 573688,
+  "gzipDefault": 148568,
+  "brotliBytes": 121467,
+  "largestIncludedModules": [
+    {
+      "module": "node_modules/three/build/three.core.js",
+      "renderedBytesBeforeFinalMinification": 798724
+    },
+    {
+      "module": "node_modules/three/build/three.module.js",
+      "renderedBytesBeforeFinalMinification": 647861
+    },
+    {
+      "module": "src/components/HeroScene.js",
+      "renderedBytesBeforeFinalMinification": 11166
+    },
+    {
+      "module": "node_modules/three/examples/jsm/loaders/FontLoader.js",
+      "renderedBytesBeforeFinalMinification": 5274
+    },
+    {
+      "module": "src/assets/fonts/helvetiker_bold.typeface.json",
+      "renderedBytesBeforeFinalMinification": 5033
+    },
+    {
+      "module": "node_modules/three/examples/jsm/geometries/TextGeometry.js",
+      "renderedBytesBeforeFinalMinification": 1921
+    }
+  ]
+}

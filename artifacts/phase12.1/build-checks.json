@@ -1,0 +1,78 @@
+{
+  "dist": {
+    "pages": 49,
+    "sitemapEntries": 49,
+    "academic": {
+      "en": {
+        "mca": "7.5 / 10",
+        "bca": "8.14 / 10"
+      },
+      "de/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "es/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "fr/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "gu/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "hi/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "ja/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      }
+    },
+    "robotsAndCanonical": "pass",
+    "structuredDataParsed": true,
+    "socialImagesAndAssetBases": "pass",
+    "resumeBytes": 427744
+  },
+  "dist-pages": {
+    "pages": 49,
+    "sitemapEntries": 49,
+    "academic": {
+      "en": {
+        "mca": "7.5 / 10",
+        "bca": "8.14 / 10"
+      },
+      "de/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "es/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "fr/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "gu/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "hi/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      },
+      "ja/": {
+        "bca": "8.14 / 10",
+        "mca": "7.5 / 10"
+      }
+    },
+    "robotsAndCanonical": "pass",
+    "structuredDataParsed": true,
+    "socialImagesAndAssetBases": "pass",
+    "resumeBytes": 427744
+  }
+}

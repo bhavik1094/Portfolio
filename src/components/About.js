@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Reveal, SectionHeading } from './Editorial';
 import '../assets/About.css';
 import Portrait from './Portrait';
+import useNearViewport from '../useNearViewport';
 
 const AboutStat = ({ text }) => {
   const match = text.match(/^(\d+)(\+?)\s*(.*)$/u);
@@ -16,6 +17,7 @@ const AboutStat = ({ text }) => {
 
 const About = () => {
   const { t } = useTranslation();
+  const [portraitRef, loadPortrait] = useNearViewport(250);
   const stats = t('about.stats', { returnObjects: true });
   const paragraphs = t('about.paragraphs', { returnObjects: true });
 
@@ -28,8 +30,8 @@ const About = () => {
           <a href="#services" className="editorial-text-link">{t('nav.services')}<HiArrowUpRight aria-hidden="true" /></a>
         </Reveal>
         <Reveal className="about-visual" variant="depth">
-          <figure className="about-portrait">
-            <Portrait sizes="(max-width: 809px) 90vw, 510px" alt="Bhavik Patel" width="1086" height="1448" loading="lazy" decoding="async" />
+          <figure className="about-portrait" ref={portraitRef}>
+            {loadPortrait && <Portrait sizes="(max-width: 809px) 90vw, 510px" alt="Bhavik Patel" width="1086" height="1448" loading="lazy" decoding="async" />}
             <figcaption><span>Bhavik Patel</span><small>{t('hero.avatarStack')}</small></figcaption>
           </figure>
           <div className="about-portrait-footer"><p className="about-availability"><span aria-hidden="true" />{t('about.badge')}</p>
