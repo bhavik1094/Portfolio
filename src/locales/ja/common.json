@@ -28,6 +28,15 @@
     "resume": "アニメーションを再開", "kicker": "現在使用中", "title": "モダンなプロダクトスタック", "ariaLabel": "現在使用中の技術", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "画像を原寸で開く：{{name}}",
+    "gadgetsViews": {
+      "featured": "AppleとSamsungのおすすめ機種",
+      "phones": "ブランドと価格で絞り込めるスマートフォン一覧",
+      "product": "iPhone 18 Pro Maxの仕様と問い合わせリンク",
+      "accessories": "ケースに絞り込んだアクセサリー一覧",
+      "contact": "アナンドの店舗の連絡先と経路案内",
+      "mobileHome": "商品と店舗へのリンクがあるモバイルトップページ",
+      "mobileProduct": "モバイルの商品写真と360度表示ボタン"
+    },
     "nastaViews": {
       "menu": "蒸して作るグジャラートの軽食4品の写真、数量、価格を掲載した通常メニュー",
       "party": "バタタ・ポハ、パヴ・バジ、セヴ・タメタ、ラサニヤ・バタカの一人分の料金を示すパーティーメニュー",
@@ -232,6 +241,37 @@
         "screenshotAlt": "Shree Krishna Nasta House のホーム。笛を吹くクリシュナとグジャラートの軽食の注文リンク",
         "scope": "事業者向けサイト · WhatsApp 注文",
         "story": "パリの利用者が分類されたメニューからグジャラート料理を選び、WhatsApp で店舗に注文内容を送れます。"
+      },
+      {
+        "id": "smartgadgets",
+        "title": "SmartGadgets",
+        "scope": "家電製品カタログ",
+        "story": "折りたたみスマートフォンを3Dで見ながら機種を比較し、アナンドの店舗にWhatsAppで在庫を問い合わせられます。",
+        "description": "スマートフォンとアクセサリーの仕様や関連商品を確認し、店舗に直接問い合わせられるレスポンシブなカタログです。",
+        "overview": "トップページでは、端末のフレームからガラスの下にある部品までを紹介します。カタログで機種を選ぶと、商品名が入力された状態でWhatsAppを開けます。",
+        "problemSolved": "価格、色、在庫は店舗での確認が必要です。最初のメッセージで希望の機種が店員に伝わります。",
+        "features": [
+          "スクロールに連動する端末の3D表示",
+          "検索、ブランド絞り込み、並べ替え",
+          "製品仕様と関連商品",
+          "WhatsAppでの問い合わせと店舗への経路案内"
+        ],
+        "implementation": [
+          "React Routerで絞り込み条件をURLに保存し、検索結果を共有できるようにしました。",
+          "React Three Fiberで端末を描画し、GSAP ScrollTriggerで動きをスクロールに同期させています。",
+          "モバイルでは写真と仕様を縦に並べ、その下に問い合わせリンクを配置しています。"
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Three.js",
+          "React Three Fiber",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "screenshotAlt": "折りたたみ端末の周囲にアクセサリーが並ぶSmartGadgetsのトップページ"
       }
     ],
     "filterDashboards": "ダッシュボード",

@@ -250,5 +250,70 @@
       400,
       900
     ]
+  },
+  "smartgadgets.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900,
+      1440
+    ]
+  },
+  "smartgadgets-featured.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "smartgadgets-smartphones.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "smartgadgets-product.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "smartgadgets-accessories.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "smartgadgets-contact.webp": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      900
+    ]
+  },
+  "smartgadgets-mobile-home.webp": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      240,
+      480
+    ]
+  },
+  "smartgadgets-mobile-product.webp": {
+    "width": 780,
+    "height": 1688,
+    "widths": [
+      240,
+      480
+    ]
   }
 }

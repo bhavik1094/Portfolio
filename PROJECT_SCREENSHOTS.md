@@ -10,8 +10,9 @@ Add authentic screenshots to `public/images/projects/`. The project showcase and
 | Aurelia Admin | `aurelia-admin` |
 | Adhyashakti Solar | `adhyashakti-solar` |
 | Shree Krishna Nasta House | `shree-krishna-nasta-house` |
+| SmartGadgets | `smartgadgets` |
 
-## InvoiceFlow UI, project 01 of 06
+## InvoiceFlow UI, project 01 of 07
 
 The six supplied captures live directly in `public/images/projects/`. They are lossless WebP conversions at their original resolution. The table follows the case-study reading order. Each caption opens the full-size local image.
 
@@ -28,7 +29,7 @@ Replace a capture using the same stem and one of the bitmap formats below. Prese
 
 The desktop scene uses the existing scroll position. Tablet and reduced-motion layouts show a static composition. Narrow phone cards show just the laptop and handset, with every original available in the gallery. An unavailable support image drops out independently. If the dashboard fails to load, the card displays the project title and technologies.
 
-## Luxora E-commerce, project 02 of 06
+## Luxora E-commerce, project 02 of 07
 
 The case study follows the shopping journey in the order below. Each caption opens the local image at its supplied resolution. The desktop and tablet present the campaign, collection, dress, bag, checkout and mobile campaign in one composition. On small phones the card shows the mobile campaign and mobile dress page side by side.
 
@@ -46,7 +47,7 @@ The seven WebP files total 557,676 bytes. The desktop campaign uses quality 94 p
 
 Replace a view with an authentic capture at its current dimensions or higher using the same filename stem. Keep the tall cart drawer and mobile screens in their natural proportions. The Luxora map in `src/seo/projects.mjs` defines gallery order and stage roles. The homepage uses the project’s `screenshotAlt`; other captions come from `projects.luxoraViews` in each locale. An additional unrecognized suffix adds a gallery image after these seven. A failed supporting image drops out on its own, while a failed campaign image displays the project title and technologies.
 
-## Invoxa, project 03 of 06
+## Invoxa, project 03 of 07
 
 The source PNGs for the five December 5 captures were matched by screen contents and capture time. Each full-size WebP decodes to the same RGB pixels as its PNG. The demo billing figures belong to the product interface. The table follows the gallery order in both the dialog and the standalone case study.
 
@@ -62,7 +63,7 @@ The five PNGs total 637,132 bytes. The lossless WebPs total 254,642 bytes, a 60%
 
 The local production captures show the composition at desktop and phone sizes and the complete five-image gallery. [Desktop](artifacts/phase10.1/desktop-1440x900.webp) · [Phone](artifacts/phase10.1/touch-390x844.webp) · [Gallery](artifacts/phase10.1/case-study-gallery.webp)
 
-## Aurelia Admin, project 04 of 06
+## Aurelia Admin, project 04 of 07
 
 The main display uses the original November 4 desktop screenshot. The two lower monitors use new Chrome captures of the **Users** and **Orders** routes in Aurelia Admin’s local production build, with the app’s dark theme. Together they show the path from a business overview to the people and orders that an administrator manages. The figures are demo records.
 
@@ -74,7 +75,7 @@ The main display uses the original November 4 desktop screenshot. The two lower 
 
 All three full-resolution WebPs preserve the original pixels. Together they occupy 250,280 bytes, down from 459,405 bytes for the PNGs. The side monitors turn around their inner edges as the visitor scrolls into or out of project 04. On touch devices and in reduced-motion mode, the card shows the single overview monitor. All three screens remain accessible in the case study. A mobile Aurelia source image was unavailable. [Desktop scene](artifacts/phase10.2/scene-1440x900.webp) · [Phone scene](artifacts/phase10.2/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.2/gallery.webp)
 
-## Adhyashakti Solar · Project 05 of 06
+## Adhyashakti Solar · Project 05 of 07
 
 The homepage anchors the floating desktop display. The company introduction and system-selection page sit on a sunlit stone ledge below it. A handset shows how the same quote journey starts on mobile. Native scroll progress drives the camera, depth offsets and reflections in both directions. Touch and reduced-motion layouts use just the desktop and phone.
 
@@ -97,9 +98,9 @@ Local Chrome at 1× pixel density requested zero Solar images at the hero. Befor
 
 [Desktop scene](artifacts/phase10.3/scene-1440x900.webp) · [Mobile scene](artifacts/phase10.3/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.3/gallery.webp) · [Browser measurements](artifacts/phase10.3/verification.json)
 
-## Shree Krishna Nasta House · Project 06 of 06
+## Shree Krishna Nasta House · Project 06 of 07
 
-Five supplied desktop captures show the Paris business. The illuminated display carries the illustrated homepage. Beneath it, the daily and party menus form the two leaves of an open menu. Scrolling past the end of the sticky rail draws the display back and folds the leaves slightly. Scrolling up restores the open spread. The family story and packaging details complete the case study.
+Five supplied desktop captures show the Paris business. The illuminated display carries the illustrated homepage. Beneath it, the daily and party menus form the two leaves of an open menu. The spread recedes as SmartGadgets moves forward. Scrolling up restores the spread. The family story and packaging details complete the case study.
 
 | Gallery file in `public/images/projects/` | Pixels | Original PNG bytes | WebP bytes | 400 / 900 px preview bytes | Assignment |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -119,6 +120,25 @@ Across three cold runs per build at 1440 × 900 in local Chrome, switching betwe
 
 [Desktop scene](artifacts/phase10.4/scene-1440x900.webp) · [Mobile scene](artifacts/phase10.4/scene-390x844.webp) · [Case-study gallery](artifacts/phase10.4/gallery.webp) · [Verification and measurements](artifacts/phase10.4/verification.json)
 
+## SmartGadgets · Project 07 of 07
+
+Chrome captured the [live catalogue](https://smartgadgets-gamma.vercel.app/) on 13 December 2026. Six desktop captures use 1920 × 1080. Two handset captures use a 390 × 844 viewport at 2× density. All eight originals preserve the captured proportions. The site handles enquiries through WhatsApp. There is no cart or checkout in this flow.
+
+| Order | File in `public/images/projects/` | Source path | Pixels | WebP bytes | Preview width → bytes | Presentation |
+| ---: | --- | --- | ---: | ---: | --- | --- |
+| 1 | `smartgadgets.webp` | `/` | 1920 × 1080 | 72,236 | 400 → 7,578 · 900 → 22,042 · 1440 → 42,234 | Main display, both layouts |
+| 2 | `smartgadgets-featured.webp` | `/#products` | 1920 × 1080 | 91,718 | 400 → 8,462 · 900 → 28,108 | Left foreground panel |
+| 3 | `smartgadgets-smartphones.webp` | `/smartphones` | 1920 × 1080 | 85,816 | 400 → 8,276 · 900 → 26,000 | Smartphone filters |
+| 4 | `smartgadgets-product.webp` | `/products/iphone-18-max` | 1920 × 1080 | 57,050 | 400 → 5,500 · 900 → 16,688 | Right foreground panel |
+| 5 | `smartgadgets-accessories.webp` | `/accessories?category=Cases` | 1920 × 1080 | 59,740 | 400 → 5,816 · 900 → 18,146 | Cases and category filters |
+| 6 | `smartgadgets-contact.webp` | `/contact` | 1920 × 1080 | 55,604 | 400 → 5,794 · 900 → 18,278 | Store enquiries and directions |
+| 7 | `smartgadgets-mobile-home.webp` | `/` | 780 × 1688 | 84,772 | 240 → 16,938 · 480 → 41,538 | Handset, both layouts |
+| 8 | `smartgadgets-mobile-product.webp` | `/products/iphone-18-max` | 780 × 1688 | 61,680 | 240 → 10,796 · 480 → 26,892 | Mobile product details |
+
+The eight full-size WebPs total **568,616 bytes**. The 17 responsive previews total **309,086 bytes** across all sizes. Each preview in `src/assets/project-previews/` adds `-WIDTH` before the extension. The scene and gallery share those previews. Gallery links open the originals. The compact scene omits both foreground panels. The final display recedes as the sticky rail releases into Services.
+
+[Desktop](artifacts/phase11.1/desktop.webp) · [Mobile](artifacts/phase11.1/touch-390.webp) · [Gallery](artifacts/phase11.1/gallery.webp)
+
 ## Formats and filenames
 
 Supported screenshot formats, in preference order: **AVIF, WebP, PNG, JPG, JPEG**. Use lowercase filenames and extensions. SVG is also supported for clearly labeled decorative artwork; SVG files are never identified as authentic screenshots.
@@ -134,7 +154,7 @@ public/images/projects/example-project-mobile.webp
 public/images/projects/example-project-mobile-02.webp
 ```
 
-The exact project filename is the preferred preview. The default gallery order places a `-desktop` image next, followed by numbered or named images and then `-mobile` or `-phone` images. All six projects use the order in their respective tables. The stage prefers a desktop image when available. A suffix must follow the complete project ID with a hyphen.
+The exact project filename is the preferred preview. The default gallery order places a `-desktop` image next, followed by numbered or named images and then `-mobile` or `-phone` images. All seven projects use the order in their respective tables. The stage prefers a desktop image when available. A suffix must follow the complete project ID with a hyphen.
 
 When multiple encodings of the same filename exist, only the preferred format is displayed. For example, `invoiceflow-ui.avif` takes priority over `invoiceflow-ui.webp`. Authentic bitmap images take precedence over decorative SVG artwork.
 
@@ -149,7 +169,7 @@ Images retain their proportions with `object-fit: contain`. Portrait screenshots
 
 ## Missing and failed assets
 
-All six projects use their own screenshots. If a lead image fails, the showcase falls back to typeset project information. Descriptions, links and case studies remain available.
+All seven projects use their own screenshots. If a lead image fails, the showcase falls back to typeset project information. Descriptions, links and case studies remain available.
 
 The main preview and gallery use localized alternative text. Review the relevant project’s `screenshotAlt` under `src/locales/*/common.json` when replacing decorative artwork with an authentic capture.
 

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const sizes = [[1920, 1080], [1440, 900], [768, 1024], [390, 844]];
-export const projects = ['InvoiceFlow UI', 'Luxora E-commerce', 'Invoxa', 'Aurelia Admin', 'Adhyashakti Solar', 'Shree Krishna Nasta House'];
+export const projects = ['InvoiceFlow UI', 'Luxora E-commerce', 'Invoxa', 'Aurelia Admin', 'Adhyashakti Solar', 'Shree Krishna Nasta House', 'SmartGadgets'];
 const forward = [...projects.keys()];
 export const roundTrip = [...forward, ...forward.slice(0, -1).reverse()];
 
@@ -89,6 +89,9 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
           await evaluate("document.querySelector('.work-open:has(.nasta-studio)').scrollIntoView({block:'center',behavior:'instant'})");
           result.nastaScene = await checkSceneImages(evaluate, until, '.nasta-studio img', 2);
           await capture('project-06');
+          await evaluate("document.querySelector('.work-open:has(.gadgets-studio)').scrollIntoView({block:'center',behavior:'instant'})");
+          result.gadgetsScene = await checkSceneImages(evaluate, until, '.gadgets-frame img', 2);
+          await capture('project-07');
         } else {
           await auditWheelGallery({ send, evaluate, until, capture, result, width, height });
         }
@@ -112,6 +115,7 @@ export async function auditSections({ send, evaluate, until, viewport, navigateH
           [3, 'aurelia-gallery-dashboard', 'aurelia-gallery-orders'],
           [8, 'solar-gallery-home', 'solar-gallery-mobile'],
           [5, 'nasta-gallery-home', 'nasta-gallery-packaging'],
+          [8, 'gadgets-gallery-home', 'gadgets-gallery-mobile'],
         ][i];
         if (gallery) {
           const [count, firstCapture, lastCapture] = gallery;
@@ -206,11 +210,12 @@ async function auditWheelGallery({ send, evaluate, until, capture, result, width
       const clearance = await evaluate("document.querySelector('.work-scene-open').getBoundingClientRect().top - Math.max(...[...document.querySelectorAll('.nasta-folio .nasta-frame')].map(e=>e.getBoundingClientRect().bottom))");
       assert.ok(clearance >= 8, 'The open menu overlaps the case-study control');
     }
+    if (i === lastIndex) result.gadgetsScene = await checkSceneImages(evaluate, until, '.gadgets-frame img', 4);
     if (i <= lastIndex) await capture('project-' + number);
     if (i === lastIndex) {
       await wheel(height*.58);
       await until(`${stage}.getBoundingClientRect().top < -innerHeight*.4`, 'Native scroll failed to exit after last project');
-      const release = "Number(getComputedStyle(document.querySelector('.device-nasta')).getPropertyValue('--nasta-release'))";
+      const release = "Number(getComputedStyle(document.querySelector('.device-gadgets')).getPropertyValue('--gadgets-release'))";
       await until(release + ' > .25', 'The final camera did not pull back on release');
       await wheel(-height*.58);
       await until(`Math.abs(${stage}.getBoundingClientRect().top)<16`, 'Native scroll failed to re-enter gallery');
@@ -371,10 +376,10 @@ export async function auditOutbound({ send, evaluate, until, navigateHome, viewp
     }
   }
   const demos = await evaluate("[...document.querySelectorAll('#projects article .work-links a')].map(a=>a.href).filter(h=>h.startsWith('https://')&&!h.startsWith('https://github.com/'))");
-  assert.equal(demos.length, 6);
+  assert.equal(demos.length, projects.length);
   for (const href of demos) {
     const target = report.destinations.find(link=>link.href===href);
     assert.ok(target?.status===200 && target.hasContent, 'Demo unavailable: '+href);
   }
-  report.checks.push('All six configured live-demo links opened separate tabs with HTTP 200 and rendered page content.');
+  report.checks.push('All seven configured live-demo links opened separate tabs with HTTP 200 and rendered page content.');
 }

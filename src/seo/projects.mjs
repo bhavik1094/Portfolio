@@ -6,6 +6,7 @@ export const projectMetadata = {
   'aurelia-admin': { tone: 'violet', device: 'aurelia', lead: 'dashboard', category: ['dashboard'], featured: true, liveUrl: 'https://aurelia-admin-five.vercel.app/' },
   'adhyashakti-solar': { tone: 'solar', device: 'solar', lead: 'home', category: ['website'], liveUrl: 'https://adhyashakti-solar.vercel.app/' },
   'shree-krishna-nasta-house': { tone: 'sand', device: 'nasta', lead: 'home', category: ['website'], liveUrl: 'https://www.shreekrishnanastahouse.com/', githubUrl: 'https://github.com/bhavik1094/shreekrishnanastahouse' },
+  smartgadgets: { tone: 'titanium', device: 'gadgets', lead: 'home', category: ['website'], featured: true, liveUrl: 'https://smartgadgets-gamma.vercel.app/' },
 };
 
 // Filename suffix and translation key, in case-study reading order.
@@ -28,6 +29,10 @@ export const solarViews = [
 
 // Each project's filename stems also define its case-study reading order.
 export const projectViews = {
+  smartgadgets: [
+    ['', 'home'], ['featured', 'featured'], ['smartphones', 'phones'], ['product', 'product'],
+    ['accessories', 'accessories'], ['contact', 'contact'], ['mobile-home', 'mobileHome'], ['mobile-product', 'mobileProduct'],
+  ],
   'shree-krishna-nasta-house': nastaViews,
   'adhyashakti-solar': solarViews,
   'aurelia-admin': aureliaViews,

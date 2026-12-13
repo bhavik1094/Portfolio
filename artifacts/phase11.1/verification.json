@@ -1,0 +1,772 @@
+{
+  "baselineCommit": "7bec4c2",
+  "date": "2026-12-13",
+  "browser": {
+    "matrix": [
+      [
+        "en",
+        "light"
+      ],
+      [
+        "en",
+        "dark"
+      ],
+      [
+        "gu",
+        "light"
+      ],
+      [
+        "gu",
+        "dark"
+      ],
+      [
+        "hi",
+        "light"
+      ],
+      [
+        "hi",
+        "dark"
+      ],
+      [
+        "de",
+        "light"
+      ],
+      [
+        "de",
+        "dark"
+      ],
+      [
+        "fr",
+        "light"
+      ],
+      [
+        "fr",
+        "dark"
+      ],
+      [
+        "es",
+        "light"
+      ],
+      [
+        "es",
+        "dark"
+      ],
+      [
+        "ja",
+        "light"
+      ],
+      [
+        "ja",
+        "dark"
+      ]
+    ],
+    "errors": [],
+    "hero": {
+      "video": 1.7916,
+      "webgl": true,
+      "initialGadgetAssets": 0
+    },
+    "sizes": [
+      [
+        "smartgadgets-900-BMFACSrb.webp",
+        616,
+        346
+      ],
+      [
+        "smartgadgets-featured-400-CxvgWx8_.webp",
+        236,
+        133
+      ],
+      [
+        "smartgadgets-product-400-bD_DVcfh.webp",
+        236,
+        133
+      ],
+      [
+        "smartgadgets-mobile-home-240-CbeBJQ8i.webp",
+        112,
+        242
+      ]
+    ],
+    "keyboard": true,
+    "demo": "https://smartgadgets-gamma.vercel.app/",
+    "filters": true,
+    "reduced": true,
+    "mobileGallery": {
+      "src": "smartgadgets-400-Cr0_YIm4.webp",
+      "width": 322,
+      "height": 181
+    },
+    "originals": [
+      [
+        "smartgadgets.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-featured.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-smartphones.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-product.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-accessories.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-contact.webp",
+        1920,
+        1080
+      ],
+      [
+        "smartgadgets-mobile-home.webp",
+        780,
+        1688
+      ],
+      [
+        "smartgadgets-mobile-product.webp",
+        780,
+        1688
+      ]
+    ]
+  },
+  "viewports": [
+    {
+      "size": "1920x1080",
+      "wheel": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 07",
+          "progress": 0.143147,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 07",
+          "progress": 0.286062,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 07",
+          "progress": 0.428833,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 07",
+          "progress": 0.571748,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 07",
+          "progress": 0.714662,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 07",
+          "progress": 0.857433,
+          "stageTop": 0
+        },
+        {
+          "project": "SmartGadgets",
+          "counter": "07 / 07",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 07",
+          "progress": 0.857433,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 07",
+          "progress": 0.714662,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 07",
+          "progress": 0.571748,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 07",
+          "progress": 0.428833,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 07",
+          "progress": 0.286062,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 07",
+          "progress": 0.143147,
+          "stageTop": 0
+        }
+      ],
+      "releasedAfterLast": true,
+      "gadgetsScene": [
+        {
+          "file": "smartgadgets.webp",
+          "width": 823.062,
+          "height": 462.734,
+          "nativeWidth": 840,
+          "nativeHeight": 472
+        },
+        {
+          "file": "smartgadgets-featured.webp",
+          "width": 314.906,
+          "height": 177.125,
+          "nativeWidth": 340,
+          "nativeHeight": 191
+        },
+        {
+          "file": "smartgadgets-product.webp",
+          "width": 314.906,
+          "height": 177.125,
+          "nativeWidth": 320,
+          "nativeHeight": 180
+        },
+        {
+          "file": "smartgadgets-mobile-home.webp",
+          "width": 149.812,
+          "height": 323.969,
+          "nativeWidth": 160,
+          "nativeHeight": 346
+        }
+      ],
+      "caseStudies": []
+    },
+    {
+      "size": "1440x900",
+      "wheel": [
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 07",
+          "progress": 0.143286,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 07",
+          "progress": 0.286143,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 07",
+          "progress": 0.429,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 07",
+          "progress": 0.571857,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 07",
+          "progress": 0.714714,
+          "stageTop": 0
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 07",
+          "progress": 0.857571,
+          "stageTop": 0
+        },
+        {
+          "project": "SmartGadgets",
+          "counter": "07 / 07",
+          "progress": 1,
+          "stageTop": -2
+        },
+        {
+          "project": "Shree Krishna Nasta House",
+          "counter": "06 / 07",
+          "progress": 0.857571,
+          "stageTop": 0
+        },
+        {
+          "project": "Adhyashakti Solar",
+          "counter": "05 / 07",
+          "progress": 0.714714,
+          "stageTop": 0
+        },
+        {
+          "project": "Aurelia Admin",
+          "counter": "04 / 07",
+          "progress": 0.571857,
+          "stageTop": 0
+        },
+        {
+          "project": "Invoxa",
+          "counter": "03 / 07",
+          "progress": 0.429,
+          "stageTop": 0
+        },
+        {
+          "project": "Luxora E-commerce",
+          "counter": "02 / 07",
+          "progress": 0.286143,
+          "stageTop": 0
+        },
+        {
+          "project": "InvoiceFlow UI",
+          "counter": "01 / 07",
+          "progress": 0.143286,
+          "stageTop": 0
+        }
+      ],
+      "releasedAfterLast": true,
+      "gadgetsScene": [
+        {
+          "file": "smartgadgets.webp",
+          "width": 616.094,
+          "height": 346.375,
+          "nativeWidth": 676,
+          "nativeHeight": 380
+        },
+        {
+          "file": "smartgadgets-featured.webp",
+          "width": 235.719,
+          "height": 132.578,
+          "nativeWidth": 273,
+          "nativeHeight": 153
+        },
+        {
+          "file": "smartgadgets-product.webp",
+          "width": 235.719,
+          "height": 132.578,
+          "nativeWidth": 259,
+          "nativeHeight": 145
+        },
+        {
+          "file": "smartgadgets-mobile-home.webp",
+          "width": 112.125,
+          "height": 242.469,
+          "nativeWidth": 160,
+          "nativeHeight": 346
+        }
+      ],
+      "caseStudies": []
+    },
+    {
+      "size": "768x1024",
+      "wheel": [],
+      "gadgetsScene": [
+        {
+          "file": "smartgadgets.webp",
+          "width": 543.594,
+          "height": 305.609,
+          "nativeWidth": 576,
+          "nativeHeight": 323
+        },
+        {
+          "file": "smartgadgets-mobile-home.webp",
+          "width": 128.672,
+          "height": 278.25,
+          "nativeWidth": 153,
+          "nativeHeight": 332
+        }
+      ],
+      "caseStudies": []
+    },
+    {
+      "size": "390x844",
+      "wheel": [],
+      "gadgetsScene": [
+        {
+          "file": "smartgadgets.webp",
+          "width": 275.297,
+          "height": 154.844,
+          "nativeWidth": 292,
+          "nativeHeight": 164
+        },
+        {
+          "file": "smartgadgets-mobile-home.webp",
+          "width": 65.1719,
+          "height": 140.922,
+          "nativeWidth": 78,
+          "nativeHeight": 168
+        }
+      ],
+      "caseStudies": [
+        "InvoiceFlow UI",
+        "Luxora E-commerce",
+        "Invoxa",
+        "Aurelia Admin",
+        "Adhyashakti Solar",
+        "Shree Krishna Nasta House",
+        "SmartGadgets"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "seo": {
+    "javascriptDisabledGujaratiCase": true,
+    "translatedCaseNavigation": true,
+    "persistedTheme": "light",
+    "mobileOverflow": false,
+    "mobilePagesChecked": 56,
+    "images": [
+      "social/bhavik-patel.jpg",
+      "social/invoiceflow-ui.jpg",
+      "social/luxora-ecommerce.jpg",
+      "social/invoxa.jpg",
+      "social/aurelia-admin.jpg",
+      "social/adhyashakti-solar.jpg",
+      "social/shree-krishna-nasta-house.jpg",
+      "social/smartgadgets.jpg"
+    ],
+    "documents": 56
+  },
+  "lighthouse": {
+    "before": [
+      {
+        "repetition": 1,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 83,
+        "seo": 100,
+        "lcpMs": 604.826,
+        "cls": 0,
+        "tbtMs": 378.435,
+        "fcpMs": 428.26,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 2032
+      },
+      {
+        "repetition": 1,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 90,
+        "seo": 100,
+        "lcpMs": 3130.779,
+        "cls": 0,
+        "tbtMs": 205,
+        "fcpMs": 927.302,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 2785
+      },
+      {
+        "repetition": 2,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 92,
+        "seo": 100,
+        "lcpMs": 528.072,
+        "cls": 0,
+        "tbtMs": 226.457,
+        "fcpMs": 266.057,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 1519
+      },
+      {
+        "repetition": 2,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 85,
+        "seo": 100,
+        "lcpMs": 3153.137,
+        "cls": 0,
+        "tbtMs": 351.084,
+        "fcpMs": 923.221,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 3122
+      },
+      {
+        "repetition": 3,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 75,
+        "seo": 100,
+        "lcpMs": 505.407,
+        "cls": 0,
+        "tbtMs": 611.537,
+        "fcpMs": 259.926,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 1918
+      },
+      {
+        "repetition": 3,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 62,
+        "seo": 100,
+        "lcpMs": 3406.215,
+        "cls": 0,
+        "tbtMs": 2772.255,
+        "fcpMs": 932.98,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 5867
+      }
+    ],
+    "after": [
+      {
+        "repetition": 1,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 70,
+        "seo": 100,
+        "lcpMs": 588.561,
+        "cls": 0,
+        "tbtMs": 1082.5,
+        "fcpMs": 266.849,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 2827
+      },
+      {
+        "repetition": 1,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 67,
+        "seo": 100,
+        "lcpMs": 3115.531,
+        "cls": 0,
+        "tbtMs": 1544.915,
+        "fcpMs": 921.446,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 4591
+      },
+      {
+        "repetition": 2,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 73,
+        "seo": 100,
+        "lcpMs": 630.264,
+        "cls": 0,
+        "tbtMs": 661.394,
+        "fcpMs": 266.211,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 2553
+      },
+      {
+        "repetition": 2,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 66,
+        "seo": 100,
+        "lcpMs": 3288.646,
+        "cls": 0,
+        "tbtMs": 1485.265,
+        "fcpMs": 930.941,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 4729
+      },
+      {
+        "repetition": 3,
+        "profile": "desktop",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 75,
+        "seo": 100,
+        "lcpMs": 626.973,
+        "cls": 0,
+        "tbtMs": 573.611,
+        "fcpMs": 270.778,
+        "settings": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 2435
+      },
+      {
+        "repetition": 3,
+        "profile": "mobile",
+        "lighthouse": "13.7.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "performance": 64,
+        "seo": 100,
+        "lcpMs": 3403.055,
+        "cls": 0,
+        "tbtMs": 1739.921,
+        "fcpMs": 924.317,
+        "settings": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "gadgetRequests": 0,
+        "mainThreadMs": 5039
+      }
+    ]
+  },
+  "bundles": {
+    "before": {
+      "HeroScene-f78F2CLE.js": {
+        "bytes": 573688,
+        "gzip": 147513
+      },
+      "i18n-DrArFRqY.js": {
+        "bytes": 66704,
+        "gzip": 22324
+      },
+      "portfolio-DXdSI1G3.css": {
+        "bytes": 124765,
+        "gzip": 27814
+      },
+      "portfolio-n-tPsd7I.js": {
+        "bytes": 369064,
+        "gzip": 115800
+      },
+      "vendor-CVa9NOCp.js": {
+        "bytes": 145566,
+        "gzip": 48149
+      }
+    },
+    "after": {
+      "HeroScene-f78F2CLE.js": {
+        "bytes": 573688,
+        "gzip": 147513
+      },
+      "i18n-DrArFRqY.js": {
+        "bytes": 66704,
+        "gzip": 22324
+      },
+      "portfolio-B2kxl0lt.js": {
+        "bytes": 375386,
+        "gzip": 117244
+      },
+      "portfolio-w1DJo9Qv.css": {
+        "bytes": 127675,
+        "gzip": 28577
+      },
+      "vendor-CVa9NOCp.js": {
+        "bytes": 145566,
+        "gzip": 48149
+      }
+    }
+  }
+}

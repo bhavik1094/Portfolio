@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { projectMetadata } from '../src/seo/projects.mjs';
 import { pages } from './seo-pages.mjs';
 import { languages, route } from '../src/seo/routes.mjs';
 
@@ -52,7 +53,7 @@ async function htmlAudit() {
     } else {
       assert.equal(graph['@graph'][2].mainEntity['@id'],graph['@graph'][1]['@id']);
       for(const section of ['about','skills','experience','projects','services','contact']) assert.ok(tags('#'+section).textContent.trim().length>15);
-      assert.equal(tags('#projects').querySelectorAll('h3 a').length,6);
+      assert.equal(tags('#projects').querySelectorAll('h3 a').length,Object.keys(projectMetadata).length);
     }
     for(const code of [...Object.keys(languages),'x-default']) {
       assert.equal(tags('link[hreflang="'+code+'"]').href,origin+route(code==='x-default'?'en':code,id));

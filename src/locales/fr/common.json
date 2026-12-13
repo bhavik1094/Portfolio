@@ -28,6 +28,15 @@
     "resume": "Reprendre l’animation", "kicker": "Stack actuelle", "title": "Stack produit moderne", "ariaLabel": "Technologies utilisées actuellement", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Ouvrir l’image en taille réelle : {{name}}",
+    "gadgetsViews": {
+      "featured": "Sélection de téléphones Apple et Samsung",
+      "phones": "Catalogue filtrable par marque et prix",
+      "product": "Caractéristiques de l’iPhone 18 Pro Max et lien de contact",
+      "accessories": "Accessoires filtrés par coques",
+      "contact": "Contacts et itinéraire vers la boutique d’Anand",
+      "mobileHome": "Accueil mobile et raccourcis vers les produits et la boutique",
+      "mobileProduct": "Photo mobile du produit et accès à la vue à 360°"
+    },
     "nastaViews": {
       "menu": "Carte du jour avec photos, portions et prix de quatre spécialités du Gujarat cuites à la vapeur",
       "party": "Carte pour les groupes avec prix par personne du batata poha, du pav bhaji, du sev tameta et du lasaniya bataka",
@@ -232,6 +241,37 @@
         "screenshotAlt": "Accueil de Shree Krishna Nasta House avec Krishna jouant de la flûte et un lien pour commander des spécialités du Gujarat",
         "scope": "Site professionnel · commande WhatsApp",
         "story": "À Paris, les clients composent une commande de cuisine gujaratie à partir du menu puis l’envoient à la boutique par WhatsApp."
+      },
+      {
+        "id": "smartgadgets",
+        "title": "SmartGadgets",
+        "scope": "Catalogue électronique",
+        "story": "Explorez un téléphone pliable en 3D, comparez les modèles et vérifiez les disponibilités auprès de la boutique d’Anand sur WhatsApp.",
+        "description": "Un catalogue adaptatif de smartphones et d’accessoires avec fiches techniques, modèles associés et contact direct avec la boutique.",
+        "overview": "La page d’accueil dévoile le téléphone pliable du cadre aux composants sous la vitre. Le visiteur peut ensuite parcourir le catalogue, examiner un modèle et ouvrir WhatsApp avec son nom déjà renseigné.",
+        "problemSolved": "Le prix, le coloris et la disponibilité sont à confirmer en boutique. Le premier message précise le modèle qui intéresse le client.",
+        "features": [
+          "Présentation 3D au défilement",
+          "Recherche, filtres par marque et tri",
+          "Fiches techniques et produits associés",
+          "Demandes sur WhatsApp et itinéraire"
+        ],
+        "implementation": [
+          "React Router conserve les filtres dans une URL partageable.",
+          "React Three Fiber affiche le téléphone et GSAP ScrollTrigger synchronise son mouvement avec le défilement.",
+          "Sur mobile, la photo et les caractéristiques précèdent le lien de contact."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Three.js",
+          "React Three Fiber",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "screenshotAlt": "Accueil de SmartGadgets avec téléphone pliable et accessoires en orbite"
       }
     ],
     "filterDashboards": "Tableaux de bord",

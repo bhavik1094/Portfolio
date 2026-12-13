@@ -15,6 +15,7 @@ const shotSettings = {
   violet: { device: 'display', yaw: -2, pitch: 1, light: [110, 112, 177] },
   solar:  { device: 'display', yaw: -4, pitch: 1, light: [209, 164, 103] },
   sand:   { device: 'display', yaw: 3, pitch: -1, light: [206, 143, 81] },
+  titanium: { device: 'display', yaw: -5, pitch: 2, light: [104, 166, 148] },
 };
 
 /** A native sticky rail: scroll keeps its normal direction and is never intercepted. */
@@ -97,10 +98,10 @@ const ProjectShowcase = ({ projects, activeId, onActiveIdChange, onOpen, t, filt
         plane.style.setProperty('--glint', `${43 + distance * 72}%`);
         plane.style.setProperty('--floor-scale', String(1 - travel * .30));
         const device = projects[planeIndex].sceneDevice;
-        if (device === 'nasta' && planeIndex === projects.length - 1) {
+        if (device && planeIndex === projects.length - 1) {
           // The final pullback starts only once the sticky stage is leaving the viewport.
           const release = easeBetween(0, .85, 1 - rect.bottom / window.innerHeight);
-          plane.style.setProperty('--nasta-release', String(release));
+          plane.style.setProperty(`--${device}-release`, String(release));
         }
         if (device) {
           const entry = clamp(rect.top / window.innerHeight, 0, 1);

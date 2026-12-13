@@ -1,6 +1,6 @@
 # Phase 9 · Search and sharing
 
-The portfolio now serves **49 static HTML documents**. Each language has a profile and six project pages. A visitor can read the profile, follow a project link, visit a demo, download the résumé or email Bhavik before React starts. The enhanced home retains the video, WebGL name, scroll-controlled showcase and case-study dialogs.
+The portfolio now serves **56 static HTML documents**. Each language has a profile and seven project pages. A visitor can read the profile, follow a project link, visit a demo, download the résumé or email Bhavik before React starts. The enhanced home retains the video, WebGL name, scroll-controlled showcase and case-study dialogs.
 
 ## Professional identity and search intent
 
@@ -12,9 +12,9 @@ The current résumé identifies Bhavik M. Patel as a Senior Software Engineer wo
 | Custom web applications, healthcare partner portals and REST API development | Partner access, authenticated APIs, billing, reporting and documented work experience |
 | React SaaS dashboards and internal tools | InvoiceFlow UI for quotes and invoices, Invoxa for invoice PDFs and finance summaries, Aurelia Admin for reusable tables and analytics |
 | React e-commerce development | Luxora’s catalog, product details, shopping bag and simulated checkout |
-| Business websites and enquiry or ordering workflows | Adhyashakti Solar’s service enquiries and Shree Krishna Nasta House’s menu-to-WhatsApp flow |
+| Business websites and enquiry or ordering workflows | Adhyashakti Solar’s service enquiries, Shree Krishna Nasta House’s menu-to-WhatsApp flow and SmartGadgets’ product-specific enquiries |
 
-Paris describes the food business’s market. Anand describes the developer’s location. The billing and shopping demos are labeled with their actual scope. Source links appear only where the project data supplies a repository.
+Paris describes the food business’s market. Anand is the developer’s location and the market served by SmartGadgets. The billing and shopping demos are labeled with their actual scope. Source links appear only where the project data supplies a repository.
 
 ## Pages, metadata and international URLs
 
@@ -24,7 +24,7 @@ The Vite build renders the actual React hero and reads the same translation dict
 
 An explicit language prefix takes priority over a saved preference. On the interactive profile, switching languages updates the URL, title, description, canonical, Open Graph locale and schema while preserving the current section and form state. A returning visitor entering through the unprefixed root can resume a saved language. Case-page language links support native navigation with JavaScript disabled.
 
-The XML sitemap contains the 49 canonical documents. Browser preferences, section fragments, PDF files and preview deployments are excluded. The primary origin’s robots file permits crawling and points to the sitemap. GitHub Pages builds retain the `/Portfolio/` asset path and emit `noindex,follow` with links to the primary canonicals. Vercel preview builds also emit `noindex,follow`. A project-level file on GitHub Pages cannot control the host’s root robots.txt. Unknown document paths returned HTTP 404 on the local multi-page production preview. The build includes a noindex 404 page. [Google’s canonicalization guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+The XML sitemap contains the 56 canonical documents. Browser preferences, section fragments, PDF files and preview deployments are excluded. The primary origin’s robots file permits crawling and points to the sitemap. GitHub Pages builds retain the `/Portfolio/` asset path and emit `noindex,follow` with links to the primary canonicals. Vercel preview builds also emit `noindex,follow`. A project-level file on GitHub Pages cannot control the host’s root robots.txt. Unknown document paths returned HTTP 404 on the local multi-page production preview. The build includes a noindex 404 page. [Google’s canonicalization guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 
 ## Structured data and social cards
 
@@ -56,7 +56,9 @@ The default build makes no analytics requests and installs no analytics click li
 
 Events cover page views, the primary work CTA, a showcase entering the viewport, dialog openings, live demos, résumé downloads, contact links, accepted contact submissions, GitHub and LinkedIn. Consent must equal `true` when the event occurs. Withdrawal stops subsequent events. Global Privacy Control and Do Not Track suppress delivery. The adapter receives no URLs, query strings, referrers, names, email addresses, messages or form values. A host integrating a vendor remains responsible for what that vendor collects independently. [Analytics implementation](src/seo/analytics.js) · [Configuration checks](artifacts/phase9/configuration.json)
 
-## Verification
+## Phase 9 verification (historical)
+
+For the current seven-project audit, see [Phase 11.1](FINAL_PRODUCTION_AUDIT.md#smartgadgets-release-check).
 
 | Check | Local result |
 | --- | --- |

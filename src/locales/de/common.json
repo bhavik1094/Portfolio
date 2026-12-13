@@ -28,6 +28,15 @@
     "resume": "Animation fortsetzen", "kicker": "Aktuell im Einsatz", "title": "Moderner Produkt-Stack", "ariaLabel": "Aktuell genutzte Technologien", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Bild in Originalgröße öffnen: {{name}}",
+    "gadgetsViews": {
+      "featured": "Ausgewählte Geräte von Apple und Samsung",
+      "phones": "Smartphone-Katalog mit Marken- und Preisfiltern",
+      "product": "Technische Daten und Kontaktlink zum iPhone 18 Pro Max",
+      "accessories": "Nach Handyhüllen gefiltertes Zubehör",
+      "contact": "Kontakt und Anfahrt zum Geschäft in Anand",
+      "mobileHome": "Mobile Startseite mit Produkt- und Ladenlinks",
+      "mobileProduct": "Mobiles Produktfoto mit Schaltfläche für die 360°-Ansicht"
+    },
     "nastaViews": {
       "menu": "Tageskarte mit Fotos, Portionsgrößen und Preisen für vier gedämpfte Snacks aus Gujarat",
       "party": "Festmenü mit Preisen pro Person für Batata Poha, Pav Bhaji, Sev Tameta und Lasaniya Bataka",
@@ -232,6 +241,37 @@
         "screenshotAlt": "Startseite von Shree Krishna Nasta House mit dem flötenspielenden Krishna und einem Bestelllink für Snacks aus Gujarat",
         "scope": "Unternehmenswebsite · WhatsApp-Bestellung",
         "story": "Kunden in Paris stellen über eine gegliederte Speisekarte eine Gujarati-Bestellung zusammen und senden sie per WhatsApp an den Laden."
+      },
+      {
+        "id": "smartgadgets",
+        "title": "SmartGadgets",
+        "scope": "Elektronikkatalog",
+        "story": "Ein Falttelefon in 3D erkunden, Modelle vergleichen und per WhatsApp im Geschäft in Anand nach der Verfügbarkeit fragen.",
+        "description": "Ein responsiver Katalog für Smartphones und Zubehör mit technischen Daten, ähnlichen Modellen und direktem Kontakt zum Geschäft.",
+        "overview": "Die Startseite zeigt das Falttelefon vom Rahmen bis zu den Bauteilen unter dem Glas. Anschließend können Besucher den Katalog durchsuchen und eine WhatsApp-Anfrage mit dem gewählten Modell öffnen.",
+        "problemSolved": "Preis, Farbe und Verfügbarkeit klärt das Geschäft vor Ort. Die erste Nachricht enthält bereits die genaue Modellbezeichnung.",
+        "features": [
+          "Scrollgesteuerte 3D-Ansicht",
+          "Suche, Markenfilter und Sortierung",
+          "Technische Daten und ähnliche Produkte",
+          "WhatsApp-Anfragen und Anfahrt"
+        ],
+        "implementation": [
+          "React Router speichert die Filter in einer teilbaren URL.",
+          "React Three Fiber stellt das Gerät dar. GSAP ScrollTrigger koppelt die Bewegung an den Scrollverlauf.",
+          "Auf Mobilgeräten stehen Bild und technische Daten über dem Kontaktlink."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Three.js",
+          "React Three Fiber",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "screenshotAlt": "SmartGadgets-Startseite mit Falttelefon und kreisendem Zubehör"
       }
     ],
     "filterDashboards": "Dashboards",

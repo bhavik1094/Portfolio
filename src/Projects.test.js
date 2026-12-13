@@ -13,6 +13,7 @@ const expectedProjects = [
   { id: 'aurelia-admin', title: 'Aurelia Admin', liveUrl: 'https://aurelia-admin-five.vercel.app/' },
   { id: 'adhyashakti-solar', title: 'Adhyashakti Solar', liveUrl: 'https://adhyashakti-solar.vercel.app/' },
   { id: 'shree-krishna-nasta-house', title: 'Shree Krishna Nasta House', liveUrl: 'https://www.shreekrishnanastahouse.com/' },
+  { id: 'smartgadgets', title: 'SmartGadgets', liveUrl: 'https://smartgadgets-gamma.vercel.app/' },
 ];
 const projectTitles = () => screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
 
@@ -65,7 +66,7 @@ test('dashboard and website filters show the correct sets and restore the comple
   render(<Projects />);
   const filters = [
     { key: 'filterDashboards', titles: ['InvoiceFlow UI', 'Invoxa', 'Aurelia Admin'] },
-    { key: 'filterWebsites', titles: ['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House'] },
+    { key: 'filterWebsites', titles: ['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House', 'SmartGadgets'] },
     { key: 'filterAll', titles: expectedProjects.map(({ title }) => title) },
   ];
   for (const { key, titles } of filters) {
@@ -96,7 +97,7 @@ test('changing language preserves the selected website and its filter', async ()
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(trigger).toHaveFocus();
-  expect(projectTitles()).toEqual(['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House']);
+  expect(projectTitles()).toEqual(['Luxora E-commerce', 'Adhyashakti Solar', 'Shree Krishna Nasta House', 'SmartGadgets']);
 });
 
 test('only existing screenshot assets are requested, with editorial artwork for missing files', () => {
@@ -217,6 +218,36 @@ test('Luxora presents the supplied storefront features, technologies and demo sc
   expect(trigger).toHaveFocus();
 });
 
+test('SmartGadgets pairs the storefront with its mobile view and opens eight originals in order', async () => {
+  render(<Projects />);
+  const card = screen.getByRole('heading', { name: 'SmartGadgets' }).closest('article');
+  const phone = card.querySelector('.gadgets-mobileHome img');
+  expect(phone.src).toContain('smartgadgets-mobile-home.webp');
+  expect(card.querySelectorAll('.gadgets-frame')).toHaveLength(2);
+  const trigger = within(card).getByRole('button');
+  trigger.focus();
+  await userEvent.keyboard('{Enter}');
+  const gallery = screen.getByRole('dialog', { name: 'SmartGadgets' }).querySelector('.work-case-gallery');
+  const images = within(gallery).getAllByRole('img');
+  const links = within(gallery).getAllByRole('link');
+  expect(links.map(link => link.href.split('/').pop())).toEqual(
+    ['', '-featured', '-smartphones', '-product', '-accessories', '-contact', '-mobile-home', '-mobile-product']
+      .map(suffix => 'smartgadgets' + suffix + '.webp'));
+  expect(new Set(images.map(image => image.alt)).size).toBe(8);
+  images.forEach((image, index) => {
+    expect(image.src).toBe(links[index].href);
+    expect(image).toHaveAttribute('loading', 'lazy');
+    expect(image.srcset).not.toContain('undefined');
+    expect(image.srcset).not.toContain('/images/projects/smartgadgets');
+  });
+  await userEvent.keyboard('{Escape}');
+  await waitFor(() => expect(trigger).toHaveFocus());
+  fireEvent.error(phone);
+  expect(card.querySelectorAll('.gadgets-frame')).toHaveLength(1);
+  fireEvent.error(card.querySelector('.gadgets-home img'));
+  expect(card.querySelector('.work-art-name')).toHaveTextContent('SmartGadgets');
+});
+
 test('Nasta uses the menu photography on compact screens and links its five full-size originals', async () => {
   render(<Projects />);
   const card = screen.getByRole('heading', { name: 'Shree Krishna Nasta House', level: 3 }).closest('article');
@@ -312,7 +343,7 @@ test('the primary scene loads the dashboard first and tolerates missing support 
   fireEvent.error(dashboard);
   expect(primary.querySelector('.work-art')).toHaveTextContent('InvoiceFlow UI');
   const featuredCards = Array.from(document.querySelectorAll('.work-card')).filter((card) => within(card).queryByText(i18n.t('projects.featuredKicker')));
-  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['Luxora E-commerce', 'Invoxa', 'Aurelia Admin']);
+  expect(featuredCards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['Luxora E-commerce', 'Invoxa', 'Aurelia Admin', 'SmartGadgets']);
 });
 
 test.each([false, true])('an authentic screenshot has descriptive alt text and falls back safely on failure (featured: %s)', (featured) => {

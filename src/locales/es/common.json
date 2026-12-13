@@ -28,6 +28,15 @@
     "resume": "Reanudar animación", "kicker": "Trabajando actualmente con", "title": "Stack de producto moderno", "ariaLabel": "Tecnologías actuales", "technologies": ["React", "TypeScript", "ASP.NET Core", "C#", "SQL Server", "MongoDB", "OpenAI", "LangChain", "Tailwind CSS", "Docker", "Azure DevOps"] },
   "projects": {
     "openScreenshot": "Abrir imagen a tamaño completo: {{name}}",
+    "gadgetsViews": {
+      "featured": "Teléfonos destacados de Apple y Samsung",
+      "phones": "Catálogo de teléfonos con filtros de marca y precio",
+      "product": "Especificaciones del iPhone 18 Pro Max y enlace de consulta",
+      "accessories": "Accesorios filtrados por fundas",
+      "contact": "Contacto y ruta hasta la tienda en Anand",
+      "mobileHome": "Portada móvil con accesos a productos y tienda",
+      "mobileProduct": "Foto en móvil y botón para explorar el diseño en 360°"
+    },
     "nastaViews": {
       "menu": "Menú diario con fotos, porciones y precios de cuatro aperitivos de Gujarat al vapor",
       "party": "Menú para grupos con precios por persona de batata poha, pav bhaji, sev tameta y lasaniya bataka",
@@ -232,6 +241,37 @@
         "screenshotAlt": "Inicio de Shree Krishna Nasta House con Krishna tocando la flauta y un enlace para pedir aperitivos de Gujarat",
         "scope": "Web de empresa · pedidos por WhatsApp",
         "story": "En París, los clientes eligen platos de un menú de cocina guyaratí y envían su pedido al establecimiento por WhatsApp."
+      },
+      {
+        "id": "smartgadgets",
+        "title": "SmartGadgets",
+        "scope": "Catálogo de electrónica",
+        "story": "Explora un teléfono plegable en 3D, compara modelos y consulta la disponibilidad en la tienda de Anand por WhatsApp.",
+        "description": "Catálogo adaptable de teléfonos y accesorios con especificaciones, modelos relacionados y contacto directo con la tienda.",
+        "overview": "La portada muestra el teléfono plegable desde el marco hasta los componentes bajo el cristal. Después, el visitante puede recorrer el catálogo, revisar un modelo y abrir WhatsApp con el nombre del producto ya incluido.",
+        "problemSolved": "El precio, el color y las existencias se confirman en la tienda. El primer mensaje identifica el modelo que interesa al cliente.",
+        "features": [
+          "Vista 3D al desplazarse",
+          "Búsqueda, filtros por marca y ordenación",
+          "Especificaciones y productos relacionados",
+          "Consultas por WhatsApp y cómo llegar"
+        ],
+        "implementation": [
+          "React Router guarda los filtros en una URL que se puede compartir.",
+          "React Three Fiber representa el dispositivo y GSAP ScrollTrigger sincroniza el movimiento con el desplazamiento.",
+          "En móvil, la foto y los datos técnicos aparecen encima del enlace de consulta."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Three.js",
+          "React Three Fiber",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "screenshotAlt": "Portada de SmartGadgets con teléfono plegable y accesorios en órbita"
       }
     ],
     "filterDashboards": "Paneles",

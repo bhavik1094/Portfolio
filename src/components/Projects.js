@@ -13,6 +13,7 @@ import InvoxaScene from './InvoxaScene';
 import AureliaScene from './AureliaScene';
 import SolarScene from './SolarScene';
 import NastaScene from './NastaScene';
+import SmartGadgetsScene from './SmartGadgetsScene';
 import resolveProjectAssets from './projectAssets';
 import '../assets/Projects.css';
 
@@ -63,7 +64,7 @@ const ProjectGallery = ({ project, number, t }) => {
       {failed.includes(asset.src)
         ? <ProjectArtwork project={{ ...project, imageUrl: undefined }} number={number} />
         : <img src={asset.src} srcSet={asset.srcSet}
-          sizes={['invoxa', 'aurelia-admin', 'adhyashakti-solar', 'shree-krishna-nasta-house'].includes(project.id) && index > 0 ? '(max-width: 700px) 90vw, 440px' : '(max-width: 900px) 90vw, 900px'} width={asset.width} height={asset.height}
+          sizes={['invoxa', 'aurelia-admin', 'adhyashakti-solar', 'shree-krishna-nasta-house', 'smartgadgets'].includes(project.id) && index > 0 ? '(max-width: 700px) 90vw, 440px' : '(max-width: 900px) 90vw, 900px'} width={asset.width} height={asset.height}
           alt={asset.alt || (index === 0 ? project.screenshotAlt : `${project.screenshotAlt} — ${index + 1}`)} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, asset.src])} />}
       <figcaption><span>{String(index + 1).padStart(2, '0')}</span>
         {asset.view && !failed.includes(asset.src) ? <a href={asset.src} target="_blank" rel="noopener noreferrer"
@@ -124,6 +125,7 @@ const Projects = () => {
     if (!loadArtwork) return null;
     if (!project.sceneDevice) return <ProjectArtwork project={project} featured={featured} />;
     const fallback = <ProjectArtwork project={{ ...project, imageUrl: undefined }} />;
+    if (project.sceneDevice === 'gadgets') return <SmartGadgetsScene screens={project.screens} expanded={immersive} fallback={fallback} />;
     if (project.sceneDevice === 'nasta') return <NastaScene screens={project.screens} expanded={immersive} fallback={fallback} />;
     if (project.sceneDevice === 'solar') return <SolarScene screens={project.screens} expanded={immersive} fallback={fallback} />;
     if (project.sceneDevice === 'aurelia') return <AureliaScene screens={project.screens} expanded={immersive} fallback={fallback} />;

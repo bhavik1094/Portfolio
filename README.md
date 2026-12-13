@@ -17,7 +17,7 @@ A modern, high-performance, single-page developer portfolio built for **Bhavik P
 - Vite defers Three.js and its font to a separate chunk. The selectable HTML title renders immediately and remains available on touch devices, with reduced motion, or after WebGL context loss.
 - 🎬 **Smooth Motion & Micro-interactions**: Powered by `framer-motion` section scroll animations and modal transitions.
 - 📄 **Live Resume Modal**: Interactive preview of `Bhavik M Patel Resume.pdf` with direct download capability.
-- On wide pointer devices, the sticky showcase opens with InvoiceFlow UI and scrolls through six projects. Visitors can also use the previous and next buttons, arrow keys, or skip link. Touch and reduced-motion visitors can browse the complete list and open the same case studies.
+- On wide pointer devices, the sticky showcase opens with InvoiceFlow UI and scrolls through seven projects ending with SmartGadgets. Visitors can also use the previous and next buttons, arrow keys, or skip link. Touch and reduced-motion visitors can browse the complete list and open the same case studies.
 - 📧 **Interactive Contact**: Form validation with pre-formatted `mailto:` client fallback.
 
 ---

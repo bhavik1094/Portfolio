@@ -36,8 +36,9 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(document.documentElement).toHaveAttribute('data-reduced-motion', 'true');
   expect(document.body.classList.contains('dark')).toBe(theme === 'dark');
   expect(document.documentElement.style.colorScheme).toBe(theme);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Bhavik Patel');
-  expect(screen.getByRole('heading', { level: 2, name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}` })).toBeVisible();
+  const hero = within(document.getElementById('home'));
+  expect(hero.getByRole('heading', { level: 1 })).toHaveAccessibleName('Bhavik Patel');
+  expect(hero.getByRole('heading', { level: 2, name: `${i18n.t('hero.displayFirst')} ${i18n.t('hero.displaySecond')}` })).toBeVisible();
   for (const section of ['about', 'projects', 'services', 'process', 'experience', 'skills', 'education', 'achievements', 'contact']) {
     const region = within(document.getElementById(section));
     expect(region.getByRole('heading', { level: 2, name: i18n.t(`${section}.title`) })).toBeVisible();
@@ -61,7 +62,7 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
   await waitFor(() => expect(document.getElementById('site-navigation-panel')).not.toBeInTheDocument());
 
-  const preview = within(document.getElementById('home')).getByRole('button', { name: i18n.t('hero.previewResume') });
+  const preview = hero.getByRole('button', { name: i18n.t('hero.previewResume') });
   await userEvent.click(preview);
   const resume = screen.getByRole('dialog', { name: i18n.t('resume.title') });
   expect(within(resume).getByTitle(i18n.t('resume.iframeTitle'))).toHaveAttribute('src', resumePath);
@@ -83,12 +84,13 @@ test.each(variants)('%s in %s mode preserves navigation, dialogs, filters and fo
   const websitesFilter = projects.getByRole('button', { name: i18n.t('projects.filterWebsites') });
   await userEvent.click(websitesFilter);
   expect(websitesFilter).toHaveAttribute('aria-pressed', 'true');
-  await waitFor(() => expect(projects.getAllByRole('heading', { level: 3 })).toHaveLength(3));
+  await waitFor(() => expect(projects.getAllByRole('heading', { level: 3 })).toHaveLength(4));
 
+  const contact = within(document.getElementById('contact'));
   for (const key of ['namePlaceholder', 'emailPlaceholder', 'messagePlaceholder']) {
-    expect(screen.getByRole('textbox', { name: i18n.t(`contact.${key}`) })).toBeRequired();
+    expect(contact.getByRole('textbox', { name: i18n.t(`contact.${key}`) })).toBeRequired();
   }
-  expect(screen.getByRole('button', { name: i18n.t('contact.send') })).toBeEnabled();
+  expect(contact.getByRole('button', { name: i18n.t('contact.send') })).toBeEnabled();
   expect(fetch.mock.calls.some(([url]) => url.includes('formsubmit.co'))).toBe(false);
 });
 

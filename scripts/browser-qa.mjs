@@ -210,7 +210,7 @@ try {
       transitions.push(await evaluate("document.querySelector('.work-scene-copy h3')?.textContent"));
     }
     assert.deepEqual(transitions, roundTrip.map(index => projects[index]));
-    report.checks.push('All six project scenes reached in both scroll directions');
+    report.checks.push('All seven project scenes reached in both scroll directions');
     await evaluate("document.querySelector('.work-stage').focus({preventScroll:true})");
     await press('ArrowRight');
     await until("document.querySelector('.work-scene-copy h3').textContent === 'Luxora E-commerce'", 'Stage keyboard navigation failed');
@@ -287,7 +287,7 @@ try {
 
   const identity = await evaluate("({name:document.querySelector('h1').textContent,projects:[...document.querySelectorAll('#projects article h3')].map(h=>h.textContent)})");
   assert.deepEqual(identity.projects, projects);
-  report.checks.push('All six projects remain available on mobile');
+  report.checks.push('All seven projects remain available on mobile');
   const details = await evaluate("(() => { const b=[...document.querySelectorAll('#projects button')].find(b=>b.getAttribute('aria-label')?.endsWith(': InvoiceFlow UI')); b?.focus(); b?.click(); return Boolean(b); })()");
   assert.ok(details);
   await until("document.querySelector('[role=dialog]')", 'Project dialog failed');

@@ -1,8 +1,41 @@
 # Portfolio release audit
 
-7 December 2026 · Local production builds · Windows, Node 24.14.1
+## SmartGadgets release check
 
-**READY WITH NON-BLOCKING LIMITATIONS**
+13 December 2026 · Phase 11.1 · Local production builds compared with `7bec4c2` on `main`
+
+**READY WITH NON-BLOCKING LIMITATIONS** · The seven-project flow works locally. Startup performance needs further investigation, especially on mobile. FormSubmit activation and inbox receipt remain unconfirmed. No deployment, push, purchase or live message was made during this check.
+
+### Product and presentation
+
+[SmartGadgets](https://smartgadgets-gamma.vercel.app/) helps shoppers in Anand explore a folding phone in 3D, filter smartphones and accessories, read specifications and ask about a particular model through WhatsApp. The store handles availability and pricing directly. The live experience and local source confirm React, TypeScript, Vite, React Router, Three.js, React Three Fiber, GSAP ScrollTrigger and Tailwind CSS. The local Git remote returned HTTP 404 to a public visitor, so the portfolio omits the source button.
+
+The catalogue pairs evergreen lettering with warm ivory, mint and champagne. Its large serif headlines contrast with compact sans-serif controls. The portfolio keeps that branding inside the screens. Four CSS 3D layers approach at different depths, with a moving highlight on the metal edges and subtle mouse tilt. A graphite floor grounds the display. The foreground shows featured phones and a product detail alongside the mobile homepage. The last scene pulls back as the native sticky stage releases into Services. Touch and reduced-motion layouts use two screens in the normal document flow. The portfolio adds no renderer, dependency or continuous animation loop.
+
+[Desktop](artifacts/phase11.1/desktop.webp) · [Wide desktop](artifacts/phase11.1/wide.webp) · [Tablet](artifacts/phase11.1/touch-768.webp) · [Phone](artifacts/phase11.1/touch-390.webp) · [Landscape](artifacts/phase11.1/touch-844.webp) · [Case study](artifacts/phase11.1/gallery.webp) · [Gallery details](artifacts/phase11.1/gallery-details.webp) · [Phone gallery](artifacts/phase11.1/mobile-gallery.webp)
+
+### Verification
+
+- Chrome captured six desktop and two mobile screens directly from the public demo. The [asset table](PROJECT_SCREENSHOTS.md#smartgadgets--project-07-of-07) records 568,616 bytes of full-size WebPs and 309,086 bytes across all 17 responsive variants. The social JPEG adds 56,837 bytes. Both builds contain 42 screenshots. All 34 earlier WebPs match the baseline byte for byte.
+- Real wheel events traversed 01 → 07 → 01 at 1920 × 1080 and 1440 × 900. The counter, progress bar and sticky position tracked each step. The final stage released and scrolling reversed. The rail now spans 652svh, including six intervals of 92svh. Filters returned seven total, three dashboards and four websites. Previous, next, arrow keys, Home, End, Enter, Escape, focus restoration and the live demo URL passed.
+- Chrome checked 768 × 1024, 390 × 844 and 844 × 390 touch layouts. All seven dialogs opened at phone width. The reduced-motion check found a static list and no sticky rail. The English, Gujarati, Hindi, German, French, Spanish and Japanese descriptions matched their translations in both themes. The desktop hero video advanced and its WebGL canvas rendered.
+- Both clean Vite builds succeeded with 637 modules. The primary root and the GitHub Pages `/Portfolio/` mirror have all seven SmartGadgets case-study routes. The [route checks](artifacts/phase11.1/routes.json) verified eight original links per route, correct social and canonical URLs, indexability on the primary and noindex on the mirror. The primary audit checked 56 documents, including seven profiles and 49 case studies. None overflowed at mobile width with JavaScript disabled.
+- Vitest passed **102 tests across 17 files** in 114.80 seconds with `npm test -- --maxWorkers=1`, separately from browser work. The first two-worker run passed. A repeat exceeded the five-second limit in two English matrix cases. Scoping role queries to the hero and contact regions reduced unnecessary DOM searches. The timeout was unchanged. Two-worker reliability after this adjustment remains unverified. The new regression covers the compact scene, eight originals in order, unique alt text, responsive source selection, keyboard opening, focus return and image failure. Chrome decoded all eight originals and confirmed the corrected 16∶9 phone gallery preview.
+
+### Performance
+
+Lighthouse 13.7 ran in fresh local Chrome sessions with simulated throttling and software WebGL. Each build ran three times per profile, alternating desktop and mobile. The six-project baseline ran first. These samples preceded the final gallery-only CSS adjustment. SEO scored 100 and CLS was zero in every sample. No SmartGadgets image loaded on the initial homepage. [Samples, bundle sizes and browser checks](artifacts/phase11.1/verification.json)
+
+| Profile | Before scores | After scores | Median performance | Median LCP | Median blocking time |
+| --- | --- | --- | --- | --- | --- |
+| Desktop | 83, 92, 75 | 70, 73, 75 | 83 → 73 | 528 → 627 ms | 378 → 661 ms |
+| Mobile | 90, 85, 62 | 67, 66, 64 | 85 → 66 | 3,153 → 3,289 ms | 351 → 1,545 ms |
+
+Blocking time increased more than paint time. The trace showed higher main-thread activity across script execution, layout and other work. The final portfolio entry grew by 6,322 bytes of JavaScript and 2,910 bytes of CSS, or 1,444 and 763 bytes respectively at gzip level 6. The deferred HeroScene chunk is unchanged at 573,688 bytes. Vite still flags it above 500 kB. No threshold was changed.
+
+A separate [alternating comparison](artifacts/phase11.1/paired.json) used the final builds with four fresh, unthrottled Chrome sessions per build and viewport. The build order reversed each round. Over approximately four seconds per navigation, median task time at 1440 × 900 was 2,648 → 2,299 ms and at 390 × 844 was 1,004 → 986 ms. Median observed LCP was 2,132 → 2,032 ms and 2,010 → 1,992 ms respectively. This check did not reproduce the extra work seen under Lighthouse throttling. It cannot isolate the cause of the Lighthouse drop. Physical handset GPU performance and field data remain unmeasured.
+
+The 7 December audit below describes the earlier six-project release. Its historical counts and scores are retained for comparison. The owner-confirmed academic results supersede the original discrepancy.
 
 ## Phase 11 record
 

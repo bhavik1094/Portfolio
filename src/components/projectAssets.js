@@ -22,7 +22,9 @@ export const resolveProjectAssets = (projectId, paths = discoveredPaths, baseUrl
     return [{
       filename, stem, extension, suffix,
       src, width: size?.width, height: size?.height,
-      srcSet: sources?.length ? [...sources, `${src} ${size.width}w`].join(', ') : undefined,
+      srcSet: sources?.length
+        ? (projectId === 'smartgadgets' ? sources : [...sources, `${src} ${size.width}w`]).join(', ')
+        : undefined,
       mobile: /(?:^|-)(?:mobile|phone)(?:-|$)/.test(suffix),
       decorative: extension === 'svg',
       view: extension !== 'svg' ? views?.get(suffix) : undefined,

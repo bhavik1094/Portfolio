@@ -67,6 +67,15 @@
   },
   "projects": {
     "openScreenshot": "Open full-size image: {{name}}",
+    "gadgetsViews": {
+      "featured": "Featured phones from Apple and Samsung",
+      "phones": "Smartphone catalogue with brand and price filters",
+      "product": "iPhone 18 Pro Max specifications and enquiry link",
+      "accessories": "Accessories filtered to phone cases",
+      "contact": "Store contact options and directions in Anand",
+      "mobileHome": "Mobile homepage with product and store shortcuts",
+      "mobileProduct": "Mobile product photo and 360° design study control"
+    },
     "nastaViews": {
       "menu": "Daily menu with photographs, portions and prices for four steamed Gujarati snacks",
       "party": "Party menu with per-person prices for batata poha, pav bhaji, sev tameta and lasaniya bataka",
@@ -271,6 +280,37 @@
         "screenshotAlt": "Shree Krishna Nasta House homepage with Krishna playing the flute beside the Gujarati snack ordering link",
         "scope": "Business website · WhatsApp ordering",
         "story": "Paris customers can build a Gujarati food order from a categorized menu, then send their selection to the shop through WhatsApp."
+      },
+      {
+        "id": "smartgadgets",
+        "title": "SmartGadgets",
+        "scope": "Electronics catalogue",
+        "story": "Explore a foldable phone in 3D, compare models and ask the Anand store about availability on WhatsApp.",
+        "description": "A responsive catalogue for smartphones and accessories, with product specifications, related models and direct store enquiries.",
+        "overview": "The homepage follows a folding phone from its outer frame to the components beneath the glass. Shoppers can then browse phones and accessories, inspect a model and open a WhatsApp enquiry with the product already named.",
+        "problemSolved": "Shoppers need to confirm price, colour and availability locally. A product-specific message gives the shop the model details from the first exchange.",
+        "features": [
+          "Scroll-driven 3D phone study",
+          "Search, brand filters and sorting",
+          "Specifications and related products",
+          "WhatsApp enquiries and store directions"
+        ],
+        "implementation": [
+          "React Router keeps catalogue filters in the URL so a selection can be shared.",
+          "React Three Fiber renders the device. GSAP ScrollTrigger coordinates its movement with the page.",
+          "On mobile, product images and specifications stack above the enquiry link."
+        ],
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Three.js",
+          "React Three Fiber",
+          "GSAP",
+          "Tailwind CSS"
+        ],
+        "screenshotAlt": "SmartGadgets homepage with a folding phone and orbiting accessories"
       }
     ],
     "filterDashboards": "Dashboards",
